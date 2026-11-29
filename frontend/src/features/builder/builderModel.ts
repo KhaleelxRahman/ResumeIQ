@@ -110,6 +110,12 @@ export const SECTION_CATALOG: SectionOptionMeta[] = [
     description: 'Academic, capstone, or personal builds with stack and measurable outcomes.',
   },
   {
+    type: 'research',
+    defaultHeading: 'RESEARCH & PUBLICATIONS',
+    label: 'Research & Publications',
+    description: 'Academic papers, lab research projects, preprints, or conference posters.',
+  },
+  {
     type: 'internships',
     defaultHeading: 'INTERNSHIPS',
     label: 'Internships',
@@ -157,6 +163,7 @@ export function nextBuilderId(prefix = 'blk'): string {
 export function createEmptyContact(): BuilderContact {
   return {
     full_name: '',
+    headline: '',
     email: '',
     phone: '',
     location: '',
@@ -687,6 +694,7 @@ function toBuilderSectionType(rawType: string): BuilderSectionType {
     'education',
     'skills',
     'projects',
+    'research',
     'internships',
     'experience',
     'certifications',
@@ -705,6 +713,7 @@ function extractContactFromResume(detail: ResumeDetail): BuilderContact {
   if (stored && typeof stored === 'object') {
     return {
       full_name: cleanSingleLine(String(stored.full_name ?? detail.version.candidate_label ?? '')),
+      headline: cleanSingleLine(String(stored.headline ?? '')),
       email: cleanSingleLine(String(stored.email ?? '')),
       phone: cleanSingleLine(String(stored.phone ?? '')),
       location: cleanSingleLine(String(stored.location ?? '')),
@@ -957,6 +966,7 @@ export function buildCreateResumePayload(doc: BuilderDocumentState): CreateBuild
     template_slug: doc.templateSlug,
     contact: {
       full_name: cleanSingleLine(doc.contact.full_name),
+      headline: cleanSingleLine(doc.contact.headline ?? ''),
       email: cleanSingleLine(doc.contact.email),
       phone: cleanSingleLine(doc.contact.phone),
       location: cleanSingleLine(doc.contact.location),
@@ -974,6 +984,7 @@ export function buildSaveVersionPayload(doc: BuilderDocumentState): SaveBuilderV
     template_slug: doc.templateSlug,
     contact: {
       full_name: cleanSingleLine(doc.contact.full_name),
+      headline: cleanSingleLine(doc.contact.headline ?? ''),
       email: cleanSingleLine(doc.contact.email),
       phone: cleanSingleLine(doc.contact.phone),
       location: cleanSingleLine(doc.contact.location),
@@ -992,6 +1003,7 @@ export function buildPatchDraftPayload(doc: BuilderDocumentState): UpdateParsedV
     template_slug: doc.templateSlug,
     contact: {
       full_name: cleanSingleLine(doc.contact.full_name),
+      headline: cleanSingleLine(doc.contact.headline ?? ''),
       email: cleanSingleLine(doc.contact.email),
       phone: cleanSingleLine(doc.contact.phone),
       location: cleanSingleLine(doc.contact.location),

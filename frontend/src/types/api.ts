@@ -70,6 +70,7 @@ export interface ResumeSection {
 
 export interface BuilderContact {
   full_name: string;
+  headline?: string;
   email: string;
   phone: string;
   location: string;
@@ -84,11 +85,17 @@ export interface ResumeStructuredPayload {
   education?: string[];
   skills?: string[];
   projects?: string[];
+  research?: string[];
   experience?: string[];
   internships?: string[];
   certifications?: string[];
   achievements?: string[];
   languages?: string[];
+  has_location?: boolean;
+  location?: string | null;
+  clickable_links_count?: number;
+  extracted_links_count?: number;
+  unlinked_handles?: string[];
   page_count?: number;
   user_edited?: boolean;
   edited_at?: string;
@@ -116,6 +123,8 @@ export interface ResumeVersionDetail {
   raw_text: string;
   word_count: number;
   extraction_confidence: number;
+  extraction_confidence_status?: string;
+  confidence_signals?: Record<string, number>;
   parse_warnings: ParseWarning[];
   sections: ResumeSection[];
   created_at: string;
@@ -157,6 +166,7 @@ export type BuilderSectionType =
   | 'education'
   | 'skills'
   | 'projects'
+  | 'research'
   | 'internships'
   | 'experience'
   | 'certifications'
@@ -239,6 +249,86 @@ export interface Recommendation {
   example_rewrite?: string | null;
 }
 
+export interface ValidationFinding {
+  issue_id: string;
+  category: string;
+  severity: 'critical' | 'high' | 'medium' | 'low' | 'suggestion' | 'positive' | 'info' | string;
+  finding_label: string;
+  affected_section: string;
+  evidence_text: string;
+  detection_method: string;
+  explanation: string;
+  suggested_improvement: string;
+  expected_benefit: string;
+  confidence: number;
+  false_positive_risk: string;
+  safe_auto_fix: boolean;
+  location_detail?: string | null;
+  improved_example?: string | null;
+}
+
+export interface SkillEvidenceItem {
+  skill_name: string;
+  canonical_key: string;
+  category: string;
+  sections: string[];
+  evidence_tier: 'demonstrated' | 'listed_only' | string;
+}
+
+export interface SkillEvidenceSummary {
+  total_unique_skills: number;
+  has_skills_section: boolean;
+  demonstrated_skills: string[];
+  listed_only_skills: string[];
+  demonstrated_not_listed: string[];
+  items: SkillEvidenceItem[];
+}
+
+export interface JobMatchBreakdown {
+  weighted_match_pct: number | null;
+  mandatory_matched_count: number;
+  mandatory_total_count: number;
+  mandatory_gaps_count: number;
+  mandatory_skill_gaps: string[];
+  preferred_matched_count: number;
+  preferred_total_count: number;
+  synonym_matched_count: number;
+  mandatory_eligibility_status: string;
+  required_experience_years: number | null;
+  education_requirements: string[];
+  experience_gap_note: string | null;
+}
+
+export interface StructureBreakdown {
+  recognized_sections: string[];
+  missing_core_sections: string[];
+  heading_clarity_score: number;
+  section_completeness_score: number;
+  chronology_and_length_score: number;
+  notes: string[];
+}
+
+export interface IndependentScores {
+  quality_score: number;
+  ats_compatibility_score: number;
+  job_match_score: number | null;
+  technical_skills_score: number;
+  experience_relevance_score: number;
+  education_relevance_score: number;
+  extraction_confidence_pct: number;
+  structure_validation_score: number;
+}
+
+export interface HybridIntelligenceMetadata {
+  semantic_mode: string;
+  hf_requested: boolean;
+  hf_available: boolean;
+  model_name: string;
+  semantic_similarity_pct: number | null;
+  skill_evidence_ratio: number;
+  contextual_notes: string[];
+}
+
 export interface AnalysisDetail {
   analysis_id: string;
   resume_id: string;
@@ -249,12 +339,24 @@ export interface AnalysisDetail {
   experience_track: string;
   quality_score: number;
   ats_estimate: number;
+  structure_score?: number;
+  structure_breakdown?: StructureBreakdown | null;
+  extraction_confidence?: number | null;
+  extraction_confidence_status?: string;
+  confidence_signals?: Record<string, number>;
   has_job_match: boolean;
   skill_match_pct: number | null;
   quality_breakdown: QualityBreakdown;
   ats_breakdown: AtsBreakdown;
   skill_matches: SkillMatchEvaluation[];
   recommendations: Recommendation[];
+  findings?: ValidationFinding[];
+  positive_validations?: string[];
+  skill_evidence_summary?: SkillEvidenceSummary | null;
+  job_match_breakdown?: JobMatchBreakdown | null;
+  independent_scores?: IndependentScores | null;
+  hybrid_metadata?: HybridIntelligenceMetadata | null;
+  rule_set_version?: string;
   engine_version: string;
   created_at: string;
 }
@@ -267,6 +369,8 @@ export interface AnalysisSummary {
   job_role_title?: string | null;
   quality_score: number;
   ats_estimate: number;
+  structure_score?: number | null;
+  extraction_confidence_status?: string | null;
   has_job_match: boolean;
   skill_match_pct: number | null;
   recommendations_count?: number;
@@ -274,13 +378,37 @@ export interface AnalysisSummary {
   created_at: string;
 }
 
+export type ExperienceTrack =
+  | 'student_fresher'
+  | 'internship'
+  | 'research'
+  | 'career_change'
+  | 'junior'
+  | 'mid';
+
 export interface RunAnalysisRequest {
   job_role_slug?: string | null;
   job_description_id?: string | null;
   job_description_title?: string | null;
   job_description_text?: string | null;
   custom_skill_requirements?: string[] | null;
-  experience_track?: 'student_fresher' | 'junior' | 'mid';
+  experience_track?: ExperienceTrack;
+}
+
+export interface AssistantCitation {
+  rule_id: string;
+  title: string;
+  category: string;
+  confidence_tier: string;
+}
+
+export interface AssistantResponse {
+  analysis_id: string;
+  answer: string;
+  evidence_used: string[];
+  cited_rules: AssistantCitation[];
+  suggested_prompts: string[];
+  grounding_notice: string;
 }
 
 

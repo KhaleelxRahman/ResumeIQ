@@ -16,11 +16,11 @@ function getFileExtension(name: string): string {
   return parts.length > 1 ? parts[parts.length - 1] : '';
 }
 
-function mapUploadErrorGuidance(err: unknown): { title: string; detail: string; code?: string } {
+function mapUploadErrorGuidance(err: unknown): { title: string; detail: string; isWarning?: boolean } {
   if (err instanceof ApiClientError) {
     if (err.code === 'SCANNED_PDF_DETECTED') {
       return {
-        code: err.code,
+        isWarning: true,
         title: 'Scanned / Image-Only PDF Detected',
         detail:
           'No selectable text layer was found in this PDF. Export a text-selectable PDF from your editor or upload a DOCX file instead.',
@@ -34,9 +34,8 @@ function mapUploadErrorGuidance(err: unknown): { title: string; detail: string; 
       err.code === 'MACRO_ENABLED_DOCUMENT_UNSUPPORTED'
     ) {
       return {
-        code: err.code,
         title: 'Unsupported or Invalid File Format',
-        detail: err.message,
+        detail: "We couldn't read this file. Please try another PDF or DOCX.",
       };
     }
     if (
@@ -48,15 +47,13 @@ function mapUploadErrorGuidance(err: unknown): { title: string; detail: string; 
       err.code === 'EMPTY_DOCUMENT'
     ) {
       return {
-        code: err.code,
-        title: 'Document Could Not Be Parsed',
-        detail: err.message,
+        title: 'Document Could Not Be Read',
+        detail: err.message || "We couldn't read this file. Please try another PDF or DOCX.",
       };
     }
     return {
-      code: err.code,
       title: 'Upload Rejected',
-      detail: err.message,
+      detail: err.message || 'Something went wrong. Please try again.',
     };
   }
 
@@ -73,7 +70,7 @@ export function ResumeDropzone({ disabled = false, onUploaded }: Props) {
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [customTitle, setCustomTitle] = useState('');
-  const [errorState, setErrorState] = useState<{ title: string; detail: string; code?: string } | null>(
+  const [errorState, setErrorState] = useState<{ title: string; detail: string; isWarning?: boolean } | null>(
     null,
   );
   const [successName, setSuccessName] = useState<string | null>(null);
@@ -85,27 +82,24 @@ export function ResumeDropzone({ disabled = false, onUploaded }: Props) {
     const ext = getFileExtension(file.name);
     if (!ALLOWED_EXTS.has(ext)) {
       setErrorState({
-        code: 'UNSUPPORTED_FILE_TYPE',
         title: 'Unsupported File Format',
-        detail: `"${file.name}" is not a .pdf or .docx resume. Choose a valid PDF or Word (.docx) file.`,
+        detail: `"${file.name}" is not a PDF or DOCX resume. Choose a valid PDF or Word (.docx) file.`,
       });
       return;
     }
 
     if (file.size === 0) {
       setErrorState({
-        code: 'EMPTY_DOCUMENT',
         title: 'Empty File Selected',
-        detail: 'The selected file is 0 bytes and contains no resume text.',
+        detail: 'The selected file is empty and contains no resume text.',
       });
       return;
     }
 
     if (file.size > MAX_BYTES) {
       setErrorState({
-        code: 'FILE_TOO_LARGE',
         title: 'File Exceeds 5 MB Limit',
-        detail: `"${file.name}" is ${(file.size / (1024 * 1024)).toFixed(2)} MB. Compress or remove oversized images to stay under 5 MB.`,
+        detail: `"${file.name}" is larger than the 5 MB limit (${(file.size / (1024 * 1024)).toFixed(2)} MB). Please upload a smaller PDF or DOCX file.`,
       });
       return;
     }
@@ -143,20 +137,20 @@ export function ResumeDropzone({ disabled = false, onUploaded }: Props) {
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold">Upload PDF or DOCX Resume</h2>
+          <h2 className="text-base font-semibold">Upload your resume</h2>
           <p className="text-xs text-[var(--text-secondary)]">
-            Strict 5 MB limit. Magic-byte &amp; OOXML safety verified; original binary deleted immediately after extraction.
+            Upload your resume in PDF or DOCX format. Original files are removed right after extraction.
           </p>
         </div>
         <span className="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] font-medium text-[var(--accent-secondary-ink)]">
           <ShieldCheck size={14} aria-hidden="true" />
-          <span>ZERO BINARY RETENTION</span>
+          <span>Privacy-first parsing</span>
         </span>
       </div>
 
       <div className="mb-3">
         <label htmlFor={titleId} className="mb-1 block text-xs text-[var(--text-secondary)]">
-          Optional Label (e.g., &ldquo;Web Dev Draft v1&rdquo;)
+          Optional Label (e.g., &ldquo;Semester Resume Draft v1&rdquo;)
         </label>
         <input
           id={titleId}
@@ -211,17 +205,21 @@ export function ResumeDropzone({ disabled = false, onUploaded }: Props) {
         {uploading ? (
           <div className="flex flex-col items-center gap-2" role="status" aria-live="polite">
             <Loader2 size={28} className="animate-spin text-[var(--accent-primary)]" aria-hidden="true" />
-            <p className="text-sm font-medium">Extracting text, detecting layout &amp; segmenting sections...</p>
-            <p className="text-xs text-[var(--text-secondary)]">Checking magic bytes and removing temp file automatically</p>
+            <p className="text-sm font-medium">Reading resume text and organizing sections...</p>
+            <p className="text-xs text-[var(--text-secondary)]">Your file will be cleared automatically once extraction finishes</p>
           </div>
         ) : (
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center gap-2.5">
             <FileUp size={26} className="text-[var(--accent-secondary-ink)]" aria-hidden="true" />
-            <p className="text-sm font-medium">
-              Drag &amp; drop your <span className="font-mono-tabular font-semibold text-[var(--accent-secondary-ink)]">.pdf</span> or{' '}
-              <span className="font-mono-tabular font-semibold text-[var(--accent-secondary-ink)]">.docx</span> resume here
+            <span className="inline-flex min-h-[38px] items-center rounded-lg bg-[var(--accent-primary)] px-4 text-xs font-semibold text-white">
+              Choose file
+            </span>
+            <p className="text-xs text-[var(--text-secondary)]">
+              or drag and drop your resume here
             </p>
-            <p className="text-xs text-[var(--text-secondary)]">or click / press Enter to choose a file (max 5 MB)</p>
+            <p className="font-mono-tabular text-[11px] text-[var(--text-muted)]">
+              PDF or DOCX · Maximum file size 5 MB
+            </p>
           </div>
         )}
       </div>
@@ -241,20 +239,13 @@ export function ResumeDropzone({ disabled = false, onUploaded }: Props) {
           role="alert"
           className="mt-3 flex items-start gap-2.5 rounded-lg border border-[var(--status-danger)]/35 bg-[var(--status-danger-bg)] px-3.5 py-3 text-xs"
         >
-          {errorState.code === 'SCANNED_PDF_DETECTED' ? (
+          {errorState.isWarning ? (
             <AlertTriangle size={17} className="mt-0.5 shrink-0 text-[var(--status-warning)]" aria-hidden="true" />
           ) : (
             <XCircle size={17} className="mt-0.5 shrink-0 text-[var(--status-danger)]" aria-hidden="true" />
           )}
           <div>
-            <div className="font-semibold text-[var(--text-primary)]">
-              {errorState.title}
-              {errorState.code && (
-                <span className="ml-2 font-mono-tabular text-[10px] text-[var(--text-secondary)]">
-                  [{errorState.code}]
-                </span>
-              )}
-            </div>
+            <div className="font-semibold text-[var(--text-primary)]">{errorState.title}</div>
             <p className="mt-0.5 text-[var(--text-secondary)]">{errorState.detail}</p>
           </div>
         </div>

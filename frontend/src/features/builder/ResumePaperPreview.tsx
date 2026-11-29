@@ -32,6 +32,7 @@ export function ResumePaperPreview({ document: doc }: ResumePaperPreviewProps) {
     .filter((s) => Boolean(s.content));
 
   const displayName = doc.contact.full_name.trim() || 'Your Name';
+  const displayHeadline = doc.contact.headline?.trim() || 'Student';
 
   return (
     <section aria-label="Live Resume Document Preview" className="space-y-3">
@@ -67,6 +68,9 @@ export function ResumePaperPreview({ document: doc }: ResumePaperPreviewProps) {
             <h3 className="text-xl font-bold tracking-wide text-[#111827] uppercase">
               {displayName}
             </h3>
+            <p className="mt-0.5 text-[12px] font-medium text-[#4b5563]">
+              {displayHeadline}
+            </p>
             {contactItems.length > 0 && (
               <p className="mt-1.5 text-[11.5px] text-[#4b5563]">
                 {contactItems.join(' • ')}
@@ -78,6 +82,9 @@ export function ResumePaperPreview({ document: doc }: ResumePaperPreviewProps) {
             <h3 className="text-[21px] font-bold tracking-tight text-[#111827]">
               {displayName}
             </h3>
+            <p className="mt-0.5 text-[12px] font-medium text-[#4b5563]">
+              {displayHeadline}
+            </p>
             {contactItems.length > 0 && (
               <p className="mt-1 text-[11.5px] text-[#4b5563]">
                 {contactItems.join(' | ')}

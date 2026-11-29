@@ -7,7 +7,12 @@ from flask import Blueprint, Response, current_app, g, jsonify, request
 from app.api.auth_workspace import ApiError, require_workspace
 from app.api.rate_limit import enforce_rate_limit
 from app.models.entities import Workspace
-from app.schemas.contracts import AnalysisListResponseDTO, RunAnalysisRequestDTO
+from app.schemas.contracts import (
+    AnalysisListResponseDTO,
+    AssistantQuestionRequestDTO,
+    RunAnalysisRequestDTO,
+)
+from app.services.assistant_service import answer_grounded_analysis_question
 from app.services.scoring_service import (
     delete_workspace_analysis,
     export_analysis_pdf,
@@ -79,6 +84,29 @@ def get_analysis(analysis_id: str):
     ws: Workspace = g.workspace
     detail = get_analysis_detail(g.db_session, ws, parsed_analysis_id)
     return jsonify(detail.model_dump(mode="json")), 200
+
+
+@analyses_bp.post("/analyses/<string:analysis_id>/assistant")
+@require_workspace
+def ask_analysis_assistant(analysis_id: str):
+    """Answer grounded questions about a saved analysis record using persisted evidence & KB rules."""
+    cfg = current_app.config["APP_CONFIG"]
+    enforce_rate_limit("analysis_assistant", cfg.RATE_LIMIT_UPLOAD_PER_MIN, window_seconds=60)
+
+    parsed_analysis_id = _parse_uuid(analysis_id, "Analysis ID")
+    raw_json = request.get_json(silent=True)
+    if raw_json is None or not isinstance(raw_json, dict):
+        raise ApiError(400, "INVALID_JSON", "A valid JSON request body is required.")
+
+    dto = AssistantQuestionRequestDTO.model_validate(raw_json)
+    ws: Workspace = g.workspace
+    reply = answer_grounded_analysis_question(
+        session=g.db_session,
+        workspace=ws,
+        analysis_id=parsed_analysis_id,
+        question=dto.question,
+    )
+    return jsonify(reply.model_dump(mode="json")), 200
 
 
 @analyses_bp.delete("/analyses/<string:analysis_id>")

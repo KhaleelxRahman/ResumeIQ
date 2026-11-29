@@ -132,3 +132,69 @@ def test_custom_skill_requirements_and_job_description_text_analysis(db_session,
     assert analysis_jd.skill_match_pct > 0
     assert len(analysis_jd.skill_matches) > 0
 
+
+def test_student_fresher_structure_fairness_reallocates_project_and_hackathon_depth(db_session, test_workspace):
+    dto = CreateBuilderResumeRequestDTO(
+        title="Undergraduate Capstone Resume",
+        template_slug="swiss-technical",
+        contact=BuilderContactDTO(
+            full_name="Maya Fresher",
+            headline="B.Tech Computer Science Student",
+            email="maya@university.edu",
+            phone="+1-555-0133",
+            location="Austin, TX",
+        ),
+        sections=[
+            BuilderSectionInputDTO(
+                section_type="summary",
+                raw_heading="Summary",
+                content_text="Final-year undergraduate building accessible full-stack systems with Python and React.",
+            ),
+            BuilderSectionInputDTO(
+                section_type="skills",
+                raw_heading="Technical Skills",
+                content_text="Python, Flask, React, TypeScript, SQL, PostgreSQL, Git, Docker",
+            ),
+            BuilderSectionInputDTO(
+                section_type="education",
+                raw_heading="Education",
+                content_text="Bachelor of Technology in Computer Science, State University, Expected 2026",
+            ),
+            BuilderSectionInputDTO(
+                section_type="projects",
+                raw_heading="Projects",
+                content_text=(
+                    "Campus Energy Monitor | Built real-time telemetry ingestion API with Flask and PostgreSQL "
+                    "supporting 140 lab sensors and automated regression checks."
+                ),
+            ),
+            BuilderSectionInputDTO(
+                section_type="achievements",
+                raw_heading="Hackathons & Achievements",
+                content_text="Finalist at National Student Hackathon 2026.",
+            ),
+        ],
+    )
+    resume_detail = create_builder_resume(db_session, test_workspace, dto)
+
+    fresher_analysis = run_resume_analysis(
+        session=db_session,
+        workspace=test_workspace,
+        resume_id=resume_detail.id,
+        version_id=resume_detail.version.version_id,
+        experience_track="student_fresher",
+    )
+    junior_analysis = run_resume_analysis(
+        session=db_session,
+        workspace=test_workspace,
+        resume_id=resume_detail.id,
+        version_id=resume_detail.version.version_id,
+        experience_track="junior",
+    )
+
+    assert fresher_analysis.quality_breakdown.structure.score == 20
+    assert any("Student fairness applied" in s for s in fresher_analysis.quality_breakdown.structure.strengths)
+    assert junior_analysis.quality_breakdown.structure.score == 15
+    assert any("Missing experience, internship, or research section" in d for d in junior_analysis.quality_breakdown.structure.deductions)
+
+

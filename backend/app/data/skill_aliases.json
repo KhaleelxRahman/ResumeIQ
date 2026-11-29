@@ -68,6 +68,17 @@
     { "canonical_key": "problem_solving", "display_name": "Problem Solving", "category": "soft_skill", "aliases": ["Problem Solving", "Problem-Solving", "Analytical Thinking", "Troubleshooting"], "disambiguation": "standard" },
     { "canonical_key": "leadership", "display_name": "Leadership", "category": "soft_skill", "aliases": ["Leadership", "Team Lead", "Mentoring", "Project Management"], "disambiguation": "standard" },
     { "canonical_key": "agile", "display_name": "Agile & Scrum", "category": "soft_skill", "aliases": ["Agile", "Scrum", "Kanban", "Sprint Planning"], "disambiguation": "standard" },
-    { "canonical_key": "technical_writing", "display_name": "Technical Writing", "category": "soft_skill", "aliases": ["Technical Writing", "API Documentation", "Technical Documentation"], "disambiguation": "standard" }
+    { "canonical_key": "technical_writing", "display_name": "Technical Writing", "category": "soft_skill", "aliases": ["Technical Writing", "API Documentation", "Technical Documentation"], "disambiguation": "standard" },
+
+    { "canonical_key": "dotnet", "display_name": ".NET", "category": "framework", "aliases": [".NET", "ASP.NET", ".NET Core"], "disambiguation": "standard" },
+    { "canonical_key": "mcp", "display_name": "Model Context Protocol (MCP)", "category": "data_ml", "aliases": ["Model Context Protocol", "MCP"], "disambiguation": "strict_upper" },
+    { "canonical_key": "supabase", "display_name": "Supabase", "category": "database", "aliases": ["Supabase"], "disambiguation": "standard", "implies": ["postgresql"] },
+    { "canonical_key": "vector_db", "display_name": "Vector Databases", "category": "database", "aliases": ["Vector Database", "Vector Databases", "pgvector", "Pinecone", "ChromaDB", "FAISS", "Qdrant"], "disambiguation": "standard" },
+    { "canonical_key": "dbms", "display_name": "DBMS", "category": "database", "aliases": ["Database Management Systems", "Database Management System", "DBMS"], "disambiguation": "standard", "implies": ["sql"] },
+    { "canonical_key": "plotly", "display_name": "Plotly", "category": "tool", "aliases": ["Plotly", "Plotly Dash"], "disambiguation": "standard", "implies": ["data_visualization"] },
+    { "canonical_key": "vercel", "display_name": "Vercel", "category": "cloud", "aliases": ["Vercel"], "disambiguation": "standard" },
+    { "canonical_key": "netlify", "display_name": "Netlify", "category": "cloud", "aliases": ["Netlify"], "disambiguation": "standard" },
+    { "canonical_key": "dsa", "display_name": "Data Structures & Algorithms", "category": "concept", "aliases": ["Data Structures & Algorithms", "Data Structures and Algorithms", "Data Structures", "Algorithms", "DSA"], "disambiguation": "strict_dsa" },
+    { "canonical_key": "cybersecurity", "display_name": "Cybersecurity", "category": "concept", "aliases": ["Cybersecurity", "Cyber Security", "Information Security", "Threat Detection", "Intrusion Detection"], "disambiguation": "standard" }
   ]
 }

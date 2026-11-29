@@ -55,6 +55,21 @@ def _version_to_dto(version: ResumeVersion) -> ResumeVersionDetailDTO:
         )
         for w in (version.parse_warnings_json or [])
     ]
+    payload = dict(version.structured_payload_json or {})
+    conf = float(version.extraction_confidence)
+    status = str(payload.get("extraction_confidence_status") or "")
+    if not status:
+        if conf >= 0.85:
+            status = "HIGH CONFIDENCE"
+        elif conf >= 0.65:
+            status = "MODERATE CONFIDENCE"
+        elif conf >= 0.40:
+            status = "LOW CONFIDENCE"
+        else:
+            status = "INSUFFICIENT EVIDENCE"
+    raw_signals = payload.get("confidence_signals") or {}
+    conf_signals = {str(k): float(v) for k, v in raw_signals.items()} if isinstance(raw_signals, dict) else {}
+
     return ResumeVersionDetailDTO(
         version_id=version.id,
         version_number=version.version_number,
@@ -64,10 +79,12 @@ def _version_to_dto(version: ResumeVersion) -> ResumeVersionDetailDTO:
         candidate_label=version.candidate_label,
         contact_flags={k: bool(v) for k, v in (version.contact_flags_json or {}).items()},
         masked_contact=dict(version.masked_contact_json or {}),
-        structured_payload=dict(version.structured_payload_json or {}),
+        structured_payload=payload,
         raw_text=version.raw_text,
         word_count=version.word_count,
-        extraction_confidence=float(version.extraction_confidence),
+        extraction_confidence=conf,
+        extraction_confidence_status=status,
+        confidence_signals=conf_signals,
         parse_warnings=warnings,
         sections=[ResumeSectionDTO.model_validate(sec) for sec in sorted_sections],
         created_at=version.created_at,
@@ -131,6 +148,8 @@ def _build_builder_header_section(contact: BuilderContactDTO) -> SegmentedSectio
         if item
     ]
     lines = [contact.full_name]
+    if contact.headline:
+        lines.append(contact.headline)
     if parts:
         lines.append(" | ".join(parts))
     return SegmentedSection(
@@ -176,6 +195,11 @@ def _persist_new_version(
     file_size_bytes: int | None = None,
     base_warnings: list | None = None,
     layout_penalty: float = 0.0,
+    extracted_links: list[str] | None = None,
+    replacement_char_count: int = 0,
+    pua_char_count: int = 0,
+    hidden_text_spans: list[dict[str, object]] | None = None,
+    is_builder_source: bool = False,
     candidate_label_override: str | None = None,
     extra_payload: dict | None = None,
 ) -> ResumeVersion:
@@ -184,6 +208,11 @@ def _persist_new_version(
         sections=sections,
         base_warnings=list(base_warnings or []),
         layout_penalty=layout_penalty,
+        extracted_links=extracted_links,
+        replacement_char_count=replacement_char_count,
+        pua_char_count=pua_char_count,
+        hidden_text_spans=hidden_text_spans,
+        is_builder_source=is_builder_source,
     )
     warnings_json = [
         {"code": w.code, "severity": w.severity, "message": w.message}
@@ -194,6 +223,11 @@ def _persist_new_version(
         **(extra_payload or {}),
         "user_edited": False,
     }
+    if is_builder_source and isinstance(extra_payload, dict):
+        b_contact = extra_payload.get("builder_contact")
+        if isinstance(b_contact, dict) and str(b_contact.get("location") or "").strip():
+            payload_json["has_location"] = True
+            payload_json["location"] = str(b_contact.get("location")).strip()
     candidate_label = candidate_label_override or entities.candidate_label
     if candidate_label:
         payload_json["candidate_label"] = candidate_label
@@ -292,6 +326,11 @@ def parse_and_persist_upload(
         file_size_bytes=meta.size_bytes,
         base_warnings=parsed.warnings,
         layout_penalty=parsed.layout_penalty,
+        extracted_links=parsed.extracted_links,
+        replacement_char_count=parsed.replacement_char_count,
+        pua_char_count=parsed.pua_char_count,
+        hidden_text_spans=parsed.hidden_text_spans,
+        is_builder_source=False,
         extra_payload={"page_count": parsed.page_count},
     )
 
@@ -328,6 +367,7 @@ def create_builder_resume(
         template_slug=dto.template_slug,
         raw_text=raw_text,
         sections=sections,
+        is_builder_source=True,
         candidate_label_override=dto.contact.full_name,
         extra_payload={"builder_contact": dto.contact.model_dump(mode="json")},
     )
@@ -373,6 +413,7 @@ def create_builder_version(
         template_slug=dto.template_slug,
         raw_text=raw_text,
         sections=sections,
+        is_builder_source=True,
         candidate_label_override=dto.contact.full_name,
         extra_payload={"builder_contact": dto.contact.model_dump(mode="json")},
     )
@@ -551,16 +592,6 @@ def update_parsed_version(
             for sec in sorted(version.sections, key=lambda s: s.order_index)
         ]
         edited_text = compose_sections_text(segmented)
-        derived = extract_structured_resume_entities(
-            raw_text=edited_text,
-            sections=segmented,
-            base_warnings=[],
-            layout_penalty=0.0,
-        )
-
-        if dto.contact is None and not explicit_candidate_label and derived.candidate_label is not None:
-            version.candidate_label = derived.candidate_label
-
         prev_payload = dict(version.structured_payload_json or {})
         preserved_page_count = prev_payload.get("page_count")
         preserved_contact = (
@@ -568,12 +599,29 @@ def update_parsed_version(
             if dto.contact is not None
             else prev_payload.get("builder_contact")
         )
+        preserved_hidden = prev_payload.get("hidden_text_spans")
+        derived = extract_structured_resume_entities(
+            raw_text=edited_text,
+            sections=segmented,
+            base_warnings=[],
+            layout_penalty=0.0,
+            hidden_text_spans=preserved_hidden if isinstance(preserved_hidden, list) else None,
+            is_builder_source=(resume.source_type == "builder"),
+        )
+
+        if dto.contact is None and not explicit_candidate_label and derived.candidate_label is not None:
+            version.candidate_label = derived.candidate_label
+
         current_payload = {
             **derived.structured_payload,
             **({"page_count": preserved_page_count} if preserved_page_count is not None else {}),
             **({"builder_contact": preserved_contact} if preserved_contact is not None else {}),
         }
+        if isinstance(preserved_contact, dict) and str(preserved_contact.get("location") or "").strip():
+            current_payload["has_location"] = True
+            current_payload["location"] = str(preserved_contact.get("location")).strip()
         version.word_count = len(edited_text.split())
+        version.extraction_confidence = derived.extraction_confidence
         version.contact_flags_json = derived.contact_flags
         version.masked_contact_json = derived.masked_contact
     else:
@@ -615,11 +663,13 @@ def export_resume_version_pdf(
     builder_contact = (version.structured_payload_json or {}).get("builder_contact")
 
     candidate_label = version.candidate_label
+    headline: str | None = None
     contact_lines: list[str] = []
     if isinstance(builder_contact, dict):
         full_name = str(builder_contact.get("full_name") or "").strip()
         if full_name:
             candidate_label = full_name
+        headline = str(builder_contact.get("headline") or "").strip() or None
         items = [
             str(builder_contact.get(k) or "").strip()
             for k in ("email", "phone", "location", "github", "linkedin", "portfolio")
@@ -648,6 +698,7 @@ def export_resume_version_pdf(
     pdf_input = BuilderPdfInput(
         title=resume.title,
         candidate_label=candidate_label,
+        headline=headline,
         template_slug=template_slug,  # type: ignore[arg-type]
         contact_lines=tuple(contact_lines),
         sections=tuple(

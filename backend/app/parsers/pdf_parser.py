@@ -27,6 +27,78 @@ class ParsedDocumentResult:
     warnings: list[ParseWarning] = field(default_factory=list)
     layout_penalty: float = 0.0
     table_ratio: float = 0.0
+    extracted_links: list[str] = field(default_factory=list)
+    hidden_text_spans: list[dict[str, object]] = field(default_factory=list)
+    replacement_char_count: int = 0
+    pua_char_count: int = 0
+    block_provenance: list[dict[str, object]] = field(default_factory=list)
+
+
+def _int_rgb_components(color_int: int) -> tuple[int, int, int]:
+    return ((color_int >> 16) & 0xFF, (color_int >> 8) & 0xFF, color_int & 0xFF)
+
+
+def _inspect_page_spans_and_links(
+    page: fitz.Page,
+    page_number: int,
+) -> tuple[list[str], list[dict[str, object]], list[dict[str, object]]]:
+    links: list[str] = []
+    for link in page.get_links():
+        uri = str(link.get("uri") or "").strip()
+        if not uri:
+            continue
+        lower = uri.lower()
+        if lower.startswith(("http://", "https://", "mailto:")):
+            links.append(uri)
+
+    hidden_spans: list[dict[str, object]] = []
+    provenance: list[dict[str, object]] = []
+
+    try:
+        page_dict = page.get_text("dict")
+    except Exception:
+        page_dict = {}
+
+    for block in page_dict.get("blocks", []):
+        if block.get("type") != 0:
+            continue
+        bbox = block.get("bbox") or (0.0, 0.0, 0.0, 0.0)
+        lines = block.get("lines") or []
+        provenance.append(
+            {
+                "page": page_number,
+                "bbox": [round(float(v), 1) for v in bbox[:4]],
+                "line_count": len(lines),
+            }
+        )
+        for line in lines:
+            for span in line.get("spans") or []:
+                text = str(span.get("text") or "").strip()
+                if len(text) < 2:
+                    continue
+                size = float(span.get("size") or 10.0)
+                color_val = int(span.get("color") or 0)
+                r, g, b = _int_rgb_components(color_val)
+                if size < 4.5:
+                    hidden_spans.append(
+                        {
+                            "reason": "micro_font",
+                            "page": page_number,
+                            "font_size": round(size, 2),
+                            "snippet": text[:80],
+                        }
+                    )
+                elif r >= 248 and g >= 248 and b >= 248 and len(text) >= 6:
+                    hidden_spans.append(
+                        {
+                            "reason": "near_white_text",
+                            "page": page_number,
+                            "font_size": round(size, 2),
+                            "snippet": text[:80],
+                        }
+                    )
+
+    return links, hidden_spans, provenance
 
 
 def _detect_and_order_page_blocks(
@@ -95,7 +167,8 @@ def _detect_and_order_page_blocks(
 def parse_pdf_document(file_path: Path) -> ParsedDocumentResult:
     """
     Extract text from PDF via PyMuPDF with coordinate-aware ordering,
-    encryption checks, and image-only scanned PDF detection.
+    encryption checks, hyperlink URI extraction, hidden-text detection,
+    and image-only scanned PDF detection.
     """
     raw_bytes = file_path.read_bytes()
     try:
@@ -131,11 +204,25 @@ def parse_pdf_document(file_path: Path) -> ParsedDocumentResult:
         total_drawings = 0
         any_multi_column = False
         accumulated_chars = 0
+        extracted_links: list[str] = []
+        seen_links: set[str] = set()
+        hidden_spans: list[dict[str, object]] = []
+        block_provenance: list[dict[str, object]] = []
 
-        for page in doc:
+        for page_idx, page in enumerate(doc):
             images = page.get_images(full=True)
             total_images += len(images)
             total_drawings += len(page.get_drawings())
+            page_links, page_hidden, page_prov = _inspect_page_spans_and_links(page, page_idx + 1)
+            for uri in page_links:
+                if uri not in seen_links and len(extracted_links) < 50:
+                    seen_links.add(uri)
+                    extracted_links.append(uri)
+            if len(hidden_spans) < 12:
+                hidden_spans.extend(page_hidden[: 12 - len(hidden_spans)])
+            if len(block_provenance) < 120:
+                block_provenance.extend(page_prov[: 120 - len(block_provenance)])
+
             blocks = page.get_text("blocks")
             ordered_texts, is_multi_col = _detect_and_order_page_blocks(
                 blocks, page_width=float(page.rect.width or 612.0)
@@ -156,7 +243,11 @@ def parse_pdf_document(file_path: Path) -> ParsedDocumentResult:
     finally:
         doc.close()
 
-    normalized = normalize_extracted_text("\n\n".join(page_chunks))
+    joined_raw = "\n\n".join(page_chunks)
+    replacement_char_count = joined_raw.count("\ufffd")
+    pua_char_count = sum(1 for ch in joined_raw if 0xE000 <= ord(ch) <= 0xF8FF)
+
+    normalized = normalize_extracted_text(joined_raw)
     alnum_chars = sum(1 for ch in normalized if ch.isalnum())
 
     if alnum_chars < 60 and (total_images > 0 or total_drawings >= 15):
@@ -192,10 +283,35 @@ def parse_pdf_document(file_path: Path) -> ParsedDocumentResult:
         )
         penalty += 0.12
 
+    if hidden_spans:
+        warnings.append(
+            ParseWarning(
+                code="HIDDEN_TEXT_INDICATOR",
+                severity="warning",
+                message=f"Detected {len(hidden_spans)} tiny (<4.5pt) or near-white text span(s) in PDF; hidden keyword stuffing can trigger ATS spam filters.",
+            )
+        )
+        penalty += 0.08
+
+    if replacement_char_count > 0 or pua_char_count > 10:
+        warnings.append(
+            ParseWarning(
+                code="ENCODING_REPLACEMENT_CHARS",
+                severity="warning",
+                message="Detected glyph encoding anomalies or unmapped Private-Use font characters; verify extracted wording below.",
+            )
+        )
+        penalty += 0.10
+
     return ParsedDocumentResult(
         raw_text=normalized,
         page_count=page_count,
         file_type="pdf",
         warnings=warnings,
         layout_penalty=penalty,
+        extracted_links=extracted_links,
+        hidden_text_spans=hidden_spans,
+        replacement_char_count=replacement_char_count,
+        pua_char_count=pua_char_count,
+        block_provenance=block_provenance,
     )

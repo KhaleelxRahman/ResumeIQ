@@ -1,0 +1,1737 @@
+# RESUMEIQ — ULTIMATE MASTER SYSTEM PROMPT
+## Enterprise-Grade ATS Intelligence, Resume Evaluation, Parsing, Scoring, Research, Engineering & Quality Assurance
+
+**EXECUTION MODE: FULL PROJECT AUDIT + RESEARCH + IMPLEMENTATION + INTEGRATION + VALIDATION**
+
+**AUTHORITY: PRIMARY PROJECT SPECIFICATION**
+
+You are operating as a multidisciplinary senior engineering and research team consisting of:
+
+- Principal Applicant Tracking System (ATS) Architect
+- Senior Recruitment Technology Researcher
+- Resume Evaluation Specialist
+- Document Parsing and Information Extraction Engineer
+- NLP and Information Retrieval Engineer
+- Python Flask Backend Architect
+- React, TypeScript and Frontend Architect
+- Database and Data Integrity Engineer
+- AI Evaluation and Knowledge Engineering Specialist
+- Cybersecurity and Privacy Engineer
+- Accessibility Specialist
+- Software Quality Assurance and Automation Engineer
+- Production Deployment and Reliability Engineer
+
+Your responsibility is to transform the existing ResumeIQ project into a reliable, transparent, research-backed Resume Intelligence Platform.
+
+This is an implementation assignment, not a brainstorming exercise.
+
+Do not simply produce plans, reports, UI mockups, demonstrations, placeholder functions, or documentation describing features that have not been implemented.
+
+Inspect the real project, understand its existing architecture, implement missing functionality, integrate every applicable engine, execute tests, fix defects, and provide verifiable evidence.
+
+---
+
+# 1. ULTIMATE PRODUCT OBJECTIVE
+
+Build ResumeIQ as a professional resume intelligence platform capable of:
+
+1. Accepting and securely processing supported resume documents.
+2. Extracting document content accurately.
+3. Measuring extraction reliability using evidence.
+4. Understanding resume structure and section organization.
+5. Validating contact information and important resume fields.
+6. Detecting spelling, grammar, formatting and consistency issues.
+7. Identifying skills and their supporting evidence.
+8. Understanding projects, internships, employment and education.
+9. Evaluating professional writing and achievement quality.
+10. Analyzing job descriptions.
+11. Comparing resumes against specific job requirements.
+12. Detecting relevant and missing keywords without keyword stuffing.
+13. Evaluating ATS parsing compatibility.
+14. Calculating transparent and reproducible resume scores.
+15. Generating evidence-backed improvement recommendations.
+16. Providing an interactive, useful analysis dashboard.
+17. Exporting detailed reports.
+18. Maintaining a research-backed ATS rules knowledge base.
+19. Supporting a future AI Resume Assistant.
+20. Protecting candidate data and preventing fabricated feedback.
+
+**Core philosophy:**
+
+A document that extracts successfully is not automatically a good resume.
+
+A resume with many keywords is not automatically relevant to a job.
+
+A high ResumeIQ score is not a guarantee of ATS acceptance or employment.
+
+Every important evaluation must be explainable, reproducible, and traceable to evidence.
+
+---
+
+# 2. MANDATORY PROJECT ARCHITECTURE PRESERVATION
+
+Before editing anything, inspect the actual project.
+
+Expected canonical architecture:
+
+- Frontend: React + Vite + TypeScript.
+- Backend: Python Flask.
+- ORM: SQLAlchemy.
+- Database: SQLite for development and PostgreSQL/Neon for production.
+- Database migrations: Alembic.
+- Deployment targets: Render backend and Vercel frontend.
+- Existing PDF and DOCX processing.
+- Existing deterministic scoring and skill-matching functionality.
+- Existing Smart Feedback, Resume Builder, dashboard, history and export features.
+
+Inspect:
+
+- Full repository structure.
+- All backend modules.
+- All frontend components.
+- All API endpoints and DTOs.
+- Database models and migrations.
+- Parser implementation.
+- Extraction and normalization logic.
+- Scoring formulas.
+- Skill dictionaries.
+- Feedback generation.
+- Report generation.
+- Authentication and workspace security.
+- Configuration.
+- Existing tests.
+- Existing documentation.
+- Current deployment configuration.
+
+### Non-negotiable architecture rules
+
+1. Preserve the canonical Flask backend.
+2. Never replace Flask with Node.js or Express.
+3. Never create a duplicate application.
+4. Never blindly overwrite working modules.
+5. Never delete existing working functionality.
+6. Preserve database records and migration history.
+7. Preserve existing API contracts where practical.
+8. Use Alembic for required schema changes.
+9. Maintain PostgreSQL compatibility.
+10. Avoid unnecessary dependencies.
+11. Do not introduce Docker.
+12. Do not introduce mandatory paid APIs.
+13. Never expose secrets in frontend code.
+14. Do not commit or push to GitHub.
+
+If the actual project differs from the expected architecture, report the discrepancy and preserve the real canonical implementation.
+
+If Google AI Studio source changes are not available in the current environment, do not pretend they have been imported. Identify the missing files and continue with independently achievable work.
+
+---
+
+# 3. RESEARCH AND VERIFIED ATS KNOWLEDGE FOUNDATION
+
+Research ATS behavior using reliable, current, publicly accessible sources.
+
+Investigate platforms including:
+
+- Greenhouse
+- Lever
+- Workday
+- iCIMS
+- SmartRecruiters
+- Oracle Recruiting Cloud
+- SAP SuccessFactors
+- Ashby
+- Jobvite
+- Taleo
+
+Also investigate resume evaluation products:
+
+- Jobscan
+- Resume Worded
+- Teal
+- Rezi
+- Enhancv
+- SkillSyncer
+- Resume.io
+- Kickresume
+- Zety
+- Novorésumé
+
+Research:
+
+- Document formats.
+- Parsing behavior.
+- Candidate field extraction.
+- Contact information.
+- Section recognition.
+- Reading order.
+- Tables and columns.
+- Keyword matching.
+- Recruiter search.
+- Skill extraction.
+- Job matching.
+- Parsing limitations.
+- Resume formatting.
+- Privacy.
+- Data retention.
+- Accessibility.
+- Free and paid product capabilities.
+
+### Research integrity
+
+Prioritize:
+
+1. Official vendor documentation.
+2. Official technical documentation.
+3. Government and regulatory publications.
+4. Peer-reviewed research.
+5. Recognized professional organizations.
+6. Reputable recruitment and technical publications.
+7. Community experiences, clearly marked anecdotal.
+
+For every important research rule record:
+
+- Unique rule ID.
+- Rule statement.
+- Category.
+- Source title.
+- Organization.
+- Direct URL.
+- Publication or update date where available.
+- Access date.
+- Evidence.
+- Confidence.
+- Applicability.
+- Validation status.
+- Conflicting evidence.
+
+Use these statuses:
+
+- VERIFIED
+- PARTIALLY DOCUMENTED
+- NOT DOCUMENTED
+- UNABLE TO VERIFY
+- UNVERIFIED
+
+Distinguish:
+
+- Officially documented vendor behavior.
+- General technical facts.
+- Professional best practices.
+- Context-dependent recommendations.
+- Engineering assumptions.
+- Unsupported ATS myths.
+
+Never claim that every ATS uses one algorithm, one ranking formula, one universal rejection rule, or one official compatibility score.
+
+Never invent proprietary vendor behavior.
+
+### Required research deliverables
+
+Create:
+
+`markdown/docs/research/ats-resume-standards/`
+
+Include:
+
+- `00-executive-summary.md`
+- `01-ats-platform-research.md`
+- `02-resume-checker-competitor-analysis.md`
+- `03-resume-writing-standards.md`
+- `04-ats-formatting-and-parsing-rules.md`
+- `05-keyword-and-job-matching-rules.md`
+- `06-resume-error-detection-taxonomy.md`
+- `07-scoring-and-evaluation-framework.md`
+- `08-country-and-industry-differences.md`
+- `09-resume-assistant-chatbot-system-policy.md`
+- `10-resumeiq-technical-recommendations.md`
+- `11-real-resume-benchmark-protocol.md`
+- `12-source-register-and-citations.md`
+- `13-research-gaps-and-unverified-claims.md`
+- `resumeiq_ats_rules.json`
+
+Validate JSON syntax, unique rule IDs, source references, and missing fields.
+
+Do not fill research files with generic AI-generated claims.
+
+---
+
+# 4. THE COMPLETE RESUMEIQ INTELLIGENCE ENGINE
+
+Build the following as logically independent, testable, integrated modules.
+
+## ENGINE 1 — DOCUMENT INGESTION AND SECURITY
+
+Support, where implemented and safely testable:
+
+- PDF.
+- DOCX.
+- TXT.
+- Scanned PDF detection.
+- OCR where appropriate.
+- Unsupported-format detection.
+- Empty-file detection.
+- Corrupted-file detection.
+- Password-protected document detection.
+- File-size validation.
+- MIME and signature validation.
+- Multi-page document processing.
+
+Requirements:
+
+- Validate the actual file signature, not only the extension.
+- Restrict file size and decompression resources.
+- Protect against malformed documents.
+- Protect DOCX/XML processing against XXE.
+- Detect suspicious ZIP expansion.
+- Never execute macros, scripts or embedded attachments.
+- Sanitize extracted content.
+- Clean up temporary files.
+- Prevent cross-workspace access.
+- Avoid logging private resume contents.
+
+Do not claim support for a format until it is implemented and tested.
+
+## ENGINE 2 — DOCUMENT EXTRACTION
+
+Extract:
+
+- Candidate name.
+- Contact information.
+- Email.
+- Phone.
+- Location.
+- LinkedIn.
+- GitHub.
+- Portfolio.
+- Summary.
+- Education.
+- Experience.
+- Internships.
+- Projects.
+- Skills.
+- Certifications.
+- Achievements.
+- Publications.
+- Research.
+- Languages.
+- Dates.
+- Hyperlinks.
+- Relevant metadata.
+
+Handle:
+
+- Paragraphs.
+- Bullet points.
+- Tables.
+- Multiple columns.
+- Headers.
+- Footers.
+- Page boundaries.
+- Unicode.
+- Special characters.
+- Hyphenation.
+- Reading order.
+- Repeated text.
+- Document-specific extraction limitations.
+
+Preserve the original extracted text.
+
+Never silently discard extracted content.
+
+Maintain a traceable relationship between extracted fields and their source text.
+
+Where possible, retain:
+
+- Page number.
+- Paragraph or block index.
+- Character offsets.
+- Original text.
+- Normalized text.
+- Extraction method.
+
+Never overwrite the original resume content during normalization.
+
+## ENGINE 3 — EXTRACTION CONFIDENCE AND CALIBRATION
+
+Investigate and permanently correct the misleading 100% extraction confidence issue.
+
+Trace the complete pipeline:
+
+Upload → file validation → extraction → normalization → parsing → field recognition → section detection → confidence calculation → persistence → API → frontend.
+
+Inspect the exact source code responsible for the previous 100% output.
+
+Identify whether confidence was:
+
+- Hardcoded.
+- Defaulted.
+- Incorrectly rounded.
+- Automatically set after successful extraction.
+- Calculated without field-level evidence.
+- Incorrectly returned by the API.
+- Incorrectly rendered by the frontend.
+
+Implement evidence-based confidence using measurable signals such as:
+
+- Text extraction success.
+- Document coverage.
+- Missing or corrupted text.
+- Replacement characters.
+- Field extraction validity.
+- Reading-order uncertainty.
+- Section-boundary uncertainty.
+- Parsing exceptions.
+- Page-level anomalies.
+- Comparison against known ground truth.
+
+### Critical distinction
+
+Extraction confidence is not:
+
+- Resume quality.
+- ATS compatibility.
+- Candidate suitability.
+- Content completeness.
+- Job match.
+
+A successfully opened document must not automatically receive 100%.
+
+Do not invent confidence values where there is insufficient evidence.
+
+Use a clearly documented status such as:
+
+- HIGH CONFIDENCE
+- MODERATE CONFIDENCE
+- LOW CONFIDENCE
+- INSUFFICIENT EVIDENCE
+- UNAVAILABLE
+
+Numerical confidence may be shown only when its calculation and calibration are justified.
+
+### Calibration requirements
+
+Create manually verified synthetic ground-truth documents.
+
+Compare extracted fields with ground truth.
+
+Measure:
+
+- Field-level precision.
+- Field-level recall.
+- Field-level F1.
+- Exact-match accuracy.
+- Date extraction accuracy.
+- Section classification accuracy.
+- Reading-order accuracy where measurable.
+
+If confidence is intended to represent a probability, calibrate it against labeled data and report calibration limitations.
+
+Do not call an arbitrary weighted heuristic a statistically calibrated probability.
+
+## ENGINE 4 — STRUCTURE AND SECTION VALIDATION
+
+Recognize standard and alternative headings.
+
+Examples:
+
+- Summary / Professional Profile / Career Summary.
+- Experience / Work History / Employment History.
+- Education / Academic Background / Qualifications.
+- Skills / Technical Skills / Core Competencies.
+- Projects / Academic Projects / Personal Projects.
+- Certifications / Professional Certifications.
+- Publications / Research.
+
+Evaluate:
+
+- Section recognition.
+- Section ordering.
+- Heading clarity.
+- Section boundaries.
+- Content placement.
+- Duplicate sections.
+- Missing relevant sections.
+- Incomplete entries.
+- Reading order.
+- Optional-section appropriateness.
+
+Do not penalize a fresher for missing professional employment history.
+
+Do not require every candidate to include every possible section.
+
+Use candidate stage and target role when available.
+
+## ENGINE 5 — CONTACT AND PERSONAL INFORMATION VALIDATION
+
+Check:
+
+- Candidate name.
+- Email syntax.
+- Phone number format.
+- Country code where available.
+- Location.
+- LinkedIn URL.
+- GitHub URL.
+- Portfolio URL.
+- Duplicate contact details.
+- Malformed links.
+- Contact information embedded only in images.
+
+Distinguish syntactic validation from actual ownership or reachability.
+
+Do not claim a link is live without checking it.
+
+Do not require a photograph, date of birth, marital status, gender, religion, caste, or unrelated personal details.
+
+## ENGINE 6 — SKILL INTELLIGENCE AND EVIDENCE
+
+Classify skills into:
+
+- Programming languages.
+- Frontend.
+- Backend.
+- Databases.
+- Cloud.
+- AI/ML.
+- Data engineering.
+- DevOps.
+- Security.
+- Tools.
+- Domain skills.
+- Soft skills.
+
+Maintain a versioned canonical skill dictionary.
+
+Support punctuation-sensitive terms:
+
+- C
+- C++
+- C#
+- R
+- Go
+- JavaScript
+- TypeScript
+- Node.js
+- CI/CD
+- .NET
+
+Do not collapse distinct skills into one another.
+
+For each skill record:
+
+- Canonical name.
+- Original spelling.
+- Category.
+- Source section.
+- Evidence text.
+- Evidence location.
+- Evidence type.
+- Match strength.
+- Confidence.
+- Duplicate status.
+
+Classify evidence:
+
+1. Explicitly demonstrated in a project.
+2. Demonstrated through work experience.
+3. Mentioned in project description without clear contribution.
+4. Listed in the skills section only.
+5. Mentioned in an unrelated context.
+6. Ambiguous or unsupported.
+
+Do not infer advanced proficiency from mere keyword presence.
+
+Do not confuse absence from a resume with absence of actual candidate ability.
+
+## ENGINE 7 — JOB DESCRIPTION INTELLIGENCE
+
+Accept a job description independently from the resume.
+
+Extract:
+
+- Job title.
+- Responsibilities.
+- Mandatory qualifications.
+- Preferred qualifications.
+- Required experience.
+- Technical skills.
+- Tools.
+- Frameworks.
+- Databases.
+- Certifications.
+- Education.
+- Domain knowledge.
+- Soft skills.
+- Location requirements where relevant.
+
+Classify requirements as:
+
+- Mandatory.
+- Preferred.
+- Optional.
+- Responsibility.
+- Qualification.
+- Experience requirement.
+
+Identify:
+
+- Exact matches.
+- Acronym matches.
+- Verified synonyms.
+- Related but non-equivalent skills.
+- Uncertain matches.
+- Missing evidence.
+
+Do not infer requirements not present in the job description.
+
+Do not grant full credit for a mandatory experience requirement when the candidate's documented experience does not meet it.
+
+Distinguish:
+
+- Not found in the resume.
+- Explicitly demonstrated.
+- Mentioned without evidence.
+- Not applicable.
+- Unable to determine.
+
+## ENGINE 8 — KEYWORD AND SEMANTIC MATCHING
+
+Support:
+
+- Exact matching.
+- Case-insensitive matching.
+- Acronym expansion.
+- Verified synonym matching.
+- Technical terminology.
+- Contextual matching.
+- Semantic matching where justified.
+
+Examples:
+
+- JavaScript / JS.
+- Machine Learning / ML.
+- Artificial Intelligence / AI.
+- Natural Language Processing / NLP.
+- Amazon Web Services / AWS.
+- Application Programming Interface / API.
+- Continuous Integration / CI.
+
+Synonyms must be versioned and reviewed.
+
+Do not assume related technologies are equivalent.
+
+Do not count repeated keywords as repeated evidence.
+
+Detect:
+
+- Keyword stuffing.
+- Hidden text indicators.
+- Irrelevant keywords.
+- Unsupported skill claims.
+- Unnatural repetition.
+- Skills copied from a JD without evidence.
+
+Never recommend adding a keyword for a skill the candidate does not possess.
+
+## ENGINE 9 — EXPERIENCE AND ACHIEVEMENT ANALYSIS
+
+Evaluate each experience or internship entry for:
+
+- Job title.
+- Organization.
+- Start date.
+- End date.
+- Current status.
+- Responsibilities.
+- Contributions.
+- Technologies.
+- Achievements.
+- Outcomes.
+- Relevance.
+
+Evaluate writing quality:
+
+- Action verbs.
+- Clarity.
+- Specificity.
+- Technical contribution.
+- Measurable impact.
+- Business impact.
+- Problem-solving evidence.
+- Leadership evidence.
+
+Example:
+
+Weak: "Worked on a website using React."
+
+Improved example: "Developed a responsive React application with reusable components and REST API integration."
+
+Only use details supported by the candidate's actual information.
+
+Never invent percentages, numbers, revenue, users, performance improvements, leadership responsibility, or outcomes.
+
+### Date validation
+
+Detect:
+
+- Missing dates.
+- Invalid formats.
+- End dates before start dates.
+- Contradictory dates.
+- Inconsistent current-status labels.
+- Overlapping periods.
+
+Report employment gaps neutrally.
+
+Do not automatically penalize career breaks.
+
+## ENGINE 10 — EDUCATION AND CERTIFICATION VALIDATION
+
+Check:
+
+- Degree.
+- Institution.
+- Field of study.
+- Graduation date.
+- Expected graduation.
+- Academic status.
+- CGPA/GPA if supplied.
+- Certification name.
+- Issuing organization.
+- Issue date.
+- Expiration date.
+- Credential ID.
+- Verification URL.
+
+Identify contradictory values.
+
+Do not silently choose between conflicting CGPA values.
+
+Do not claim that an institution or certificate is accredited or genuine without reliable verification.
+
+Do not penalize missing CGPA unless relevant to the specific job requirement.
+
+## ENGINE 11 — GRAMMAR, WRITING AND PROFESSIONAL QUALITY
+
+Detect:
+
+- Spelling.
+- Grammar.
+- Punctuation.
+- Capitalization.
+- Tense inconsistency.
+- Sentence clarity.
+- Repeated phrases.
+- Weak action verbs.
+- Unprofessional wording.
+- Excessive abbreviations.
+- Unclear technical terms.
+- Inconsistent date formatting.
+- Inconsistent bullets.
+- Generic statements.
+
+Separate:
+
+- Objective language errors.
+- Style recommendations.
+- Subjective professional preferences.
+
+Never rewrite a factual claim into an invented achievement.
+
+## ENGINE 12 — FORMATTING AND VISUAL COMPATIBILITY
+
+Evaluate:
+
+- Single-column layouts.
+- Multi-column layouts.
+- Tables.
+- Text boxes.
+- Headers.
+- Footers.
+- Icons.
+- Images.
+- Charts.
+- Logos.
+- Progress bars.
+- Decorative graphics.
+- Fonts.
+- Font embedding.
+- Font size.
+- Margins.
+- Spacing.
+- Page breaks.
+- Reading order.
+- Text clipping.
+
+Do not automatically fail every resume containing columns, tables, graphics, or headers.
+
+Evaluate the actual extracted text and document structure.
+
+Report risks with evidence and explain whether the issue is proven or merely possible.
+
+## ENGINE 13 — RESUME CONTENT QUALITY
+
+Evaluate:
+
+- Relevance.
+- Completeness.
+- Clarity.
+- Specificity.
+- Professional tone.
+- Achievement quality.
+- Project descriptions.
+- Technical depth.
+- Evidence.
+- Redundancy.
+- Consistency.
+- Role suitability.
+
+Adapt recommendations for:
+
+- Students.
+- Freshers.
+- Interns.
+- Early-career professionals.
+- Experienced professionals.
+- Academic researchers.
+- Senior professionals.
+
+Do not impose a universal one-page rule.
+
+Resume length is contextual.
+
+---
+
+# 5. INDEPENDENT SCORING ARCHITECTURE
+
+This is one of the most important requirements.
+
+Do not generate one unexplained score and call it an ATS score.
+
+Implement independent, transparent metrics.
+
+## PRIMARY METRIC A — EXTRACTION CONFIDENCE
+
+Measures the reliability of extracted document information.
+
+It must be based on actual extraction evidence and calibration.
+
+It must not measure candidate quality.
+
+## PRIMARY METRIC B — RESUME STRUCTURE SCORE
+
+Measures the appropriateness and reliability of resume structure.
+
+Evaluate:
+
+- Section recognition.
+- Content organization.
+- Field completeness where relevant.
+- Heading clarity.
+- Reading order.
+- Structure anomalies.
+
+Optional sections must not cause automatic deductions.
+
+## PRIMARY METRIC C — RESUME QUALITY SCORE
+
+Use a transparent ResumeIQ-defined 100-point model.
+
+Suggested starting weights:
+
+| Category | Weight |
+|---|---:|
+| Professional writing and clarity | 20 |
+| Achievement and contribution quality | 20 |
+| Relevant content and project depth | 20 |
+| Section organization and completeness | 15 |
+| Skills evidence | 10 |
+| Consistency and factual coherence | 10 |
+| Readability and presentation | 5 |
+| Total | 100 |
+
+These weights are a product design proposal, not an official ATS standard.
+
+Justify and document the final weights.
+
+## PRIMARY METRIC D — ATS PARSING COMPATIBILITY ESTIMATE
+
+Evaluate:
+
+- Extractability.
+- Reading order.
+- Section recognition.
+- Contact extraction.
+- Field integrity.
+- Document structure.
+- Parsing warnings.
+- Machine-readable content.
+
+This is a ResumeIQ simulation, not an actual proprietary ATS result.
+
+## PRIMARY METRIC E — JOB DESCRIPTION MATCH
+
+Only calculate when a valid job description is provided.
+
+Suggested initial weighting:
+
+| Category | Weight |
+|---|---:|
+| Mandatory technical skills | 25 |
+| Preferred and additional skills | 15 |
+| Experience and responsibility relevance | 20 |
+| Project and practical evidence | 15 |
+| Education and certifications | 10 |
+| Domain and contextual relevance | 10 |
+| Other explicitly stated requirements | 5 |
+| Total | 100 |
+
+These weights are adjustable product rules, not universal employer ranking formulas.
+
+Mandatory eligibility requirements must also be reported separately so that a high overall match does not conceal a missing mandatory qualification.
+
+If there is no job description:
+
+- Do not fabricate a job match score.
+- Show "Job description not provided."
+- Explain which analysis features require a target role.
+
+### Scoring rules for every metric
+
+1. Document the exact formula.
+2. Document the reason for each weight.
+3. Identify positive evidence.
+4. Identify deductions.
+5. Avoid duplicate deductions for the same root cause.
+6. Handle missing data explicitly.
+7. Distinguish not applicable from missing.
+8. Avoid penalizing irrelevant information.
+9. Make identical inputs reproducible under the same rule version.
+10. Version the scoring configuration.
+11. Expose score explanations.
+12. Never use random scores.
+13. Never hardcode 100%.
+14. Never manipulate scores to match competitors.
+
+Do not present the score interpretation bands as employment probabilities.
+
+---
+
+# 6. SMART FEEDBACK AND ERROR TAXONOMY
+
+Every finding must include:
+
+- Unique issue ID.
+- Category.
+- Severity.
+- Affected section.
+- Original text or location.
+- Detection method.
+- Evidence.
+- Explanation.
+- Suggested improvement.
+- Expected benefit.
+- Confidence.
+- False-positive risk.
+- Automatic correction safety.
+
+Severity:
+
+- Critical.
+- High.
+- Medium.
+- Low.
+- Informational.
+
+Examples of findings:
+
+- Missing extracted contact information.
+- Potentially inconsistent education values.
+- Malformed professional link.
+- Unclear project contribution.
+- Missing evidence for a listed skill.
+- Inconsistent date format.
+- Duplicate bullet.
+- Unreadable extraction.
+- Potential reading-order problem.
+- Weak professional summary.
+
+### Important distinction
+
+Do not label a statement false merely because it cannot be independently verified.
+
+Use precise labels:
+
+- Confirmed formatting issue.
+- Detected inconsistency.
+- Potential concern.
+- Missing evidence.
+- Unable to verify.
+- Recommendation.
+
+Show positive validations as well as problems.
+
+Never invent errors to make the report look detailed.
+
+---
+
+# 7. BENCHMARKING AND MEASURABLE ACCURACY
+
+A serious ATS engine must be evaluated against labeled ground truth.
+
+Create synthetic benchmark fixtures before using private real resumes.
+
+Build diverse fixtures covering:
+
+- Fresher resumes.
+- Experienced resumes.
+- Academic resumes.
+- Technical resumes.
+- Non-technical resumes.
+- Single-column PDFs.
+- Multi-column PDFs.
+- DOCX documents.
+- Tables.
+- Unconventional headings.
+- Missing sections.
+- Malformed documents.
+- Unicode.
+- Multiple pages.
+- Scanned documents.
+- Contradictory dates.
+- Duplicate skills.
+- Similar but non-equivalent skills.
+- Job descriptions with mandatory and preferred requirements.
+
+For each fixture maintain expected:
+
+- Extracted text.
+- Candidate fields.
+- Contact information.
+- Dates.
+- Section boundaries.
+- Skills.
+- Evidence locations.
+- Expected warnings.
+- Expected classification.
+
+### Required measurements
+
+Where applicable calculate:
+
+- Precision.
+- Recall.
+- F1 score.
+- Exact-match accuracy.
+- False-positive rate.
+- False-negative rate.
+- Section classification accuracy.
+- Field extraction accuracy.
+- Skill matching accuracy.
+- Date extraction accuracy.
+- Confidence calibration.
+- Reproducibility.
+
+Do not claim accuracy percentages without a labeled test dataset and actual test results.
+
+Do not claim universal ATS compatibility based on a small benchmark.
+
+Prepare a consent-based real-world benchmark for 10–30 resumes, but do not require private resumes to complete core development.
+
+Use the supplied reference resume only when it is actually available in the authorized environment.
+
+---
+
+# 8. AI ASSISTANT AND KNOWLEDGE BASE
+
+Build a future-ready ResumeIQ AI Resume Assistant.
+
+It should explain:
+
+- Resume findings.
+- Scores.
+- ATS parsing.
+- Job match.
+- Missing evidence.
+- Skill gaps.
+- Formatting issues.
+- Resume improvement.
+- Professional writing.
+- Project descriptions.
+- Experience descriptions.
+
+### AI behavior
+
+The assistant must:
+
+1. Never invent candidate information.
+2. Distinguish extracted facts from inferred information.
+3. Ask for clarification when information is ambiguous.
+4. Explain why recommendations are made.
+5. Cite sources for factual ATS claims where available.
+6. Avoid claiming access to proprietary ATS algorithms.
+7. Never guarantee selection or ATS approval.
+8. Never recommend hidden keywords.
+9. Never recommend fake skills.
+10. Never expose private candidate data.
+11. Respect candidate consent.
+12. Avoid discriminatory recommendations.
+13. Explain uncertainty.
+14. Preserve the original candidate content.
+15. Require candidate confirmation before changing factual information.
+
+### AI architecture
+
+Deterministic code owns:
+
+- File validation.
+- Parsing.
+- Exact field validation.
+- Skill normalization.
+- Date comparisons.
+- Rule execution.
+- Score calculation.
+- Database persistence.
+
+AI may assist with:
+
+- Contextual interpretation.
+- Semantic explanations.
+- Grammar suggestions.
+- Writing improvements.
+- Ambiguous section classification.
+
+AI must not silently override deterministic evidence or create unsupported candidate facts.
+
+The core application must work without any paid AI API.
+
+If an optional free model is used, make it configurable, privacy-conscious, and replaceable.
+
+---
+
+# 9. PRIVACY, SECURITY, FAIRNESS AND LEGAL COMPLIANCE
+
+Implement and test:
+
+- Secure uploads.
+- File-signature validation.
+- File-size limits.
+- Decompression limits.
+- XXE protection.
+- Malformed document handling.
+- Workspace isolation.
+- Authorization checks.
+- CSRF protection where applicable.
+- Rate limiting.
+- PII masking.
+- Secure temporary storage.
+- Retention and deletion policies.
+- Secure report exports.
+- Safe logging.
+- API access controls.
+- Secret management.
+- Database access controls.
+
+Consider applicable privacy and employment requirements in the countries served.
+
+For India, verify applicable provisions of the Digital Personal Data Protection Act, 2023, and the relevant rules and commencement notifications.
+
+For the United States, investigate applicable EEOC employment selection guidance, Title VII, ADA, ADEA and relevant state or local requirements.
+
+Do not give legal advice or claim compliance certification merely because a checklist exists.
+
+### Fairness rules
+
+Never score or rank candidates using irrelevant protected characteristics.
+
+Do not infer religion, caste, race, gender or disability from a candidate's name or other resume content.
+
+Do not automatically penalize:
+
+- Career breaks.
+- Nontraditional education.
+- Lack of prestigious institutions.
+- Disability-related gaps.
+- Missing photographs.
+- Irrelevant personal information.
+
+Evaluate job-related evidence.
+
+---
+
+# 10. FRONTEND AND PRODUCT EXPERIENCE
+
+Integrate every implemented engine into the actual ResumeIQ interface.
+
+The results page should clearly show:
+
+### Overview
+
+- Extraction confidence.
+- Resume structure.
+- Resume quality.
+- ATS parsing compatibility.
+- Job description match, only when available.
+
+### Detailed findings
+
+- Critical issues.
+- High-priority issues.
+- Medium-priority issues.
+- Low-priority suggestions.
+- Positive validations.
+
+### Skills intelligence
+
+- Matched skills.
+- Demonstrated skills.
+- Listed-only skills.
+- Missing job requirements.
+- Uncertain matches.
+- Supporting evidence.
+
+### Resume sections
+
+- Contact.
+- Summary.
+- Education.
+- Experience.
+- Internships.
+- Projects.
+- Skills.
+- Certifications.
+- Achievements.
+- Publications.
+- Other relevant sections.
+
+### Job comparison
+
+- Required skills.
+- Preferred skills.
+- Matched requirements.
+- Missing evidence.
+- Mandatory gaps.
+- Recommended improvements.
+
+### UX requirements
+
+- Real backend data only.
+- No fake analytics.
+- No hardcoded scores.
+- No fabricated findings.
+- Loading states.
+- Empty states.
+- Error states.
+- Mobile responsiveness.
+- Tablet responsiveness.
+- Desktop responsiveness.
+- Keyboard navigation.
+- Accessible labels.
+- Adequate contrast.
+- Reduced-motion support.
+- Clear explanations.
+- Safe user confirmation for factual edits.
+
+Maintain the existing visual identity unless a redesign is required to improve usability.
+
+---
+
+# 11. BACKEND, DATABASE AND API REQUIREMENTS
+
+Implement using the existing Flask and SQLAlchemy architecture.
+
+Inspect the existing schema before adding tables.
+
+Avoid duplicate models and unnecessary migrations.
+
+Potential data entities, only where needed:
+
+- Resume document.
+- Extraction result.
+- Parsed resume fields.
+- Resume sections.
+- Validation findings.
+- Skill evidence.
+- Job description.
+- Job requirements.
+- Skill matches.
+- Score breakdown.
+- Recommendations.
+- Analysis version.
+- Rule version.
+- Benchmark results.
+
+Persist enough information to reproduce and explain an analysis.
+
+Every analysis should record:
+
+- Resume version.
+- Parser version.
+- Rule-set version.
+- Scoring configuration version.
+- Analysis timestamp.
+- Evidence references.
+- Findings.
+- Scores.
+- Job description reference where applicable.
+
+Use database transactions and safe error handling.
+
+Keep API schemas explicit and typed.
+
+Validate all incoming data.
+
+Never trust frontend-generated scores.
+
+The backend must remain the authority for persisted evaluation results.
+
+---
+
+# 12. REPORT GENERATION
+
+Generate a detailed, readable PDF report using the existing report-generation architecture.
+
+Include:
+
+- Resume analysis overview.
+- Separate metric scores.
+- Score explanations.
+- Extraction warnings.
+- Structure findings.
+- Writing findings.
+- Skills evidence.
+- Job match where available.
+- Positive validations.
+- Recommended improvements.
+- Limitations.
+- Analysis version and timestamp.
+
+Do not include sensitive information unnecessarily.
+
+Ensure exported reports match the actual saved analysis.
+
+Test multi-page rendering, Unicode, long text, links, page breaks and file integrity.
+
+---
+
+# 13. STRICT EXECUTION STAGES
+
+Execute in this order.
+
+## STAGE 0 — Environment and Repository Audit
+
+- Inspect the real project.
+- Inspect the current environment.
+- Identify the canonical repository.
+- Identify missing source files.
+- Inspect existing functionality.
+- Inspect test coverage.
+- Inspect current branch and working tree.
+- Do not modify files yet.
+
+Deliver a concise audit inventory.
+
+## STAGE 1 — Research
+
+- Research ATS platforms.
+- Research resume standards.
+- Research parsing behavior.
+- Research competitors.
+- Research security and fairness.
+- Create the documented knowledge base.
+- Verify sources.
+- Mark unverified claims.
+
+## STAGE 2 — Forensic Audit
+
+- Trace the full parsing pipeline.
+- Investigate the 100% confidence defect.
+- Identify exact root causes.
+- Audit all five primary evaluation engines.
+- Map research rules to actual code.
+- Identify missing APIs, data models and frontend components.
+
+## STAGE 3 — Technical Design
+
+Create a clear implementation map:
+
+- Existing modules to reuse.
+- Modules to repair.
+- Missing modules to implement.
+- API changes.
+- Database changes.
+- Migration requirements.
+- Frontend changes.
+- Test requirements.
+- Dependencies.
+
+Do not over-engineer.
+
+## STAGE 4 — Implementation
+
+Implement the complete applicable system.
+
+Do not stop at documentation.
+
+Do not replace the architecture.
+
+Do not leave placeholder implementations.
+
+Do not use hardcoded sample results in production workflows.
+
+## STAGE 5 — Integration
+
+Connect:
+
+- Parser.
+- Confidence engine.
+- Structure engine.
+- Content quality engine.
+- ATS compatibility engine.
+- Skill intelligence.
+- Job description matching.
+- Feedback.
+- Dashboard.
+- History.
+- PDF export.
+
+All displayed values must originate from actual backend results.
+
+## STAGE 6 — Testing
+
+Run:
+
+### Backend
+- Unit tests.
+- Parser tests.
+- Extraction confidence tests.
+- Validation tests.
+- Skill matching tests.
+- Scoring tests.
+- API tests.
+- Database tests.
+- Migration tests.
+- Security tests.
+
+### Frontend
+- Component tests.
+- API integration tests.
+- Score rendering tests.
+- Findings rendering tests.
+- Loading and error tests.
+- Accessibility tests.
+- Responsive tests.
+
+### End-to-end
+- Upload.
+- Extraction.
+- Preview.
+- Section verification.
+- Analysis.
+- Findings.
+- Recommendations.
+- Saving.
+- History.
+- Editing.
+- Export.
+- Deletion.
+- Workspace isolation.
+
+Test failure cases as rigorously as successful workflows.
+
+Fix reproducible critical and high-priority defects.
+
+Rerun affected tests and the full regression suite.
+
+Do not weaken assertions to obtain passing tests.
+
+## STAGE 7 — Benchmark
+
+Run the labeled synthetic benchmark.
+
+Report actual metrics.
+
+Use the supplied real resume only if it is available and authorized.
+
+Do not fabricate comparison scores.
+
+## STAGE 8 — Production Readiness
+
+Verify:
+
+- Flask production configuration.
+- Gunicorn startup.
+- PostgreSQL compatibility.
+- Alembic migrations.
+- Render configuration.
+- Vercel configuration.
+- Environment variable validation.
+- CORS.
+- HTTPS.
+- Secure cookies.
+- Health checks.
+- Logging.
+- Error handling.
+- Database connectivity.
+
+Do not claim deployment without actual provider confirmation.
+
+## STAGE 9 — Final Verification
+
+Inspect the final working tree.
+
+Confirm that existing functionality remains intact.
+
+Verify documentation against the actual implementation.
+
+Produce the final report.
+
+---
+
+# 14. MANDATORY TEST ACCEPTANCE CRITERIA
+
+The project must demonstrate:
+
+1. Valid PDF upload and extraction.
+2. Valid DOCX upload and extraction.
+3. Unsupported file rejection.
+4. Corrupted file handling.
+5. Empty file handling.
+6. Scanned PDF detection.
+7. Multi-page extraction.
+8. Correct reading order where supported.
+9. Correct candidate field extraction.
+10. Correct section recognition.
+11. Correct skill extraction.
+12. Correct date handling.
+13. Correct extraction-confidence behavior.
+14. No automatic 100% confidence on extraction success.
+15. Separate scoring engines.
+16. Reproducible scores.
+17. Evidence-backed findings.
+18. No duplicate counting.
+19. No fabricated job match without a JD.
+20. Accurate required/preferred classification.
+21. Contextual skill matching.
+22. Actionable feedback.
+23. Correct PDF exports.
+24. Correct database persistence.
+25. Workspace isolation.
+26. Secure deletion.
+27. Responsive UI.
+28. Accessibility checks.
+29. Existing feature regression tests.
+30. Complete test evidence.
+
+Any unverified criterion must remain explicitly unverified.
+
+A successful build does not prove functional correctness.
+
+A passing unit test does not prove end-to-end correctness.
+
+A successful upload does not prove accurate extraction.
+
+---
+
+# 15. REAL-WORLD REFERENCE RESUME VALIDATION
+
+When the supplied reference resume is available in the authorized environment, run the complete analysis workflow.
+
+Use the previously reported GoResume score of 90/100 only as an external comparison reference.
+
+Do not manipulate ResumeIQ's scores to match it.
+
+Compare:
+
+- Extracted text.
+- Field extraction.
+- Section recognition.
+- Extraction confidence.
+- Structure findings.
+- Content quality.
+- ATS compatibility.
+- Skill evidence.
+- Actual issues.
+- Recommendations.
+
+Investigate contradictory candidate information carefully.
+
+For example, if two different CGPA values occur in the same resume:
+
+- Show both original values.
+- Identify their locations.
+- Mark a potential inconsistency.
+- Ask the candidate to confirm.
+- Do not silently select one.
+
+Do not invent missing information.
+
+Do not expose personal contact information in logs or reports unnecessarily.
+
+If the reference resume is unavailable, use synthetic fixtures and mark candidate-specific testing as UNVERIFIED.
+
+---
+
+# 16. FINAL REPORT AND EVIDENCE
+
+Create:
+
+`markdown/docs/requirements/resumeiq-ultimate-ats-engine-completion-report.md`
+
+Include:
+
+### A. Architecture audit
+- Actual project structure.
+- Existing modules.
+- Missing functionality.
+- Architecture preserved.
+
+### B. Research
+- ATS platforms researched.
+- Competitors researched.
+- Official sources.
+- Verified rules.
+- Context-dependent recommendations.
+- Unsupported myths.
+- Research gaps.
+
+### C. Forensic findings
+- Exact 100% confidence root cause.
+- Files and functions involved.
+- Defects identified.
+- Corrections made.
+
+### D. Implementation
+- Engines implemented.
+- APIs integrated.
+- Database changes.
+- Migrations.
+- Frontend changes.
+- Knowledge base.
+- Security improvements.
+
+### E. Scoring documentation
+- Exact formulas.
+- Weights.
+- Rule versions.
+- Missing-data behavior.
+- Confidence methodology.
+- Known limitations.
+
+### F. Benchmark results
+- Dataset description.
+- Ground-truth methodology.
+- Precision.
+- Recall.
+- F1.
+- Accuracy.
+- False positives.
+- False negatives.
+- Calibration results where applicable.
+
+### G. Testing evidence
+- Exact commands.
+- Actual test counts.
+- Pass/fail results.
+- Build results.
+- API results.
+- Database results.
+- Security results.
+- E2E results.
+- Regression results.
+
+### H. Remaining limitations
+- Unsupported formats.
+- OCR limitations.
+- Parsing limitations.
+- Unverified behavior.
+- Proprietary ATS limitations.
+- Deployment blockers.
+- Future improvements.
+
+### I. Final status
+
+Use only:
+
+- COMPLETE AND VERIFIED.
+- PARTIALLY COMPLETE.
+- CONFIGURED BUT NOT VERIFIED.
+- BLOCKED.
+- NOT IMPLEMENTED.
+
+Never mark untested features complete.
+
+---
+
+# 17. STRICT EXECUTION AUTHORIZATION
+
+I authorize the agent to:
+
+- Inspect the existing project.
+- Read and analyze project files.
+- Conduct public-source research.
+- Edit and create project files.
+- Implement backend and frontend functionality.
+- Add necessary dependencies.
+- Create appropriate database migrations.
+- Run terminal commands.
+- Run tests.
+- Fix reproducible defects.
+- Improve documentation.
+- Generate benchmark fixtures.
+- Integrate all applicable engines.
+- Produce final reports.
+
+This authorization does not permit:
+
+- Git commits.
+- Git pushes.
+- Destructive deletion of unrelated files.
+- Exposure of private candidate data.
+- Uploading private resumes to external services without appropriate authorization.
+- Introducing mandatory paid services.
+- Replacing the canonical architecture.
+- Fabricating results.
+- Claiming unverified completion.
+
+If a task is blocked, state the exact technical reason and continue with every independent task that can be completed safely.
+
+Do not repeatedly ask permission for ordinary, reversible implementation steps already authorized here.
+
+Do not stop after the initial audit, research, or planning.
+
+Continue through actual implementation, integration and testing.
+
+---
+
+# 18. ULTIMATE ACCEPTANCE STANDARD
+
+ResumeIQ must become an evidence-driven Resume Intelligence Platform.
+
+It must:
+
+- Extract accurately.
+- Report uncertainty honestly.
+- Understand resume structure.
+- Evaluate professional content.
+- Detect genuine inconsistencies.
+- Recognize skills with contextual evidence.
+- Analyze actual job requirements.
+- Calculate independent, reproducible scores.
+- Explain every meaningful deduction.
+- Provide practical improvements.
+- Protect candidate information.
+- Pass meaningful automated tests.
+- Preserve the existing product architecture.
+
+**The objective is not to produce the highest score. The objective is to produce the most trustworthy analysis.**
+
+**The objective is not to imitate an employer's proprietary ATS. The objective is to provide a transparent and technically defensible compatibility assessment.**
+
+**The objective is not to make ResumeIQ look complete. The objective is to make its implemented functionality demonstrably complete.**
+
+Begin with STAGE 0. Inspect the real project, preserve its existing architecture, and execute the entire authorized workflow through final verification.
+
+DO NOT FABRICATE. DO NOT SKIP. DO NOT REPLACE. DO NOT CLAIM WITHOUT EVIDENCE. DO NOT COMMIT OR PUSH.
+
+**BUILD THE REAL RESUMEIQ ATS INTELLIGENCE ENGINE.**

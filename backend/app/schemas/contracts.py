@@ -18,6 +18,7 @@ BuilderSectionType = Literal[
     "education",
     "skills",
     "projects",
+    "research",
     "internships",
     "experience",
     "certifications",
@@ -32,6 +33,7 @@ EditableSectionType = Literal[
     "education",
     "skills",
     "projects",
+    "research",
     "internships",
     "experience",
     "certifications",
@@ -152,6 +154,8 @@ class ResumeVersionDetailDTO(BaseModel):
     raw_text: str
     word_count: int
     extraction_confidence: float
+    extraction_confidence_status: str = "MODERATE CONFIDENCE"
+    confidence_signals: dict[str, float] = Field(default_factory=dict)
     parse_warnings: list[ParseWarningDTO]
     sections: list[ResumeSectionDTO]
     created_at: datetime
@@ -194,6 +198,7 @@ class BuilderContactDTO(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     full_name: str = Field(min_length=1, max_length=120)
+    headline: str = Field(default="", max_length=120)
     email: str = Field(default="", max_length=160)
     phone: str = Field(default="", max_length=60)
     location: str = Field(default="", max_length=120)
@@ -309,7 +314,14 @@ class RunAnalysisRequestDTO(BaseModel):
     job_description_title: str | None = Field(default=None, max_length=160)
     job_description_text: str | None = Field(default=None, max_length=20000)
     custom_skill_requirements: list[str] | None = Field(default=None, max_length=50)
-    experience_track: Literal["student_fresher", "junior", "mid"] = "student_fresher"
+    experience_track: Literal[
+        "student_fresher",
+        "internship",
+        "research",
+        "career_change",
+        "junior",
+        "mid",
+    ] = "student_fresher"
 
     @field_validator("job_role_slug", "job_description_title", mode="before")
     @classmethod
@@ -383,6 +395,88 @@ class RecommendationDTO(BaseModel):
     example_rewrite: str | None
 
 
+class ValidationFindingDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    issue_id: str
+    category: str
+    severity: str
+    finding_label: str
+    affected_section: str
+    evidence_text: str
+    detection_method: str
+    explanation: str
+    suggested_improvement: str
+    expected_benefit: str
+    confidence: float
+    false_positive_risk: str
+    safe_auto_fix: bool
+    location_detail: str | None = None
+    improved_example: str | None = None
+
+
+class SkillEvidenceItemDTO(BaseModel):
+    skill_name: str
+    canonical_key: str
+    category: str
+    sections: list[str]
+    evidence_tier: str
+
+
+class SkillEvidenceSummaryDTO(BaseModel):
+    total_unique_skills: int = 0
+    has_skills_section: bool = False
+    demonstrated_skills: list[str] = Field(default_factory=list)
+    listed_only_skills: list[str] = Field(default_factory=list)
+    demonstrated_not_listed: list[str] = Field(default_factory=list)
+    items: list[SkillEvidenceItemDTO] = Field(default_factory=list)
+
+
+class JobMatchBreakdownDTO(BaseModel):
+    weighted_match_pct: float | None = None
+    mandatory_matched_count: int = 0
+    mandatory_total_count: int = 0
+    mandatory_gaps_count: int = 0
+    mandatory_skill_gaps: list[str] = Field(default_factory=list)
+    preferred_matched_count: int = 0
+    preferred_total_count: int = 0
+    synonym_matched_count: int = 0
+    mandatory_eligibility_status: str = "UNAVAILABLE"
+    required_experience_years: int | None = None
+    education_requirements: list[str] = Field(default_factory=list)
+    experience_gap_note: str | None = None
+
+
+class StructureBreakdownDTO(BaseModel):
+    recognized_sections: list[str] = Field(default_factory=list)
+    missing_core_sections: list[str] = Field(default_factory=list)
+    heading_clarity_score: int = 0
+    section_completeness_score: int = 0
+    chronology_and_length_score: int = 0
+    notes: list[str] = Field(default_factory=list)
+
+
+class IndependentScoresDTO(BaseModel):
+    quality_score: int
+    ats_compatibility_score: int
+    job_match_score: float | None = None
+    technical_skills_score: int
+    experience_relevance_score: int
+    education_relevance_score: int
+    extraction_confidence_pct: float
+    structure_validation_score: int
+
+
+class HybridIntelligenceMetadataDTO(BaseModel):
+    semantic_mode: str
+    hf_requested: bool
+    hf_available: bool
+    model_name: str
+    semantic_similarity_pct: float | None = None
+    skill_evidence_ratio: float
+    contextual_notes: list[str] = Field(default_factory=list)
+
+
 class AnalysisDetailDTO(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -395,12 +489,24 @@ class AnalysisDetailDTO(BaseModel):
     experience_track: str
     quality_score: int
     ats_estimate: int
+    structure_score: int = 0
+    structure_breakdown: StructureBreakdownDTO | None = None
+    extraction_confidence: float | None = None
+    extraction_confidence_status: str = "UNAVAILABLE"
+    confidence_signals: dict[str, float] = Field(default_factory=dict)
     has_job_match: bool
     skill_match_pct: float | None
     quality_breakdown: QualityBreakdownDTO
     ats_breakdown: AtsBreakdownDTO
     skill_matches: list[SkillMatchEvaluationDTO]
     recommendations: list[RecommendationDTO]
+    findings: list[ValidationFindingDTO] = Field(default_factory=list)
+    positive_validations: list[str] = Field(default_factory=list)
+    skill_evidence_summary: SkillEvidenceSummaryDTO | None = None
+    job_match_breakdown: JobMatchBreakdownDTO | None = None
+    independent_scores: IndependentScoresDTO | None = None
+    hybrid_metadata: HybridIntelligenceMetadataDTO | None = None
+    rule_set_version: str = "ResumeIQ-ATS-KB-2026.1"
     engine_version: str
     created_at: datetime
 
@@ -415,6 +521,8 @@ class AnalysisSummaryDTO(BaseModel):
     job_role_title: str | None
     quality_score: int
     ats_estimate: int
+    structure_score: int | None = None
+    extraction_confidence_status: str | None = None
     has_job_match: bool
     skill_match_pct: float | None
     recommendations_count: int = 0
@@ -426,6 +534,33 @@ class AnalysisListResponseDTO(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     analyses: list[AnalysisSummaryDTO]
+
+
+class AssistantQuestionRequestDTO(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    question: str = Field(min_length=2, max_length=1000)
+
+    @field_validator("question", mode="before")
+    @classmethod
+    def _clean_question(cls, value: Any) -> Any:
+        return _strip_inline_controls(value) if isinstance(value, str) else value
+
+
+class AssistantCitationDTO(BaseModel):
+    rule_id: str
+    title: str
+    category: str
+    confidence_tier: str
+
+
+class AssistantResponseDTO(BaseModel):
+    analysis_id: UUID
+    answer: str
+    evidence_used: list[str] = Field(default_factory=list)
+    cited_rules: list[AssistantCitationDTO] = Field(default_factory=list)
+    suggested_prompts: list[str] = Field(default_factory=list)
+    grounding_notice: str
 
 
 

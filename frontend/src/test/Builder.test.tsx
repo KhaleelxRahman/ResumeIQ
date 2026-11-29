@@ -200,15 +200,19 @@ describe('Phase 6 Student Resume Builder', () => {
     const fullNameInput = await screen.findByLabelText(/Full Name/i);
     await waitFor(() => expect(fullNameInput).toHaveValue('Rohan Nair'));
 
-    // Live paper preview initially reflects Swiss Technical + parsed candidate info
+    // Live paper preview initially reflects Swiss Technical + parsed candidate info + neutral Student fallback
     const preview = screen.getByTestId('resume-paper-preview');
     expect(preview).toHaveAttribute('data-template', 'swiss-technical');
     expect(preview).toHaveTextContent('Rohan Nair');
+    expect(preview).toHaveTextContent('Student');
     expect(preview).toHaveTextContent('Campus Bus Map');
 
-    // Edit personal info & observe immediate preview update
+    // Edit personal info & optional headline, observe immediate preview update
     fireEvent.change(fullNameInput, { target: { value: 'Rohan K. Nair' } });
+    const headlineInput = screen.getByLabelText(/Professional Headline \(Optional\)/i);
+    fireEvent.change(headlineInput, { target: { value: 'B.Tech Computer Science Student' } });
     expect(preview).toHaveTextContent('Rohan K. Nair');
+    expect(preview).toHaveTextContent('B.Tech Computer Science Student');
     expect(screen.getByText(/Unsaved changes/i)).toBeInTheDocument();
 
     // Open Skills section, add deduplicated skills, and remove one
@@ -245,6 +249,7 @@ describe('Phase 6 Student Resume Builder', () => {
     expect(await screen.findByText(/Draft saved cleanly/i)).toBeInTheDocument();
     expect(patchBodies).toHaveLength(1);
     expect(patchBodies[0].template_slug).toBe('academic-editorial');
+    expect((patchBodies[0].contact as Record<string, unknown>).headline).toBe('B.Tech Computer Science Student');
 
     // Save New Version -> POST /versions called and v2 becomes active
     fireEvent.click(screen.getByRole('button', { name: /^Save New Version$/i }));

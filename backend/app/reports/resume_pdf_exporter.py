@@ -33,6 +33,7 @@ class BuilderPdfInput:
     template_slug: TemplateSlug
     contact_lines: tuple[str, ...]
     sections: tuple[PdfSectionInput, ...]
+    headline: str | None = None
 
 
 def _clean_text(value: str) -> str:
@@ -91,6 +92,15 @@ def render_resume_pdf(payload: BuilderPdfInput) -> bytes:
         alignment=TA_CENTER if is_academic else TA_LEFT,
         spaceAfter=2,
     )
+    headline_style = ParagraphStyle(
+        "CandidateHeadline",
+        fontName=base_font,
+        fontSize=10.5,
+        leading=13.5,
+        textColor=muted,
+        alignment=TA_CENTER if is_academic else TA_LEFT,
+        spaceAfter=2,
+    )
     contact_style = ParagraphStyle(
         "ContactLine",
         fontName=base_font,
@@ -144,6 +154,9 @@ def render_resume_pdf(payload: BuilderPdfInput) -> bytes:
     masthead_name = candidate_display.upper() if is_academic else candidate_display
 
     header_flowables: list = [Paragraph(_safe_para_html(masthead_name), name_style)]
+    cleaned_headline = _clean_text(payload.headline or "")
+    if cleaned_headline:
+        header_flowables.append(Paragraph(_safe_para_html(cleaned_headline), headline_style))
     for c_line in payload.contact_lines:
         cleaned = _clean_text(c_line)
         if cleaned:

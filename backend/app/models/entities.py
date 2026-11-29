@@ -204,15 +204,32 @@ class Analysis(Base):
         Uuid(as_uuid=True), ForeignKey("job_descriptions.id", ondelete="SET NULL"), nullable=True
     )
     experience_track: Mapped[str] = mapped_column(
-        Enum("student_fresher", "junior", "mid", name="experience_track_enum", native_enum=False, create_constraint=True),
+        Enum(
+            "student_fresher",
+            "internship",
+            "research",
+            "career_change",
+            "junior",
+            "mid",
+            name="experience_track_enum",
+            native_enum=False,
+            create_constraint=True,
+        ),
         nullable=False,
     )
     quality_score: Mapped[int] = mapped_column(Integer, nullable=False)
     ats_estimate: Mapped[int] = mapped_column(Integer, nullable=False)
+    structure_score: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    extraction_confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    extraction_confidence_status: Mapped[str | None] = mapped_column(String(32), nullable=True)
     skill_match_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
     target_label: Mapped[str | None] = mapped_column(String(160), nullable=True)
     quality_breakdown_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     ats_breakdown_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
+    findings_json: Mapped[dict | None] = mapped_column(JSON, default=dict, nullable=True)
+    skill_evidence_summary_json: Mapped[dict | None] = mapped_column(JSON, default=dict, nullable=True)
+    job_match_breakdown_json: Mapped[dict | None] = mapped_column(JSON, default=dict, nullable=True)
+    rule_set_version: Mapped[str | None] = mapped_column(String(48), nullable=True)
     engine_version: Mapped[str] = mapped_column(String(32), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now, nullable=False)
 

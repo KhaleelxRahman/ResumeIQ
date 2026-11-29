@@ -160,7 +160,7 @@ export function BuilderHeader({
             aria-invalid={Boolean(titleError)}
             aria-describedby={titleError ? 'builder-title-error' : undefined}
             onChange={(e) => onChangeTitle(e.target.value)}
-            placeholder="e.g., Web Developer Internship Resume"
+            placeholder="e.g., Undergraduate Internship Resume"
             className="min-h-[42px] w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] disabled:opacity-60"
           />
           {titleError && (

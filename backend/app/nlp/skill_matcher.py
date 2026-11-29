@@ -151,16 +151,43 @@ def _passes_disambiguation(
             return bool(re.search(r"(Node|React|Flask|API|[,/:|]|\bExpress\b)", window))
         return True
 
+    if mode == "strict_dsa":
+        if alias.lower() == "algorithms":
+            if re.search(
+                r"\b(?:machine|deep|reinforcement|learning|genetic|clustering|routing|encryption|distributed|consensus|parallel|cryptographic|approximation)\s+$",
+                before,
+                re.IGNORECASE,
+            ):
+                return bool(re.search(r"data\s+structures", window, re.IGNORECASE))
+            if section_name in {"skills", "education", "certifications"}:
+                return True
+            return bool(re.search(r"(data\s+structures|\bDSA\b|\bcompetitive\s+programming\b)", window, re.IGNORECASE))
+        return True
+
     return True
 
 
-def extract_skills_from_sections(
+_DEMONSTRATION_SECTIONS = ("projects", "experience", "internships", "research")
+_SECTION_PRIORITY = {
+    "projects": 0,
+    "experience": 1,
+    "internships": 2,
+    "research": 3,
+    "summary": 4,
+    "skills": 5,
+    "certifications": 6,
+    "education": 7,
+    "achievements": 8,
+}
+
+
+def extract_skill_occurrences(
     sections: Iterable[tuple[str, str]],
-) -> dict[str, DetectedSkill]:
+) -> dict[str, list[DetectedSkill]]:
     """
-    Extract canonical skills deterministically from (section_type, text) pairs.
-    Matches longest aliases first with character-span occupation so 'JavaScript'
-    never triggers false hits for 'Java' and 'C++'/'C#' never trigger 'C'.
+    Extract every section-level occurrence of each canonical skill so evaluators
+    can distinguish demonstrated skills (Projects/Experience/Research) from
+    listed-only skills (Skills section alone).
     """
     taxonomy = load_skill_taxonomy()
     alias_candidates: list[tuple[str, SkillEntry]] = []
@@ -170,12 +197,13 @@ def extract_skills_from_sections(
 
     alias_candidates.sort(key=lambda pair: len(pair[0]), reverse=True)
 
-    detected: dict[str, DetectedSkill] = {}
+    occurrences: dict[str, list[DetectedSkill]] = {}
 
     for section_type, text in sections:
         if not text:
             continue
         occupied_spans: list[tuple[int, int]] = []
+        seen_in_section: set[str] = set()
 
         for alias, entry in alias_candidates:
             case_sensitive = entry.disambiguation in {"strict_c", "strict_go", "strict_upper"} and alias in {"C", "Go", "RAG", "IAM"}
@@ -189,19 +217,97 @@ def extract_skills_from_sections(
                     continue
 
                 occupied_spans.append((start, end))
-                if entry.canonical_key not in detected:
-                    detected[entry.canonical_key] = DetectedSkill(
-                        canonical_key=entry.canonical_key,
-                        display_name=entry.display_name,
-                        category=entry.category,
-                        matched_alias=text[start:end],
-                        section=section_type,
-                        snippet=_extract_snippet(text, start, end),
-                        start=start,
-                        end=end,
+                if entry.canonical_key not in seen_in_section:
+                    seen_in_section.add(entry.canonical_key)
+                    occurrences.setdefault(entry.canonical_key, []).append(
+                        DetectedSkill(
+                            canonical_key=entry.canonical_key,
+                            display_name=entry.display_name,
+                            category=entry.category,
+                            matched_alias=text[start:end],
+                            section=section_type,
+                            snippet=_extract_snippet(text, start, end),
+                            start=start,
+                            end=end,
+                        )
                     )
 
-    return detected
+    return occurrences
+
+
+def extract_skills_from_sections(
+    sections: Iterable[tuple[str, str]],
+) -> dict[str, DetectedSkill]:
+    """
+    Extract canonical skills deterministically from (section_type, text) pairs.
+    Matches longest aliases first with character-span occupation so 'JavaScript'
+    never triggers false hits for 'Java' and 'C++'/'C#' never trigger 'C'.
+    """
+    occurrences = extract_skill_occurrences(sections)
+    return {key: hits[0] for key, hits in occurrences.items() if hits}
+
+
+def summarize_skill_evidence(
+    sections: Iterable[tuple[str, str]],
+) -> dict[str, object]:
+    """
+    Cross-check detected skills across resume sections to separate
+    project/experience-demonstrated skills from listed-only skills and
+    identify demonstrated skills accidentally omitted from the Skills section.
+    """
+    section_list = list(sections)
+    has_skills_section = any(sec_type.lower() == "skills" and text.strip() for sec_type, text in section_list)
+    occurrences = extract_skill_occurrences(section_list)
+
+    demonstrated_skills: list[str] = []
+    listed_only_skills: list[str] = []
+    demonstrated_not_listed: list[str] = []
+    skill_evidence_items: list[dict[str, object]] = []
+
+    for key, hits in occurrences.items():
+        first = hits[0]
+        sec_names = []
+        for h in hits:
+            if h.section not in sec_names:
+                sec_names.append(h.section)
+
+        in_demo = any(s in _DEMONSTRATION_SECTIONS for s in sec_names)
+        in_skills = "skills" in sec_names
+        in_summary = "summary" in sec_names
+
+        if in_demo:
+            tier = "demonstrated_and_listed" if in_skills else "demonstrated_not_listed"
+            demonstrated_skills.append(first.display_name)
+            if has_skills_section and not in_skills:
+                demonstrated_not_listed.append(first.display_name)
+        elif in_skills:
+            tier = "listed_only"
+            listed_only_skills.append(first.display_name)
+        elif in_summary:
+            tier = "summary_only"
+            if has_skills_section:
+                demonstrated_not_listed.append(first.display_name)
+        else:
+            tier = "contextual_mention"
+
+        skill_evidence_items.append(
+            {
+                "skill_name": first.display_name,
+                "canonical_key": key,
+                "category": first.category,
+                "sections": sec_names,
+                "evidence_tier": tier,
+            }
+        )
+
+    return {
+        "total_unique_skills": len(occurrences),
+        "has_skills_section": has_skills_section,
+        "demonstrated_skills": sorted(demonstrated_skills),
+        "listed_only_skills": sorted(listed_only_skills),
+        "demonstrated_not_listed": sorted(demonstrated_not_listed),
+        "items": sorted(skill_evidence_items, key=lambda x: str(x["skill_name"])),
+    }
 
 
 def resolve_skill_requirement(raw_skill: str) -> tuple[str, str, str]:
@@ -224,12 +330,17 @@ def evaluate_role_skills(
 ) -> list[RoleMatchEvaluation]:
     """
     Compare detected resume skills against structured role, job-description, or custom requirements.
-    Missing keywords explicitly clarify that absence in resume text does not
-    prove a candidate lacks the skill.
+    Prioritizes demonstrated evidence (projects/experience/internships/research) over bare skill lists,
+    and clarifies that missing keywords do not prove lack of skill.
     """
     section_list = [(sec_type, text) for sec_type, text in sections if text]
     taxonomy_by_key = {entry.canonical_key: entry for entry in load_skill_taxonomy()}
-    detected = extract_skills_from_sections(section_list)
+    occurrences = extract_skill_occurrences(section_list)
+
+    def _best_hit(hits: list[DetectedSkill]) -> DetectedSkill:
+        return min(hits, key=lambda h: _SECTION_PRIORITY.get(h.section, 9))
+
+    detected = {key: _best_hit(hits) for key, hits in occurrences.items() if hits}
 
     implied_sources: dict[str, DetectedSkill] = {}
     for key, hit in detected.items():
@@ -254,7 +365,16 @@ def evaluate_role_skills(
         priority = int(req.get("learning_priority", 3))
 
         if c_key in detected:
+            hits = occurrences[c_key]
             hit = detected[c_key]
+            sec_names = []
+            for h in hits:
+                if h.section not in sec_names:
+                    sec_names.append(h.section)
+            if len(sec_names) > 1:
+                note = f"Exact/alias match ('{hit.matched_alias}') evidenced across {', '.join(sec_names)}."
+            else:
+                note = f"Exact/alias match ('{hit.matched_alias}') detected in {hit.section}."
             results.append(
                 RoleMatchEvaluation(
                     skill_name=skill_name,
@@ -265,7 +385,7 @@ def evaluate_role_skills(
                     evidence_section=hit.section,
                     evidence_snippet=hit.snippet,
                     learning_priority=None,
-                    status_note=f"Exact/alias match ('{hit.matched_alias}') detected in {hit.section}.",
+                    status_note=note,
                 )
             )
         elif c_key in implied_sources:

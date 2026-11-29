@@ -20,6 +20,7 @@ describe('builderModel pure logic', () => {
     const doc = createBlankDocument('swiss-technical');
     assert.equal(doc.resumeId, null);
     assert.equal(doc.contact.full_name, '');
+    assert.equal(doc.contact.headline, '');
     assert.equal(doc.contact.email, '');
     assert.deepEqual(
       doc.sections.map((s) => s.type),
@@ -55,6 +56,7 @@ describe('builderModel pure logic', () => {
   it('creates an empty Student Starter structure without fabricating skills, projects, or contact details', () => {
     const starter = createStudentStarterDocument('academic-editorial');
     assert.equal(starter.contact.full_name, '');
+    assert.equal(starter.contact.headline, '');
     assert.equal(starter.contact.email, '');
     assert.deepEqual(
       starter.sections.map((s) => s.type),
@@ -64,6 +66,7 @@ describe('builderModel pure logic', () => {
     assert.equal(starter.sections[3].projectEntries[0].name, '');
 
     starter.contact.full_name = 'Ananya Verma';
+    starter.contact.headline = 'Undergraduate Student';
     starter.contact.email = 'ananya@example.edu';
     starter.contact.github = 'github.com/ananya-v';
     starter.sections[0].summaryText = 'Computer science student building web and data tools.';
@@ -83,6 +86,7 @@ describe('builderModel pure logic', () => {
     const payload = buildCreateResumePayload(starter);
     assert.equal(payload.template_slug, 'academic-editorial');
     assert.equal(payload.contact.full_name, 'Ananya Verma');
+    assert.equal(payload.contact.headline, 'Undergraduate Student');
     assert.ok(payload.sections.length >= 4);
 
     // Simulate backend ResumeDetail returned from server

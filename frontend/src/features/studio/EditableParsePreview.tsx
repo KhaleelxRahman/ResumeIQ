@@ -22,6 +22,7 @@ const SECTION_TYPE_OPTIONS = [
   'education',
   'skills',
   'projects',
+  'research',
   'internships',
   'experience',
   'certifications',
@@ -109,7 +110,15 @@ export function EditableParsePreview({ resume, onUpdated, onDeleted }: Props) {
   };
 
   const confidencePct = Math.round(resume.version.extraction_confidence * 100);
+  const confidenceStatus = resume.version.extraction_confidence_status;
+  const confidenceSignals = resume.version.confidence_signals ?? {};
+  const signalEntries = Object.entries(confidenceSignals);
   const detectedSkills = resume.version.structured_payload.skills ?? [];
+  const extractedLinksCount =
+    resume.version.structured_payload.clickable_links_count ??
+    resume.version.structured_payload.extracted_links_count ??
+    0;
+  const hasLocation = Boolean(resume.version.structured_payload.has_location);
 
   return (
     <section
@@ -130,22 +139,30 @@ export function EditableParsePreview({ resume, onUpdated, onDeleted }: Props) {
           <p className="text-xs text-[var(--text-secondary)]">
             {resume.version.word_count} extracted words
             {resume.version.file_name ? ` • File: ${resume.version.file_name}` : ''}
+            {extractedLinksCount > 0 ? ` • ${extractedLinksCount} PDF/DOCX hyperlink(s)` : ''}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-right">
             <div className="font-mono-tabular text-[10px] text-[var(--text-secondary)]">CONFIDENCE</div>
-            <div
-              className={`font-mono-tabular text-sm font-bold ${
-                confidencePct >= 80
-                  ? 'text-[var(--status-success)]'
-                  : confidencePct >= 60
-                    ? 'text-[var(--status-warning)]'
-                    : 'text-[var(--status-danger)]'
-              }`}
-            >
-              {confidencePct}%
+            <div className="flex items-baseline justify-end gap-1.5">
+              <span
+                className={`font-mono-tabular text-sm font-bold ${
+                  confidencePct >= 80
+                    ? 'text-[var(--status-success)]'
+                    : confidencePct >= 60
+                      ? 'text-[var(--status-warning)]'
+                      : 'text-[var(--status-danger)]'
+                }`}
+              >
+                {confidencePct}%
+              </span>
+              {confidenceStatus && (
+                <span className="font-mono-tabular text-[10px] font-semibold text-[var(--text-secondary)]">
+                  {confidenceStatus}
+                </span>
+              )}
             </div>
           </div>
 
@@ -194,7 +211,6 @@ export function EditableParsePreview({ resume, onUpdated, onDeleted }: Props) {
                 <Info size={15} className="mt-0.5 shrink-0 text-[var(--accent-secondary-ink)]" aria-hidden="true" />
               )}
               <div>
-                <span className="font-mono-tabular text-[11px] font-semibold">[{w.code}]</span>{' '}
                 <span>{w.message}</span>
               </div>
             </div>
@@ -225,7 +241,25 @@ export function EditableParsePreview({ resume, onUpdated, onDeleted }: Props) {
             {(resume.version.contact_flags.has_portfolio || resume.version.masked_contact.portfolio) && (
               <li>Portfolio: {resume.version.masked_contact.portfolio ?? 'Detected'}</li>
             )}
+            {hasLocation && <li>Location: Detected in header</li>}
           </ul>
+          {signalEntries.length > 0 && (
+            <div className="mt-3 border-t border-[var(--border-hairline)] pt-2">
+              <div className="mb-1 font-mono-tabular text-[10px] text-[var(--text-secondary)]">
+                CALIBRATED EXTRACTION SIGNALS
+              </div>
+              <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
+                {signalEntries.map(([key, val]) => (
+                  <div key={key} className="flex justify-between">
+                    <span className="capitalize">{key.replace(/_/g, ' ')}</span>
+                    <span className="font-semibold text-[var(--text-primary)]">
+                      {Math.round(Number(val) * 100)}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
         <div>
           <div className="mb-1.5 font-mono-tabular text-[11px] text-[var(--text-secondary)]">

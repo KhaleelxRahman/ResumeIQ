@@ -13,43 +13,46 @@ export function StaticPrismFallback() {
       >
         <defs>
           <linearGradient id="resumePlaneGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#EFECE5" />
+            <stop offset="0%" stopColor="#141B2D" />
+            <stop offset="100%" stopColor="#0D111C" />
           </linearGradient>
         </defs>
-        <line x1="40" y1="242" x2="380" y2="242" stroke="#CFCAC0" strokeWidth="1" />
+        <line x1="40" y1="242" x2="380" y2="242" stroke="#334155" strokeWidth="1" />
         <line
           x1="210"
           y1="20"
           x2="210"
           y2="255"
-          stroke="#A7B49A"
+          stroke="#22D3EE"
           strokeDasharray="4 4"
           strokeWidth="1.2"
+          strokeOpacity="0.7"
         />
         <polygon
           points="105,65 265,35 305,175 145,205"
           fill="url(#resumePlaneGrad)"
-          stroke="#CFCAC0"
+          stroke="#475569"
           strokeWidth="1.2"
         />
         <polygon
           points="120,82 280,52 320,192 160,222"
-          fill="#F7F6F2"
-          stroke="#A7B49A"
+          fill="#141B2D"
+          fillOpacity="0.85"
+          stroke="#7C3AED"
           strokeWidth="1.4"
         />
         <polygon
           points="135,98 295,68 335,208 175,238"
-          fill="#FFFFFF"
-          stroke="#C44028"
+          fill="#0D111C"
+          fillOpacity="0.95"
+          stroke="#22D3EE"
           strokeWidth="1.6"
         />
-        <line x1="168" y1="116" x2="270" y2="97" stroke="#252622" strokeWidth="3" strokeLinecap="round" />
-        <line x1="175" y1="138" x2="255" y2="123" stroke="#595A53" strokeWidth="2" strokeLinecap="round" />
-        <line x1="181" y1="158" x2="275" y2="140" stroke="#2A7B4C" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="298" cy="145" r="14" fill="#FFFFFF" stroke="#C44028" strokeWidth="1.5" />
-        <text x="298" y="149" textAnchor="middle" fill="#252622" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="600">
+        <line x1="168" y1="116" x2="270" y2="97" stroke="#F3F5FA" strokeWidth="3" strokeLinecap="round" />
+        <line x1="175" y1="138" x2="255" y2="123" stroke="#A1ACC4" strokeWidth="2" strokeLinecap="round" />
+        <line x1="181" y1="158" x2="275" y2="140" stroke="#4ADE80" strokeWidth="2.5" strokeLinecap="round" />
+        <circle cx="298" cy="145" r="14" fill="#141B2D" stroke="#7C3AED" strokeWidth="1.6" />
+        <text x="298" y="149" textAnchor="middle" fill="#F3F5FA" fontFamily="JetBrains Mono, monospace" fontSize="9" fontWeight="600">
           IQ
         </text>
       </svg>

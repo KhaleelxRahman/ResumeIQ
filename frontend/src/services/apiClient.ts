@@ -2,6 +2,7 @@ import type {
   AnalysisDetail,
   AnalysisSummary,
   ApiErrorEnvelope,
+  AssistantResponse,
   CreateBuilderResumeRequest,
   HealthResponse,
   JobRoleDetail,
@@ -454,6 +455,19 @@ export async function downloadAnalysisPdf(
   }
 
   return fileName;
+}
+
+export async function askAnalysisAssistant(
+  analysisId: string,
+  question: string,
+): Promise<AssistantResponse> {
+  return requestWithWorkspace<AssistantResponse>(
+    `/analyses/${encodeURIComponent(analysisId)}/assistant`,
+    {
+      method: 'POST',
+      body: JSON.stringify({ question }),
+    },
+  );
 }
 
 

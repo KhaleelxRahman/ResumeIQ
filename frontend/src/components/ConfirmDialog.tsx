@@ -76,7 +76,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#252622]/45 px-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#07090E]/75 px-4"
       onClick={() => {
         if (!busy) onCancel();
       }}

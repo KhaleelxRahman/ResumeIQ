@@ -45,7 +45,7 @@ export function PersonalInfoForm({
             aria-invalid={Boolean(errors.full_name)}
             aria-describedby={errors.full_name ? 'contact-full-name-error' : undefined}
             onChange={(e) => updateField('full_name', e.target.value)}
-            placeholder="e.g., Full Name"
+            placeholder="Your full name"
             className="min-h-[42px] w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] disabled:opacity-60"
           />
           {errors.full_name && (
@@ -53,6 +53,26 @@ export function PersonalInfoForm({
               {errors.full_name}
             </p>
           )}
+        </div>
+
+        <div className="sm:col-span-2">
+          <label htmlFor="contact-headline" className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
+            Professional Headline (Optional)
+          </label>
+          <input
+            id="contact-headline"
+            type="text"
+            disabled={readOnly}
+            value={contact.headline ?? ''}
+            maxLength={120}
+            aria-describedby="contact-headline-hint"
+            onChange={(e) => updateField('headline', e.target.value)}
+            placeholder="e.g., Undergraduate Computer Science Student"
+            className="min-h-[42px] w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] disabled:opacity-60"
+          />
+          <p id="contact-headline-hint" className="mt-1 text-[11px] text-[var(--text-muted)]">
+            Live preview shows a neutral &ldquo;Student&rdquo; label when blank; exported PDF omits blank headlines.
+          </p>
         </div>
 
         <div>
@@ -94,7 +114,7 @@ export function PersonalInfoForm({
 
         <div>
           <label htmlFor="contact-location" className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
-            City / Location
+            Location
           </label>
           <input
             id="contact-location"
@@ -109,7 +129,7 @@ export function PersonalInfoForm({
 
         <div>
           <label htmlFor="contact-linkedin" className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
-            LinkedIn URL
+            LinkedIn Profile
           </label>
           <input
             id="contact-linkedin"
@@ -131,7 +151,7 @@ export function PersonalInfoForm({
 
         <div>
           <label htmlFor="contact-github" className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
-            GitHub URL
+            GitHub Profile
           </label>
           <input
             id="contact-github"
@@ -153,7 +173,7 @@ export function PersonalInfoForm({
 
         <div>
           <label htmlFor="contact-portfolio" className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]">
-            Portfolio / Website
+            Portfolio Website
           </label>
           <input
             id="contact-portfolio"

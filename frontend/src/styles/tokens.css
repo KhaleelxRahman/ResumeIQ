@@ -1,30 +1,39 @@
 :root {
-  --bg-canvas: #F7F6F2;
+  color-scheme: light dark;
+
+  --bg-canvas: #F7F6F1;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #EFECE5;
+  --bg-elevated: #E8E6DE;
+  --bg-charcoal: #171A18;
+  --bg-charcoal-card: #242925;
   --bg-paper: #FFFFFF;
 
-  --border-hairline: #E6E3DC;
-  --border-strong: #CFCAC0;
+  --border-hairline: #E4E2D9;
+  --border-strong: #C8C5BA;
 
-  --text-primary: #252622;
-  --text-secondary: #595A53;
-  --text-muted: #5C5D56;
+  --text-primary: #171A18;
+  --text-secondary: #52564F;
+  --text-muted: #85877F;
+  --text-on-dark: #F7F6F1;
 
-  --accent-primary: #C44028;
-  --accent-primary-hover: #A3311C;
-  --accent-secondary: #A7B49A;
-  --accent-secondary-ink: #4A593D;
+  --accent-primary: #315C49;
+  --accent-primary-hover: #234234;
+  --accent-primary-ink: #A8B5A0;
+  --accent-lime: #C7F36B;
+  --accent-lime-hover: #B4E252;
+  --accent-sage: #A8B5A0;
 
-  --status-success: #2A7B4C;
-  --status-success-bg: #EDF6F0;
-  --status-warning: #9A5B13;
-  --status-warning-bg: #FCF4E6;
-  --status-danger: #B4322B;
-  --status-danger-hover: #962620;
-  --status-danger-bg: #FCEEEB;
+  --status-success: #315C49;
+  --status-success-bg: rgba(49, 92, 73, 0.1);
+  --status-warning: #D97706;
+  --status-warning-bg: rgba(217, 119, 6, 0.1);
+  --status-danger: #DC2626;
+  --status-danger-bg: rgba(220, 38, 38, 0.1);
+  --status-info: #2563EB;
+  --status-info-bg: rgba(37, 99, 235, 0.1);
 
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }

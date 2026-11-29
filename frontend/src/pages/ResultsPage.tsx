@@ -2,15 +2,20 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
+  AlertTriangle,
   CheckCircle2,
   Download,
   FileEdit,
   HelpCircle,
+  MessageSquare,
   RefreshCw,
+  Send,
+  ShieldCheck,
   SlidersHorizontal,
   Target,
 } from 'lucide-react';
 import {
+  askAnalysisAssistant,
   downloadAnalysisPdf,
   downloadResumePdf,
   fetchAnalysisDetail,
@@ -20,6 +25,8 @@ import {
 } from '../services/apiClient';
 import type {
   AnalysisDetail,
+  AssistantResponse,
+  ExperienceTrack,
   JobRoleSummary,
   ResumeListItem,
   RunAnalysisRequest,
@@ -28,6 +35,7 @@ import type {
 type EvaluationMode = 'general' | 'role' | 'job_description' | 'custom_skills';
 type SkillFilter = 'all' | 'matched' | 'synonym_matched' | 'missing';
 type PriorityFilter = 'all' | 'high' | 'medium' | 'low';
+type FindingSeverityFilter = 'all' | 'high_crit' | 'medium' | 'low' | 'suggestion' | 'positive';
 
 function isValidAnalysisDetail(payload: unknown): payload is AnalysisDetail {
   if (!payload || typeof payload !== 'object') return false;
@@ -58,11 +66,17 @@ export function ResultsPage() {
   const [jobDescriptionTitle, setJobDescriptionTitle] = useState<string>('');
   const [jobDescriptionText, setJobDescriptionText] = useState<string>('');
   const [customSkillsInput, setCustomSkillsInput] = useState<string>('');
-  const [experienceTrack, setExperienceTrack] = useState<'student_fresher' | 'junior' | 'mid'>('student_fresher');
+  const [experienceTrack, setExperienceTrack] = useState<ExperienceTrack>('student_fresher');
 
   const [showRunner, setShowRunner] = useState<boolean>(!analysisId);
   const [skillFilter, setSkillFilter] = useState<SkillFilter>('all');
   const [priorityFilter, setPriorityFilter] = useState<PriorityFilter>('all');
+  const [findingFilter, setFindingFilter] = useState<FindingSeverityFilter>('all');
+
+  const [assistantQuestion, setAssistantQuestion] = useState<string>('');
+  const [assistantLoading, setAssistantLoading] = useState<boolean>(false);
+  const [assistantError, setAssistantError] = useState<string | null>(null);
+  const [assistantResponse, setAssistantResponse] = useState<AssistantResponse | null>(null);
 
   const [loading, setLoading] = useState<boolean>(true);
   const [running, setRunning] = useState<boolean>(false);
@@ -99,6 +113,8 @@ export function ResultsPage() {
           setAnalysis(rawDetail);
           setSelectedResumeId(rawDetail.resume_id);
           setSelectedVersionId(rawDetail.version_id);
+          setAssistantResponse(null);
+          setAssistantError(null);
           setShowRunner(false);
         }
       } else if (paramResumeId) {
@@ -243,6 +259,62 @@ export function ResultsPage() {
     analysis && analysis.has_job_match && analysis.skill_match_pct !== null && analysis.skill_match_pct !== undefined,
   );
 
+  const hasStructureScore = typeof analysis?.structure_score === 'number';
+  const findingsList = useMemo(() => analysis?.findings ?? [], [analysis]);
+  const positiveValidations = useMemo(() => analysis?.positive_validations ?? [], [analysis]);
+
+  const findingCounts = useMemo(() => {
+    const highCrit = findingsList.filter((f) => f.severity === 'critical' || f.severity === 'high').length;
+    const medium = findingsList.filter((f) => f.severity === 'medium').length;
+    const low = findingsList.filter((f) => f.severity === 'low').length;
+    const suggestion = findingsList.filter((f) => f.severity === 'suggestion').length;
+    const positive = findingsList.filter((f) => f.severity === 'positive' || f.severity === 'info').length;
+    return { all: findingsList.length, highCrit, medium, low, suggestion, positive };
+  }, [findingsList]);
+
+  const filteredFindings = useMemo(() => {
+    if (findingFilter === 'high_crit') {
+      return findingsList.filter((f) => f.severity === 'critical' || f.severity === 'high');
+    }
+    if (findingFilter === 'medium') {
+      return findingsList.filter((f) => f.severity === 'medium');
+    }
+    if (findingFilter === 'low') {
+      return findingsList.filter((f) => f.severity === 'low');
+    }
+    if (findingFilter === 'suggestion') {
+      return findingsList.filter((f) => f.severity === 'suggestion');
+    }
+    if (findingFilter === 'positive') {
+      return findingsList.filter((f) => f.severity === 'positive' || f.severity === 'info');
+    }
+    return findingsList;
+  }, [findingsList, findingFilter]);
+
+  const handleAskAssistant = async (overrideQuestion?: string) => {
+    if (!analysis) return;
+    const q = (overrideQuestion ?? assistantQuestion).trim();
+    if (q.length < 2) {
+      setAssistantError('Enter a question about this resume evaluation (at least 2 characters).');
+      return;
+    }
+    if (overrideQuestion) {
+      setAssistantQuestion(overrideQuestion);
+    }
+    setAssistantLoading(true);
+    setAssistantError(null);
+    try {
+      const resp = await askAnalysisAssistant(analysis.analysis_id, q);
+      setAssistantResponse(resp);
+    } catch (err) {
+      setAssistantError(
+        err instanceof Error ? err.message : 'Could not retrieve a grounded response right now. Please retry.',
+      );
+    } finally {
+      setAssistantLoading(false);
+    }
+  };
+
   return (
     <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6">
       {/* Header */}
@@ -333,7 +405,7 @@ export function ResultsPage() {
           <button
             type="button"
             onClick={() => void loadPage()}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--status-danger)]/40 bg-white px-3 text-xs font-semibold text-[var(--status-danger)] hover:bg-[var(--bg-canvas)]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--status-danger)]/40 bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--status-danger)] hover:bg-[var(--bg-elevated)]"
           >
             <RefreshCw size={13} aria-hidden="true" />
             <span>Retry</span>
@@ -418,10 +490,13 @@ export function ResultsPage() {
               <select
                 id="results-track-select"
                 value={experienceTrack}
-                onChange={(e) => setExperienceTrack(e.target.value as 'student_fresher' | 'junior' | 'mid')}
+                onChange={(e) => setExperienceTrack(e.target.value as ExperienceTrack)}
                 className="min-h-[42px] w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)]"
               >
                 <option value="student_fresher">Student / Fresher</option>
+                <option value="internship">Internship Candidate</option>
+                <option value="research">Academic / Research</option>
+                <option value="career_change">Career Transition</option>
                 <option value="junior">Junior (0–2 Years)</option>
                 <option value="mid">Mid-Level</option>
               </select>
@@ -544,7 +619,15 @@ export function ResultsPage() {
       {analysis && (
         <div className="space-y-8">
           {/* Score Summary Strip */}
-          <div className={`grid gap-6 ${showJobMatchCard ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+          <div
+            className={`grid gap-5 ${
+              showJobMatchCard && hasStructureScore
+                ? 'sm:grid-cols-2 lg:grid-cols-4'
+                : showJobMatchCard || hasStructureScore
+                  ? 'sm:grid-cols-3'
+                  : 'sm:grid-cols-2'
+            }`}
+          >
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
               <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
                 Resume Quality Score
@@ -560,6 +643,23 @@ export function ResultsPage() {
               </p>
             </div>
 
+            {hasStructureScore && (
+              <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+                <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
+                  Resume Structure Score
+                </span>
+                <div className="mt-2 flex items-baseline gap-1.5">
+                  <span className="font-mono-tabular text-5xl font-bold tracking-tight text-[var(--text-primary)]">
+                    {analysis.structure_score}
+                  </span>
+                  <span className="font-mono-tabular text-base text-[var(--text-secondary)]">/ 100</span>
+                </div>
+                <p className="mt-2 text-xs text-[var(--text-secondary)]">
+                  Evaluates section clarity, core section coverage, chronology order, and readable length.
+                </p>
+              </div>
+            )}
+
             <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
               <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
                 ATS Compatibility Estimate
@@ -573,6 +673,19 @@ export function ResultsPage() {
               <p className="mt-2 text-xs text-[var(--text-secondary)]">
                 Deterministic estimate of parseability, standard headings, skill density, and readability.
               </p>
+              {typeof analysis.extraction_confidence === 'number' && (
+                <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-[var(--border-hairline)] pt-2 font-mono-tabular text-[11px]">
+                  <span className="text-[var(--text-secondary)]">Extraction:</span>
+                  <span className="font-bold text-[var(--text-primary)]">
+                    {Math.round(analysis.extraction_confidence * 100)}%
+                  </span>
+                  {analysis.extraction_confidence_status && (
+                    <span className="text-[var(--accent-secondary-ink)] font-semibold">
+                      {analysis.extraction_confidence_status}
+                    </span>
+                  )}
+                </div>
+              )}
             </div>
 
             {showJobMatchCard ? (
@@ -588,10 +701,26 @@ export function ResultsPage() {
                 <p className="mt-2 text-xs text-[var(--text-secondary)]">
                   Evidence-backed weighted comparison against evaluated role or job requirements.
                 </p>
+                {analysis.job_match_breakdown && (
+                  <div className="mt-2.5 space-y-1 border-t border-[var(--border-hairline)] pt-2 font-mono-tabular text-[11px]">
+                    <div className="flex justify-between">
+                      <span className="text-[var(--text-secondary)]">Mandatory Gate:</span>
+                      <span className="font-semibold text-[var(--text-primary)]">
+                        {analysis.job_match_breakdown.mandatory_eligibility_status}
+                      </span>
+                    </div>
+                    <div className="flex justify-between text-[var(--text-secondary)]">
+                      <span>Required Matched:</span>
+                      <span>
+                        {analysis.job_match_breakdown.mandatory_matched_count} / {analysis.job_match_breakdown.mandatory_total_count}
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
             ) : (
               analysis.job_role_title && (
-                <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:col-span-2">
+                <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:col-span-2 lg:col-span-4">
                   <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
                     Job Match Score · {analysis.job_role_title}
                   </span>
@@ -605,6 +734,115 @@ export function ResultsPage() {
               )
             )}
           </div>
+
+          {/* 8-Dimension Independent Evaluation Profile & Hybrid Engine Metadata */}
+          {(analysis.independent_scores || analysis.hybrid_metadata) && (
+            <section
+              aria-label="8-Dimension Independent Evaluation Profile"
+              className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6"
+            >
+              <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-semibold">8-Dimension Independent Evaluation Profile</h2>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    Eight independent, evidence-backed measurements computed for track{' '}
+                    <span className="font-mono-tabular text-[var(--text-primary)]">{analysis.experience_track}</span>.
+                  </p>
+                </div>
+                {analysis.hybrid_metadata && (
+                  <div className="font-mono-tabular text-[11px] text-[var(--text-secondary)]">
+                    <span>{analysis.engine_version}</span>
+                    <span aria-hidden="true"> · </span>
+                    <span className="text-[var(--accent-secondary-ink)]">
+                      {analysis.hybrid_metadata.semantic_mode === 'huggingface_local'
+                        ? `Local HF (${analysis.hybrid_metadata.model_name})`
+                        : `TF-IDF Cosine (${analysis.hybrid_metadata.model_name})`}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {analysis.independent_scores && (
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {[
+                    {
+                      label: 'Resume Quality',
+                      value: `${analysis.independent_scores.quality_score} / 100`,
+                    },
+                    {
+                      label: 'ATS Compatibility',
+                      value: `${analysis.independent_scores.ats_compatibility_score} / 100`,
+                    },
+                    {
+                      label: showJobMatchCard ? 'Role / JD Match' : 'Role / JD Fit',
+                      value:
+                        analysis.independent_scores.job_match_score !== null &&
+                        analysis.independent_scores.job_match_score !== undefined
+                          ? `${Math.round(analysis.independent_scores.job_match_score)}%`
+                          : 'Not Evaluated',
+                    },
+                    {
+                      label: 'Technical Skills Proof',
+                      value: `${analysis.independent_scores.technical_skills_score} / 100`,
+                    },
+                    {
+                      label: 'Experience & Project Depth',
+                      value: `${analysis.independent_scores.experience_relevance_score} / 100`,
+                    },
+                    {
+                      label: 'Education Verification',
+                      value: `${analysis.independent_scores.education_relevance_score} / 100`,
+                    },
+                    {
+                      label: 'Extraction Confidence',
+                      value: `${analysis.independent_scores.extraction_confidence_pct}%`,
+                    },
+                    {
+                      label: 'Structure Validation',
+                      value: `${analysis.independent_scores.structure_validation_score} / 100`,
+                    },
+                  ].map((dim) => (
+                    <div
+                      key={dim.label}
+                      className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5"
+                    >
+                      <span className="text-xs text-[var(--text-secondary)]">{dim.label}</span>
+                      <span className="font-mono-tabular text-xs font-semibold text-[var(--text-primary)]">
+                        {dim.value}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {analysis.hybrid_metadata && (
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--text-secondary)]">
+                  <div className="flex flex-wrap items-center gap-3 font-mono-tabular text-[11px]">
+                    <span>
+                      Semantic Context Similarity:{' '}
+                      <strong className="text-[var(--text-primary)]">
+                        {analysis.hybrid_metadata.semantic_similarity_pct !== null
+                          ? `${Math.round(analysis.hybrid_metadata.semantic_similarity_pct)}%`
+                          : 'Not evaluated'}
+                      </strong>
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      Demonstrated Skill Proof Ratio:{' '}
+                      <strong className="text-[var(--text-primary)]">
+                        {Math.round(analysis.hybrid_metadata.skill_evidence_ratio * 100)}%
+                      </strong>
+                    </span>
+                  </div>
+                  {analysis.hybrid_metadata.contextual_notes.length > 0 && (
+                    <p className="text-[11px] text-[var(--text-secondary)]">
+                      {analysis.hybrid_metadata.contextual_notes[0]}
+                    </p>
+                  )}
+                </div>
+              )}
+            </section>
+          )}
 
           {/* Quality Breakdown & ATS Audit */}
           <div className="grid gap-6 lg:grid-cols-2">
@@ -676,8 +914,210 @@ export function ResultsPage() {
                   ))}
                 </ul>
               </div>
+
+              {analysis.structure_breakdown && (
+                <div className="mt-5 border-t border-[var(--border-hairline)] pt-4">
+                  <h3 className="mb-2 text-xs font-semibold text-[var(--text-primary)]">
+                    Structure &amp; Confidence Sub-Metrics
+                  </h3>
+                  <div className="grid grid-cols-3 gap-2 font-mono-tabular text-[11px]">
+                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
+                      <div className="text-[var(--text-secondary)]">Headings</div>
+                      <div className="mt-0.5 font-bold">{analysis.structure_breakdown.heading_clarity_score} / 35</div>
+                    </div>
+                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
+                      <div className="text-[var(--text-secondary)]">Completeness</div>
+                      <div className="mt-0.5 font-bold">{analysis.structure_breakdown.section_completeness_score} / 40</div>
+                    </div>
+                    <div className="rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-2.5">
+                      <div className="text-[var(--text-secondary)]">Chronology</div>
+                      <div className="mt-0.5 font-bold">{analysis.structure_breakdown.chronology_and_length_score} / 25</div>
+                    </div>
+                  </div>
+                  {analysis.structure_breakdown.missing_core_sections.length > 0 && (
+                    <p className="mt-2 text-[11px] text-[var(--status-warning)]">
+                      Missing core sections for track: {analysis.structure_breakdown.missing_core_sections.join(', ')}
+                    </p>
+                  )}
+                </div>
+              )}
             </section>
           </div>
+
+          {/* Deterministic Consistency, Date & Writing Audit */}
+          {(findingsList.length > 0 || positiveValidations.length > 0) && (
+            <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-semibold">Consistency, Date &amp; Writing Audit</h2>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    Rule-verified factual contradictions, date formatting checks, syntax anomalies, and verified strengths ({analysis.rule_set_version ?? 'ResumeIQ-ATS-KB-2026.1'}).
+                  </p>
+                </div>
+
+                {findingsList.length > 0 && (
+                  <div
+                    role="group"
+                    aria-label="Filter audit findings by severity"
+                    className="inline-flex flex-wrap gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1"
+                  >
+                    {(
+                      [
+                        { key: 'all', label: `All (${findingCounts.all})` },
+                        { key: 'high_crit', label: `Critical / High (${findingCounts.highCrit})` },
+                        { key: 'medium', label: `Medium (${findingCounts.medium})` },
+                        { key: 'low', label: `Low (${findingCounts.low})` },
+                        { key: 'suggestion', label: `Suggestion (${findingCounts.suggestion})` },
+                        { key: 'positive', label: `Positive (${findingCounts.positive})` },
+                      ] as const
+                    ).map((tab) => (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        aria-pressed={findingFilter === tab.key}
+                        onClick={() => setFindingFilter(tab.key)}
+                        className={`min-h-[34px] rounded-md px-2.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                          findingFilter === tab.key
+                            ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-hairline)]'
+                            : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {positiveValidations.length > 0 && (
+                <div className="mb-4 rounded-lg border border-[var(--status-success)]/30 bg-[var(--status-success-bg)] p-4">
+                  <div className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-[var(--status-success)]">
+                    <ShieldCheck size={15} aria-hidden="true" />
+                    <span>Verified Resume Strengths</span>
+                  </div>
+                  <ul className="grid gap-1.5 text-xs text-[var(--text-primary)] sm:grid-cols-2">
+                    {positiveValidations.map((pv, idx) => (
+                      <li key={idx} className="flex items-start gap-1.5">
+                        <CheckCircle2 size={13} className="mt-0.5 shrink-0 text-[var(--status-success)]" aria-hidden="true" />
+                        <span>{pv}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {filteredFindings.length > 0 ? (
+                <div className="space-y-3">
+                  {filteredFindings.map((finding, idx) => {
+                    const isHigh = finding.severity === 'critical' || finding.severity === 'high';
+                    const isMed = finding.severity === 'medium';
+                    const isSuggestion = finding.severity === 'suggestion';
+                    const isPositive = finding.severity === 'positive' || finding.severity === 'info';
+                    const toneClass = isHigh
+                      ? 'text-[var(--status-danger)]'
+                      : isMed
+                        ? 'text-[var(--status-warning)]'
+                        : isSuggestion
+                          ? 'text-[var(--accent-primary-ink)]'
+                          : isPositive
+                            ? 'text-[var(--status-success)]'
+                            : 'text-[var(--accent-secondary-ink)]';
+                    return (
+                      <article
+                        key={`${finding.issue_id}-${idx}`}
+                        className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 text-xs"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {isPositive ? (
+                              <CheckCircle2 size={14} aria-hidden="true" className={toneClass} />
+                            ) : (
+                              <AlertTriangle size={14} aria-hidden="true" className={toneClass} />
+                            )}
+                            <span className={`font-mono-tabular text-[11px] font-bold ${toneClass}`}>
+                              {finding.severity.toUpperCase()}
+                            </span>
+                            <span className="font-semibold text-[var(--text-primary)]">
+                              {finding.finding_label}
+                            </span>
+                          </div>
+                          <span className="font-mono-tabular text-[11px] text-[var(--text-secondary)]">
+                            {finding.location_detail
+                              ? `${finding.location_detail} · `
+                              : ''}
+                            {finding.affected_section} · {Math.round(finding.confidence * 100)}% conf.
+                          </span>
+                        </div>
+                        <p className="mt-2 text-[var(--text-secondary)]">{finding.explanation}</p>
+                        <div className="mt-2 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 font-mono-tabular text-[11px] text-[var(--text-primary)]">
+                          Evidence: {finding.evidence_text}
+                        </div>
+                        <p className="mt-2 text-[var(--text-primary)]">
+                          <strong>Suggested fix: </strong>
+                          <span className="text-[var(--text-secondary)]">{finding.suggested_improvement}</span>
+                        </p>
+                        {finding.improved_example && (
+                          <div className="mt-2 rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-[11px] text-[var(--status-success)]">
+                            <strong>Example improvement: </strong>
+                            <span className="text-[var(--text-primary)]">{finding.improved_example}</span>
+                          </div>
+                        )}
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="text-xs text-[var(--text-secondary)]">
+                  No audit warnings in this severity filter.
+                </p>
+              )}
+            </section>
+          )}
+
+          {/* Skill Proof & Listing Audit (Demonstrated vs. Listed-Only) */}
+          {analysis.skill_evidence_summary && analysis.skill_evidence_summary.total_unique_skills > 0 && (
+            <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+              <h2 className="text-base font-semibold">Skill Proof &amp; Listing Audit</h2>
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                Separates skills demonstrated in Summary, Projects, Research, or Experience bullets from skills only listed in your Skills block.
+              </p>
+
+              <div className="mt-4 grid gap-4 md:grid-cols-3">
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+                  <div className="font-mono-tabular text-[11px] font-semibold text-[var(--status-success)]">
+                    DEMONSTRATED IN WORK ({analysis.skill_evidence_summary.demonstrated_skills.length})
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-primary)]">
+                    {analysis.skill_evidence_summary.demonstrated_skills.length > 0
+                      ? analysis.skill_evidence_summary.demonstrated_skills.join(', ')
+                      : 'None detected in project/experience text yet.'}
+                  </p>
+                </div>
+
+                <div className="rounded-lg border border-[var(--status-warning)]/35 bg-[var(--status-warning-bg)] p-4">
+                  <div className="font-mono-tabular text-[11px] font-semibold text-[var(--status-warning)]">
+                    DEMONSTRATED OUTSIDE SKILLS SECTION ({analysis.skill_evidence_summary.demonstrated_not_listed.length})
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-primary)]">
+                    {analysis.skill_evidence_summary.demonstrated_not_listed.length > 0
+                      ? `${analysis.skill_evidence_summary.demonstrated_not_listed.join(', ')} — consider listing explicitly under Technical Skills.`
+                      : 'All demonstrated skills are already reflected in your Skills section.'}
+                  </p>
+                </div>
+
+                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+                  <div className="font-mono-tabular text-[11px] font-semibold text-[var(--text-secondary)]">
+                    LISTED ONLY ({analysis.skill_evidence_summary.listed_only_skills.length})
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                    {analysis.skill_evidence_summary.listed_only_skills.length > 0
+                      ? `${analysis.skill_evidence_summary.listed_only_skills.join(', ')} — add concrete project or internship bullets showing how you applied these.`
+                      : 'Every listed skill is backed by project or experience evidence.'}
+                  </p>
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* Skill Competency & Gap Analysis */}
           {analysis.skill_matches.length > 0 && (
@@ -863,6 +1303,124 @@ export function ResultsPage() {
                 </p>
               )}
             </div>
+          </section>
+
+          {/* Grounded Analysis Assistant */}
+          <section
+            aria-label="Grounded Analysis Assistant"
+            className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
+              <div>
+                <div className="flex items-center gap-2">
+                  <MessageSquare size={16} className="text-[var(--accent-primary)]" aria-hidden="true" />
+                  <h2 className="text-base font-semibold">Grounded Analysis Assistant</h2>
+                </div>
+                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                  Ask questions about your scores, audit findings, demonstrated vs. unlisted skills, or honest bullet improvements. Answers cite only this persisted evaluation and the ResumeIQ ATS Knowledge Base.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {(
+                assistantResponse?.suggested_prompts ?? [
+                  'What critical issues or contradictions should I fix first?',
+                  'Which demonstrated skills are missing from my Skills section?',
+                  'Why did I receive these Quality, Structure, and ATS scores?',
+                ]
+              ).map((prompt) => (
+                <button
+                  key={prompt}
+                  type="button"
+                  disabled={assistantLoading}
+                  onClick={() => void handleAskAssistant(prompt)}
+                  className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-1.5 text-left text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] disabled:opacity-50"
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void handleAskAssistant();
+              }}
+              className="mt-4 flex flex-wrap gap-2.5"
+            >
+              <label htmlFor="assistant-question-input" className="sr-only">
+                Ask a question about this resume evaluation
+              </label>
+              <input
+                id="assistant-question-input"
+                type="text"
+                value={assistantQuestion}
+                onChange={(e) => setAssistantQuestion(e.target.value)}
+                placeholder="Ask why a score changed, what to fix first, or which skills need evidence..."
+                className="min-h-[42px] min-w-[240px] flex-1 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3.5 py-2 text-sm text-[var(--text-primary)]"
+              />
+              <button
+                type="submit"
+                disabled={assistantLoading}
+                className="inline-flex min-h-[42px] items-center gap-2 whitespace-nowrap rounded-lg bg-[var(--accent-primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--accent-primary-hover)] disabled:opacity-50"
+              >
+                <Send size={14} aria-hidden="true" />
+                <span>{assistantLoading ? 'Checking Evidence...' : 'Ask Assistant'}</span>
+              </button>
+            </form>
+
+            {assistantError && (
+              <div
+                role="alert"
+                className="mt-3 rounded-lg border border-[var(--status-danger)]/40 bg-[var(--status-danger-bg)] p-3 text-xs text-[var(--status-danger)]"
+              >
+                {assistantError}
+              </div>
+            )}
+
+            {assistantResponse && (
+              <div className="mt-4 space-y-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 text-xs">
+                <div className="whitespace-pre-line leading-relaxed text-[var(--text-primary)]">
+                  {assistantResponse.answer}
+                </div>
+
+                {assistantResponse.evidence_used.length > 0 && (
+                  <div className="border-t border-[var(--border-hairline)] pt-2.5">
+                    <div className="mb-1 font-mono-tabular text-[11px] font-semibold text-[var(--text-secondary)]">
+                      EVIDENCE USED FROM THIS ANALYSIS
+                    </div>
+                    <ul className="space-y-1 text-[var(--text-secondary)]">
+                      {assistantResponse.evidence_used.map((ev, idx) => (
+                        <li key={idx}>• {ev}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {assistantResponse.cited_rules.length > 0 && (
+                  <div className="border-t border-[var(--border-hairline)] pt-2.5">
+                    <div className="mb-1 font-mono-tabular text-[11px] font-semibold text-[var(--text-secondary)]">
+                      CITED KNOWLEDGE BASE RULES
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {assistantResponse.cited_rules.map((rule) => (
+                        <span
+                          key={rule.rule_id}
+                          className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tabular text-[11px] text-[var(--text-primary)]"
+                        >
+                          {rule.rule_id}: {rule.title} ({rule.confidence_tier})
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <p className="border-t border-[var(--border-hairline)] pt-2 text-[11px] text-[var(--text-secondary)]">
+                  {assistantResponse.grounding_notice}
+                </p>
+              </div>
+            )}
           </section>
         </div>
       )}

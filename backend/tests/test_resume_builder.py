@@ -235,3 +235,33 @@ def test_exported_builder_pdfs_self_parse_cleanly_for_both_templates(client):
         assert not any(w["code"] == "MULTI_COLUMN_LAYOUT" for w in reuploaded["parse_warnings"])
         sec_types = [s["section_type"] for s in reuploaded["sections"]]
         assert {"header_contact", "summary", "education", "skills", "projects", "certifications"}.issubset(set(sec_types))
+
+
+def test_builder_optional_headline_persists_and_exports_without_default_career_titles(client):
+    token = _issue_token(client)
+    headers = {"X-Workspace-Token": token}
+
+    payload = _sample_builder_payload("swiss-technical")
+    payload["contact"]["headline"] = "Undergraduate Computer Science Student"
+    resp = client.post("/api/resumes/builder", json=payload, headers=headers)
+    assert resp.status_code == 201
+    created = resp.get_json()
+    assert created["version"]["structured_payload"]["builder_contact"]["headline"] == "Undergraduate Computer Science Student"
+
+    export_resp = client.get(
+        f"/api/resumes/{created['id']}/versions/{created['version']['version_id']}/export?format=pdf",
+        headers=headers,
+    )
+    assert export_resp.status_code == 200
+    with ephemeral_upload_path("pdf", writer=lambda p: p.write_bytes(export_resp.data)) as tmp_pdf:
+        parsed = parse_pdf_document(tmp_pdf)
+    assert "Undergraduate Computer Science Student" in parsed.raw_text
+    segmented = segment_resume_sections(parsed.raw_text)
+    entities = extract_structured_resume_entities(
+        raw_text=parsed.raw_text,
+        sections=segmented,
+        base_warnings=parsed.warnings,
+        layout_penalty=parsed.layout_penalty,
+    )
+    assert entities.extraction_confidence >= 0.95
+

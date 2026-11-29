@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { StaticPrismFallback } from './StaticPrismFallback';
@@ -8,16 +8,38 @@ interface PointerOffset {
   y: number;
 }
 
+const _dummy = new THREE.Object3D();
+const _nodeColor = new THREE.Color();
+const NODE_COUNT = 48;
+
+function detectSoftwareGl(): boolean {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (!gl) return true;
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+    const rendererStr = String(gl.getParameter(param) || '');
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererStr);
+  } catch {
+    return false;
+  }
+}
+
 function disposeGroupResources(group: THREE.Group | null): void {
   if (!group) return;
   group.traverse((child) => {
-    if (child instanceof THREE.Mesh) {
+    if (child instanceof THREE.Mesh || child instanceof THREE.InstancedMesh) {
       child.geometry?.dispose();
       const mat = child.material;
       if (Array.isArray(mat)) {
         mat.forEach((m) => m.dispose());
       } else {
         mat?.dispose();
+      }
+      if (child instanceof THREE.InstancedMesh) {
+        child.dispose();
       }
     }
   });
@@ -31,8 +53,32 @@ function CalibrationPrismRig({
   active: boolean;
 }) {
   const groupRef = useRef<THREE.Group>(null);
+  const outerRingRef = useRef<THREE.Mesh>(null);
+  const innerRingRef = useRef<THREE.Mesh>(null);
+  const nodesRef = useRef<THREE.InstancedMesh>(null);
 
   useEffect(() => {
+    const mesh = nodesRef.current;
+    if (mesh) {
+      const palette = ['#7C3AED', '#22D3EE', '#C4B5FD'];
+      for (let i = 0; i < NODE_COUNT; i += 1) {
+        const theta = (i / NODE_COUNT) * Math.PI * 2;
+        const radius = 1.62 + (i % 3) * 0.14;
+        const yOffset = Math.sin(i * 1.45) * 0.42;
+        _dummy.position.set(Math.cos(theta) * radius, yOffset, Math.sin(theta) * radius);
+        _dummy.rotation.set(i * 0.4, theta, 0);
+        const s = 0.8 + (i % 4) * 0.15;
+        _dummy.scale.set(s, s, s);
+        _dummy.updateMatrix();
+        mesh.setMatrixAt(i, _dummy.matrix);
+        _nodeColor.set(palette[i % palette.length]);
+        mesh.setColorAt(i, _nodeColor);
+      }
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.computeBoundingSphere();
+    }
+
     const group = groupRef.current;
     return () => {
       disposeGroupResources(group);
@@ -41,34 +87,73 @@ function CalibrationPrismRig({
 
   useFrame((state, delta) => {
     if (!active || !groupRef.current) return;
-    const targetRotY = pointer.x * 0.25 + Math.sin(state.clock.elapsedTime * 0.35) * 0.08;
-    const targetRotX = -pointer.y * 0.18 + 0.12;
-    groupRef.current.rotation.y += (targetRotY - groupRef.current.rotation.y) * Math.min(1, delta * 4);
-    groupRef.current.rotation.x += (targetRotX - groupRef.current.rotation.x) * Math.min(1, delta * 4);
+    const t = state.clock.elapsedTime;
+    const targetRotY = pointer.x * 0.34 + Math.sin(t * 0.35) * 0.1;
+    const targetRotX = -pointer.y * 0.22 + 0.12;
+    groupRef.current.rotation.y = THREE.MathUtils.damp(groupRef.current.rotation.y, targetRotY, 4.5, delta);
+    groupRef.current.rotation.x = THREE.MathUtils.damp(groupRef.current.rotation.x, targetRotX, 4.5, delta);
+
+    if (outerRingRef.current) {
+      outerRingRef.current.rotation.z = THREE.MathUtils.damp(
+        outerRingRef.current.rotation.z,
+        t * 0.16,
+        3.5,
+        delta,
+      );
+    }
+    if (innerRingRef.current) {
+      innerRingRef.current.rotation.z = THREE.MathUtils.damp(
+        innerRingRef.current.rotation.z,
+        -t * 0.22,
+        3.5,
+        delta,
+      );
+    }
   });
 
   return (
     <group ref={groupRef}>
-      {/* Layer 1: Raw document sheet (12 tris) */}
-      <mesh position={[-0.18, 0.08, -0.45]}>
-        <boxGeometry args={[1.65, 2.2, 0.04]} />
-        <meshStandardMaterial color="#E6E3DC" roughness={0.65} metalness={0.08} />
+      {/* Layer 1: Raw document obsidian substrate */}
+      <mesh position={[-0.22, 0.08, -0.44]}>
+        <boxGeometry args={[1.64, 2.18, 0.05]} />
+        <meshStandardMaterial color="#141B2D" roughness={0.72} metalness={0.2} />
       </mesh>
-      {/* Layer 2: Parsed structured plane (12 tris) */}
+      {/* Layer 2: Brushed titanium structural chassis */}
       <mesh position={[0, 0, 0]}>
-        <boxGeometry args={[1.65, 2.2, 0.04]} />
-        <meshStandardMaterial color="#FFFFFF" roughness={0.55} metalness={0.1} wireframe={false} />
+        <boxGeometry args={[1.64, 2.18, 0.04]} />
+        <meshStandardMaterial color="#1E293B" roughness={0.34} metalness={0.68} />
       </mesh>
-      {/* Layer 3: Diagnostic verification lattice (12 tris) */}
-      <mesh position={[0.18, -0.06, 0.45]}>
-        <boxGeometry args={[1.65, 2.2, 0.03]} />
-        <meshStandardMaterial color="#A7B49A" wireframe transparent opacity={0.6} />
+      {/* Layer 3: Translucent violet semantic analysis plane */}
+      <mesh position={[0.16, -0.05, 0.34]}>
+        <boxGeometry args={[1.56, 2.08, 0.02]} />
+        <meshStandardMaterial
+          color="#8B5CF6"
+          roughness={0.18}
+          metalness={0.12}
+          transparent
+          opacity={0.38}
+        />
       </mesh>
-      {/* Calibrated axis ring (576 tris; total rig = 612 tris, well under 6,000 ceiling) */}
-      <mesh rotation={[Math.PI / 2.2, 0.2, 0]}>
-        <torusGeometry args={[1.65, 0.015, 8, 36]} />
-        <meshBasicMaterial color="#C44028" transparent opacity={0.85} />
+      {/* Layer 4: Cyan verification wireframe lattice */}
+      <mesh position={[0.24, -0.08, 0.56]}>
+        <boxGeometry args={[1.64, 2.18, 0.03]} />
+        <meshStandardMaterial color="#22D3EE" wireframe transparent opacity={0.55} />
       </mesh>
+      {/* Layer 5: Primary violet calibration gimbal */}
+      <mesh ref={outerRingRef} rotation={[Math.PI / 2.25, 0.22, 0]}>
+        <torusGeometry args={[1.66, 0.018, 10, 48]} />
+        <meshStandardMaterial color="#7C3AED" roughness={0.28} metalness={0.75} />
+      </mesh>
+      {/* Layer 6: Inner cyan precision ring */}
+      <mesh ref={innerRingRef} rotation={[Math.PI / 2.6, -0.28, 0.4]}>
+        <torusGeometry args={[1.38, 0.012, 8, 40]} />
+        <meshStandardMaterial color="#22D3EE" roughness={0.22} metalness={0.82} />
+      </mesh>
+      {/* Layer 7: Instanced semantic skill-graph nodes (1 draw call) */}
+      <instancedMesh ref={nodesRef} args={[undefined, undefined, NODE_COUNT]}>
+        <octahedronGeometry args={[0.032, 0]} />
+        <meshStandardMaterial roughness={0.25} metalness={0.6} />
+      </instancedMesh>
     </group>
   );
 }
@@ -82,6 +167,7 @@ export default function HeroPrismCanvas() {
   const [tabVisible, setTabVisible] = useState(
     typeof document !== 'undefined' ? !document.hidden : true,
   );
+  const isSoftwareGl = useMemo(() => detectSoftwareGl(), []);
 
   useEffect(() => {
     const onVisibility = () => setTabVisible(!document.hidden);
@@ -134,7 +220,7 @@ export default function HeroPrismCanvas() {
   return (
     <div
       ref={containerRef}
-      className="relative h-full min-h-[420px] w-full"
+      className="relative h-full min-h-[420px] w-full overflow-hidden rounded-[14px]"
       onPointerMove={(e) => updateCoordinates(e.clientX, e.clientY)}
       onTouchMove={(e) => {
         if (e.touches[0]) {
@@ -144,16 +230,17 @@ export default function HeroPrismCanvas() {
     >
       <div className={contextLost ? 'pointer-events-none absolute inset-0 opacity-0' : 'h-full min-h-[420px] w-full'}>
         <Canvas
-          dpr={[1, 1.75]}
-          camera={{ position: [0, 0, 4.4], fov: 42 }}
-          gl={{ antialias: true, powerPreference: 'low-power' }}
+          dpr={isSoftwareGl ? 1 : [1, 1.75]}
+          camera={{ position: [0, 0, 4.6], fov: 42 }}
+          gl={{ antialias: !isSoftwareGl, powerPreference: 'high-performance', alpha: true }}
           aria-label="Interactive 3D calibration prism representing structured resume layers"
           role="img"
           onCreated={({ gl }) => setCanvasEl(gl.domElement)}
         >
-          <ambientLight intensity={1.15} color="#FFFDF9" />
-          <directionalLight position={[3, 4, 5]} intensity={1.25} color="#FFFDF9" />
-          <pointLight position={[-3, -2, 3]} intensity={0.75} color="#A7B49A" />
+          <hemisphereLight args={['#C4B5FD', '#07090E', 1.1]} />
+          <directionalLight position={[3, 4, 5]} intensity={1.8} color="#F3F5FA" />
+          <pointLight position={[-3.5, -2.5, 3]} intensity={1.4} color="#22D3EE" />
+          <pointLight position={[3.5, -1.5, 2.5]} intensity={1.1} color="#7C3AED" />
           <CalibrationPrismRig pointer={pointer} active={!contextLost && inView && tabVisible} />
         </Canvas>
       </div>
@@ -162,9 +249,9 @@ export default function HeroPrismCanvas() {
           <StaticPrismFallback />
         </div>
       ) : (
-        <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex flex-wrap justify-between gap-2 border-t border-[var(--border-hairline)] pt-2 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
-          <span>Calibration Prism · 612 tris</span>
-          <span>DPR 1–1.75 · Zero shadows</span>
+        <div className="pointer-events-none absolute bottom-3 left-4 right-4 flex flex-wrap justify-between gap-2 rounded-md border border-[var(--border-hairline)] bg-[#07090E]/90 px-3 py-2 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
+          <span>Calibration Prism · 7-part rig</span>
+          <span className="text-[var(--accent-secondary-ink)]">48 instanced nodes · Pointer responsive</span>
         </div>
       )}
     </div>

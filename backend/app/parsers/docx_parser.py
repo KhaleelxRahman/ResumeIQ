@@ -93,13 +93,31 @@ def parse_docx_document(file_path: Path) -> ParsedDocumentResult:
                 table_words += wc
                 total_body_words += wc
 
+    # Extract external hyperlink URIs from document relationships safely
+    extracted_links: list[str] = []
+    seen_links: set[str] = set()
+    try:
+        for rel in doc.part.rels.values():
+            target = str(getattr(rel, "target_ref", "") or "").strip()
+            if target.lower().startswith(("http://", "https://", "mailto:")) and target not in seen_links:
+                seen_links.add(target)
+                extracted_links.append(target)
+                if len(extracted_links) >= 50:
+                    break
+    except Exception:
+        pass
+
     combined_parts = []
     if header_lines:
         combined_parts.append("\n".join(header_lines))
     if body_lines:
         combined_parts.append("\n".join(body_lines))
 
-    normalized = normalize_extracted_text("\n\n".join(combined_parts))
+    joined_raw = "\n\n".join(combined_parts)
+    replacement_char_count = joined_raw.count("\ufffd")
+    pua_char_count = sum(1 for ch in joined_raw if 0xE000 <= ord(ch) <= 0xF8FF)
+
+    normalized = normalize_extracted_text(joined_raw)
     alnum_chars = sum(1 for ch in normalized if ch.isalnum())
 
     if alnum_chars < 20:
@@ -134,6 +152,16 @@ def parse_docx_document(file_path: Path) -> ParsedDocumentResult:
         )
         penalty += 0.04
 
+    if replacement_char_count > 0 or pua_char_count > 10:
+        warnings.append(
+            ParseWarning(
+                code="ENCODING_REPLACEMENT_CHARS",
+                severity="warning",
+                message="Detected glyph encoding anomalies or unmapped Private-Use characters in DOCX; verify extracted wording below.",
+            )
+        )
+        penalty += 0.10
+
     return ParsedDocumentResult(
         raw_text=normalized,
         page_count=max(1, len(doc.sections)),
@@ -141,4 +169,7 @@ def parse_docx_document(file_path: Path) -> ParsedDocumentResult:
         warnings=warnings,
         layout_penalty=penalty,
         table_ratio=round(table_ratio, 3),
+        extracted_links=extracted_links,
+        replacement_char_count=replacement_char_count,
+        pua_char_count=pua_char_count,
     )

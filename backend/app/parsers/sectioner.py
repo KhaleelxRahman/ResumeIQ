@@ -7,12 +7,13 @@ from dataclasses import dataclass
 _SECTION_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("summary", re.compile(r"^(?:professional\s+summary|career\s+summary|summary|profile|career\s+objective|objective|about\s+me)$", re.I)),
     ("education", re.compile(r"^(?:education|academic\s+background|academic\s+details|qualifications|academics)$", re.I)),
-    ("skills", re.compile(r"^(?:technical\s+skills|core\s+competencies|skills|key\s+skills|tech\s+stack|technologies|tools\s*(?:&|and)\s*technologies)$", re.I)),
-    ("projects", re.compile(r"^(?:academic\s+projects|personal\s+projects|technical\s+projects|key\s+projects|projects)$", re.I)),
+    ("skills", re.compile(r"^(?:technical\s+skills|core\s+competencies|skills|key\s+skills|core\s+skills|skills\s*(?:&|and)\s*competencies|tech\s+stack|technologies|tools\s*(?:&|and)\s*technologies)$", re.I)),
+    ("projects", re.compile(r"^(?:academic\s+projects|personal\s+projects|technical\s+projects|key\s+projects|major\s+projects|projects)$", re.I)),
+    ("research", re.compile(r"^(?:research(?:\s+(?:experience|work|publications?|papers?))?|publications?|research\s*(?:&|and)\s*publications?|academic\s+publications?|conference\s+papers?)$", re.I)),
     ("internships", re.compile(r"^(?:internships?|industrial\s+training|internship\s+experience|summer\s+training)$", re.I)),
     ("experience", re.compile(r"^(?:work\s+experience|professional\s+experience|experience|employment\s+history|work\s+history)$", re.I)),
-    ("certifications", re.compile(r"^(?:certifications?|licenses?\s*(?:&|and)\s*certifications?|courses?\s*(?:&|and)\s*certifications?|certificates?)$", re.I)),
-    ("achievements", re.compile(r"^(?:achievements?|awards?|honors?|accomplishments?|extracurriculars?|leadership)$", re.I)),
+    ("certifications", re.compile(r"^(?:certifications?|licenses?\s*(?:&|and)\s*certifications?|courses?\s*(?:&|and)\s*certifications?|training\s*(?:&|and)\s*certifications?|certificates?)$", re.I)),
+    ("achievements", re.compile(r"^(?:achievements?|awards?(?:\s*(?:&|and)\s*(?:honors?|achievements?))?|honors?|accomplishments?|extracurriculars?|leadership|hackathons?(?:\s*(?:&|and)\s*competitions?)?|competitions?|hackathons?\s+and\s+competitions?)$", re.I)),
     ("languages", re.compile(r"^(?:languages?|spoken\s+languages?)$", re.I)),
 ]
 
@@ -30,7 +31,7 @@ class SegmentedSection:
 
 def _match_heading(line: str) -> tuple[str, str] | None:
     candidate = _LEADING_NUM_RE.sub("", line.strip()).rstrip(":").strip()
-    if not candidate or len(candidate) > 55 or len(candidate.split()) > 5:
+    if not candidate or len(candidate) > 65 or len(candidate.split()) > 6:
         return None
     for sec_type, pattern in _SECTION_PATTERNS:
         if pattern.match(candidate):

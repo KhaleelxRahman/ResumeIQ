@@ -117,7 +117,8 @@ describe('Phase 5 Resume Upload & Editable Parse Preview', () => {
     fireEvent.change(inputEl, { target: { files: [pdfFile] } });
 
     expect(await screen.findByText(/Scanned \/ Image-Only PDF Detected/i)).toBeInTheDocument();
-    expect(screen.getByText(/\[SCANNED_PDF_DETECTED\]/i)).toBeInTheDocument();
+    expect(screen.getByText(/Export a text-selectable PDF from your editor/i)).toBeInTheDocument();
+    expect(screen.queryByText(/\[SCANNED_PDF_DETECTED\]/i)).not.toBeInTheDocument();
   });
 
   it('uploads PDF, displays warnings & skills, and saves edited sections while preserving raw_text', async () => {
@@ -188,7 +189,8 @@ describe('Phase 5 Resume Upload & Editable Parse Preview', () => {
     });
 
     expect(await screen.findByText('88%')).toBeInTheDocument();
-    expect(screen.getByText(/MULTI_COLUMN_LAYOUT/i)).toBeInTheDocument();
+    expect(screen.getByText(/Multi-column PDF layout detected\./i)).toBeInTheDocument();
+    expect(screen.queryByText(/\[MULTI_COLUMN_LAYOUT\]/i)).not.toBeInTheDocument();
     expect(screen.getByText(/r\*\*\*@example\.edu/i)).toBeInTheDocument();
     expect(screen.getByText('Python')).toBeInTheDocument();
 

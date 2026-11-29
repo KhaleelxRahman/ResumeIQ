@@ -497,7 +497,7 @@ export function StructuredSectionEditor({
                         next[idx] = { ...exp, role: e.target.value };
                         onChange({ ...section, experienceEntries: next });
                       }}
-                      placeholder="e.g., Software Engineering Intern"
+                      placeholder="e.g., Campus Intern or Research Assistant"
                       className="min-h-[40px] w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-sm text-[var(--text-primary)] disabled:opacity-60"
                     />
                   </div>

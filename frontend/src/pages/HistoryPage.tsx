@@ -202,7 +202,7 @@ export function HistoryPage() {
           <button
             type="button"
             onClick={() => void loadHistory()}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--status-danger)]/40 bg-white px-3 text-xs font-semibold text-[var(--status-danger)] hover:bg-[var(--bg-canvas)]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--status-danger)]/40 bg-[var(--bg-surface)] px-3 text-xs font-semibold text-[var(--status-danger)] hover:bg-[var(--bg-elevated)]"
           >
             <RefreshCw size={13} aria-hidden="true" />
             <span>Retry</span>
@@ -396,6 +396,7 @@ export function HistoryPage() {
                   <th className="pb-3 font-semibold">Resume &amp; Version</th>
                   <th className="pb-3 font-semibold">Evaluation Target</th>
                   <th className="pb-3 text-right font-semibold">Quality</th>
+                  <th className="pb-3 text-right font-semibold">Structure</th>
                   <th className="pb-3 text-right font-semibold">ATS Est.</th>
                   <th className="pb-3 text-right font-semibold">Job Match</th>
                   <th className="pb-3 text-right font-semibold">Feedback</th>
@@ -422,6 +423,9 @@ export function HistoryPage() {
                     </td>
                     <td className="py-3.5 text-right font-bold text-[var(--accent-primary)]">
                       {item.quality_score} / 100
+                    </td>
+                    <td className="py-3.5 text-right font-bold text-[var(--text-primary)]">
+                      {typeof item.structure_score === 'number' ? `${item.structure_score} / 100` : '—'}
                     </td>
                     <td className="py-3.5 text-right font-bold text-[var(--text-primary)]">
                       {item.ats_estimate} / 100

@@ -127,7 +127,7 @@ export function AnalyzePage() {
   return (
     <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6">
       <div className="mb-6 border-b border-[var(--border-hairline)] pb-5">
-        <span className="font-mono-tabular text-xs font-medium tracking-wider text-[var(--accent-secondary-ink)] uppercase">
+        <span className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-secondary-ink)]">
           Upload &amp; Parse Studio
         </span>
         <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">

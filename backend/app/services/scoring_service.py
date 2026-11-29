@@ -3,6 +3,7 @@ from __future__ import annotations
 from typing import Any
 from uuid import UUID, uuid4
 
+from flask import current_app, has_app_context
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
@@ -17,21 +18,32 @@ from app.models.entities import (
     ResumeVersion,
     Workspace,
 )
+from app.nlp.ats_rules_kb import get_rule_set_version
+from app.nlp.hybrid_semantic import evaluate_hybrid_semantic_context
+from app.nlp.jd_analyzer import compute_job_match_breakdown, parse_job_description_requirements
+from app.nlp.resume_auditor import ResumeAuditReport, audit_resume_consistency_and_writing
 from app.nlp.skill_matcher import (
     evaluate_role_skills,
     extract_skills_from_sections,
     resolve_skill_requirement,
 )
 from app.parsers.detector import sanitize_display_filename
+from app.parsers.entities import classify_confidence_status
 from app.reports.analysis_pdf_exporter import render_analysis_pdf
 from app.schemas.contracts import (
     AnalysisDetailDTO,
     AnalysisSummaryDTO,
     AtsBreakdownDTO,
     CategoryScoreDTO,
+    HybridIntelligenceMetadataDTO,
+    IndependentScoresDTO,
+    JobMatchBreakdownDTO,
     QualityBreakdownDTO,
     RecommendationDTO,
+    SkillEvidenceSummaryDTO,
     SkillMatchEvaluationDTO,
+    StructureBreakdownDTO,
+    ValidationFindingDTO,
 )
 
 
@@ -42,7 +54,10 @@ def _snippet(text: str, max_len: int = 160) -> str:
     return cleaned[: max_len - 3].rstrip() + "..."
 
 
-def _evaluate_structure_score(sections: list[Any]) -> CategoryScoreDTO:
+def _evaluate_structure_score(
+    sections: list[Any],
+    experience_track: str = "student_fresher",
+) -> CategoryScoreDTO:
     max_score = 20
     score = 0
     deductions: list[str] = []
@@ -56,11 +71,33 @@ def _evaluate_structure_score(sections: list[Any]) -> CategoryScoreDTO:
     else:
         deductions.append("Missing professional summary or objective section (-4 pts).")
 
-    if any(st in section_types for st in {"experience", "internships"}):
+    has_formal_exp = any(st in section_types for st in {"experience", "internships", "research"})
+    project_text_len = sum(
+        len((s.content_text or "").strip())
+        for s in sections
+        if s.section_type.lower() == "projects"
+    )
+    has_student_project_reallocation = (
+        experience_track in {"student_fresher", "internship", "career_change"}
+        and project_text_len >= 120
+        and any(st in section_types for st in {"achievements", "certifications"})
+    )
+
+    if has_formal_exp:
         score += 5
-        strengths.append("Experience or internship history section is included.")
+        strengths.append("Experience, internship, or research section is included.")
+    elif has_student_project_reallocation:
+        score += 5
+        if experience_track == "student_fresher":
+            strengths.append(
+                "Student fairness applied: practical project depth and hackathons/certifications reallocated in place of formal corporate experience."
+            )
+        else:
+            strengths.append(
+                "Track fairness applied: practical project depth and certifications/achievements reallocated fairly for your track."
+            )
     else:
-        deductions.append("Missing experience or internship section (-5 pts).")
+        deductions.append("Missing experience, internship, or research section (-5 pts).")
 
     if "education" in section_types:
         score += 4
@@ -82,6 +119,92 @@ def _evaluate_structure_score(sections: list[Any]) -> CategoryScoreDTO:
 
     score = max(0, min(max_score, score))
     return CategoryScoreDTO(score=score, max_score=max_score, deductions=deductions, strengths=strengths)
+
+
+def _compute_resume_structure_score(
+    version: ResumeVersion,
+    sections: list[Any],
+    experience_track: str,
+    audit_findings: list[Any],
+) -> tuple[int, StructureBreakdownDTO]:
+    """
+    Independent 0-100 Resume Structure Score adapting fairly for student/fresher/
+    internship/research/career-change tracks while reflecting objective formatting
+    and date/syntax defects.
+    """
+    sec_types = {str(s.section_type).lower() for s in sections}
+    recognized = sorted(st for st in sec_types if st not in {"header_contact", "other"})
+
+    core_expected = ["summary", "education", "skills", "projects"]
+    if experience_track in {"junior", "mid"}:
+        core_expected.append("experience")
+
+    missing_core = [c for c in core_expected if c not in sec_types]
+    if experience_track in {"student_fresher", "internship", "career_change"} and not sec_types.intersection({"internships", "experience", "research"}):
+        missing_core.append("internships/experience")
+    elif experience_track == "research" and "research" not in sec_types:
+        missing_core.append("research")
+
+    # 1. Heading clarity (0-35)
+    word_count = max(1, int(version.word_count or 0))
+    other_words = sum(len((s.content_text or "").split()) for s in sections if str(s.section_type).lower() == "other")
+    other_ratio = other_words / word_count
+    warning_codes = {str(w.get("code") or "") for w in (version.parse_warnings_json or []) if isinstance(w, dict)}
+    heading_score = 35
+    if other_ratio > 0.15:
+        heading_score -= min(18, int(round(other_ratio * 40)))
+    if warning_codes.intersection({"MULTI_COLUMN_LAYOUT", "TWO_COLUMN_LAYOUT"}):
+        heading_score -= 8
+    elif "TABLE_LAYOUT_DETECTED" in warning_codes:
+        heading_score -= 4
+    heading_score = max(5, min(35, heading_score))
+
+    # 2. Section completeness (0-40)
+    sec_points = 0
+    if any(st in sec_types for st in {"summary", "objective"}):
+        sec_points += 8
+    if "education" in sec_types:
+        sec_points += 9
+    if "skills" in sec_types:
+        sec_points += 9
+    if "projects" in sec_types:
+        sec_points += 8
+    if sec_types.intersection({"experience", "internships", "research"}):
+        sec_points += 6
+    sec_points = max(0, min(40, sec_points))
+
+    # 3. Chronology, consistency & length (0-25)
+    chrono_score = 25
+    if version.word_count < 140:
+        chrono_score -= 8
+    elif version.word_count > 1050:
+        chrono_score -= 5
+    finding_ids = {getattr(f, "issue_id", "") for f in audit_findings}
+    if "INVERTED_DATE_RANGE" in finding_ids:
+        chrono_score -= 6
+    if "CONFLICTING_GPA_VALUES" in finding_ids:
+        chrono_score -= 5
+    if "BRACKETED_DATE_FORMAT" in finding_ids or "INCONSISTENT_DATE_FORMATTING" in finding_ids:
+        chrono_score -= 3
+    if "UNMATCHED_BRACKET_SYNTAX" in finding_ids or "ORPHAN_PUNCTUATION_LINE" in finding_ids:
+        chrono_score -= 3
+    chrono_score = max(0, min(25, chrono_score))
+
+    total = max(0, min(100, heading_score + sec_points + chrono_score))
+    notes = [
+        f"Recognized sections ({len(recognized)}): {', '.join(recognized) or 'none'}.",
+        f"Experience track calibration: {experience_track.replace('_', ' ')} (projects and research credited fairly).",
+    ]
+    if missing_core:
+        notes.append(f"Recommended sections not present: {', '.join(missing_core)}.")
+    return total, StructureBreakdownDTO(
+        recognized_sections=recognized,
+        missing_core_sections=missing_core,
+        heading_clarity_score=heading_score,
+        section_completeness_score=sec_points,
+        chronology_and_length_score=chrono_score,
+        notes=notes,
+    )
 
 
 def _evaluate_skills_score(sections: list[Any]) -> tuple[CategoryScoreDTO, list[str]]:
@@ -199,11 +322,12 @@ def _evaluate_contact_score(version: ResumeVersion) -> CategoryScoreDTO:
     strengths: list[str] = []
 
     flags = version.contact_flags_json or {}
+    payload = version.structured_payload_json or {}
     has_email = bool(flags.get("has_email", False))
     has_phone = bool(flags.get("has_phone", False))
     has_linkedin = bool(flags.get("has_linkedin", False))
     has_github = bool(flags.get("has_github", False))
-    has_location = bool(flags.get("has_location", False))
+    has_location = bool(flags.get("has_location", False) or payload.get("has_location", False))
 
     if has_email:
         score += 4
@@ -233,7 +357,11 @@ def _evaluate_contact_score(version: ResumeVersion) -> CategoryScoreDTO:
     return CategoryScoreDTO(score=score, max_score=max_score, deductions=deductions, strengths=strengths)
 
 
-def _evaluate_completeness_score(version: ResumeVersion, sections: list[Any]) -> CategoryScoreDTO:
+def _evaluate_completeness_score(
+    version: ResumeVersion,
+    sections: list[Any],
+    audit_report: ResumeAuditReport | None = None,
+) -> CategoryScoreDTO:
     max_score = 20
     score = 20
     deductions: list[str] = []
@@ -265,6 +393,8 @@ def _evaluate_completeness_score(version: ResumeVersion, sections: list[Any]) ->
         "collaborated",
         "automated",
         "configured",
+        "researched",
+        "architected",
     }
     found_verbs = sorted(v for v in action_verbs if v in all_text)
     if len(found_verbs) >= 4:
@@ -276,14 +406,21 @@ def _evaluate_completeness_score(version: ResumeVersion, sections: list[Any]) ->
         )
 
     has_experience_or_cert = any(
-        s.section_type.lower() in {"experience", "internships", "certifications", "achievements"}
+        s.section_type.lower() in {"experience", "internships", "certifications", "achievements", "research"}
         for s in sections
     )
     if has_experience_or_cert:
-        strengths.append("Includes practical experience, internships, certifications, or achievements.")
+        strengths.append("Includes practical experience, internships, research, certifications, or achievements.")
     else:
         score -= 4
-        deductions.append("No experience, internship, certification, or achievement section detected (-4 pts).")
+        deductions.append("No experience, internship, research, certification, or achievement section detected (-4 pts).")
+
+    if audit_report is not None:
+        critical_or_high = [f for f in audit_report.findings if f.issue_id in {"CONFLICTING_GPA_VALUES", "HIDDEN_TEXT_DETECTED", "OBJECTIVE_SPELLING_ERROR"}]
+        for f in critical_or_high[:2]:
+            penalty = 3 if f.severity == "critical" else 2
+            score -= penalty
+            deductions.append(f"{f.finding_label} (-{penalty} pts).")
 
     score = max(0, min(max_score, score))
     return CategoryScoreDTO(score=score, max_score=max_score, deductions=deductions, strengths=strengths)
@@ -341,6 +478,7 @@ def _generate_recommendations(
     detected_skill_names: list[str],
     version: ResumeVersion,
     sections: list[Any],
+    audit_report: ResumeAuditReport | None = None,
 ) -> list[RecommendationDTO]:
     """
     Generate deterministic, evidence-backed recommendations strictly grounded in
@@ -582,6 +720,33 @@ def _generate_recommendations(
             )
         )
 
+    # 9. Audit Findings Escalations (Contradictions, Demonstrated-Not-Listed Skills, Writing Defects)
+    if audit_report is not None:
+        for finding in audit_report.findings:
+            if finding.issue_id in {
+                "CONFLICTING_GPA_VALUES",
+                "HIDDEN_TEXT_DETECTED",
+                "DEMONSTRATED_SKILLS_OMITTED_FROM_SKILLS_SECTION",
+                "OBJECTIVE_SPELLING_ERROR",
+                "UNMATCHED_BRACKET_SYNTAX",
+                "INVERTED_DATE_RANGE",
+                "BRACKETED_DATE_FORMAT",
+                "INCONSISTENT_DATE_FORMATTING",
+            }:
+                rec_priority = "high" if finding.severity in {"critical", "high"} else "medium"
+                recs.append(
+                    RecommendationDTO(
+                        id=uuid4(),
+                        priority=rec_priority,
+                        category=finding.category.replace("_", " ").title(),
+                        issue=finding.finding_label,
+                        evidence=f"Section ({finding.affected_section}): {finding.evidence_text}",
+                        why_it_matters=finding.explanation,
+                        suggested_improvement=finding.suggested_improvement,
+                        example_rewrite=None,
+                    )
+                )
+
     priority_rank = {"high": 0, "medium": 1, "low": 2}
     recs.sort(key=lambda r: priority_rank.get(r.priority, 3))
     return recs
@@ -657,12 +822,21 @@ def run_resume_analysis(
     sections = sorted(version.sections, key=lambda s: s.order_index)
     sec_tuples = [(s.section_type, s.content_text) for s in sections]
 
-    struct = _evaluate_structure_score(sections)
+    audit_report = audit_resume_consistency_and_writing(
+        raw_text=version.raw_text,
+        sections=sections,
+        structured_payload=dict(version.structured_payload_json or {}),
+        parse_warnings=list(version.parse_warnings_json or []),
+        contact_flags={k: bool(v) for k, v in (version.contact_flags_json or {}).items()},
+        experience_track=experience_track,
+    )
+
+    struct = _evaluate_structure_score(sections, experience_track=experience_track)
     skills_cat, detected_skill_names = _evaluate_skills_score(sections)
     edu = _evaluate_education_score(version.raw_text, sections)
     proj = _evaluate_projects_score(sections)
     contact = _evaluate_contact_score(version)
-    comp = _evaluate_completeness_score(version, sections)
+    comp = _evaluate_completeness_score(version, sections, audit_report=audit_report)
 
     quality_score = max(
         0,
@@ -675,6 +849,13 @@ def run_resume_analysis(
         projects=proj,
         contact=contact,
         completeness=comp,
+    )
+
+    structure_score, structure_breakdown = _compute_resume_structure_score(
+        version=version,
+        sections=sections,
+        experience_track=experience_track,
+        audit_findings=audit_report.findings,
     )
 
     ats_breakdown = _calculate_ats_breakdown(version, sections)
@@ -693,6 +874,8 @@ def run_resume_analysis(
     persisted_jd_id: UUID | None = None
     target_label: str | None = None
     reqs: list[dict[str, Any]] = []
+    req_exp_years: int | None = None
+    req_edu_list: list[str] = []
 
     cleaned_role_slug = job_role_slug.strip() if isinstance(job_role_slug, str) else ""
     cleaned_jd_text = job_description_text.strip() if isinstance(job_description_text, str) else ""
@@ -737,19 +920,12 @@ def run_resume_analysis(
         assert_workspace_ownership(jd_obj.workspace_id, workspace, "Job description", allow_shared_sample=False)
         persisted_jd_id = jd_obj.id
         target_label = jd_obj.title
-        jd_detected = extract_skills_from_sections([("job_description", jd_obj.raw_text)])
-        for key, hit in jd_detected.items():
-            reqs.append(
-                {
-                    "canonical_key": key,
-                    "skill_name": hit.display_name,
-                    "category": hit.category,
-                    "requirement_level": "mandatory",
-                    "learning_priority": 1,
-                }
-            )
+        parsed_jd = parse_job_description_requirements(jd_obj.raw_text)
+        reqs = parsed_jd.requirements
+        req_exp_years = parsed_jd.required_experience_years
+        req_edu_list = parsed_jd.education_requirements
     elif cleaned_jd_text:
-        jd_detected = extract_skills_from_sections([("job_description", cleaned_jd_text)])
+        parsed_jd = parse_job_description_requirements(cleaned_jd_text)
         jd_title = (job_description_title or "").strip() or "Custom Job Description"
         jd_obj = JobDescription(
             workspace_id=workspace.id,
@@ -757,42 +933,39 @@ def run_resume_analysis(
             raw_text=cleaned_jd_text,
             extracted_requirements_json={
                 "skills": [
-                    {"canonical_key": key, "skill_name": hit.display_name, "category": hit.category}
-                    for key, hit in jd_detected.items()
-                ]
+                    {
+                        "canonical_key": r["canonical_key"],
+                        "skill_name": r["skill_name"],
+                        "category": r["category"],
+                        "requirement_level": r["requirement_level"],
+                    }
+                    for r in parsed_jd.requirements
+                ],
+                "required_experience_years": parsed_jd.required_experience_years,
+                "education_requirements": parsed_jd.education_requirements,
             },
         )
         session.add(jd_obj)
         session.flush()
         persisted_jd_id = jd_obj.id
         target_label = jd_obj.title
-        for key, hit in jd_detected.items():
-            reqs.append(
-                {
-                    "canonical_key": key,
-                    "skill_name": hit.display_name,
-                    "category": hit.category,
-                    "requirement_level": "mandatory",
-                    "learning_priority": 1,
-                }
-            )
+        reqs = parsed_jd.requirements
+        req_exp_years = parsed_jd.required_experience_years
+        req_edu_list = parsed_jd.education_requirements
 
     role_skill_evals: list[Any] = []
     skill_match_pct: float | None = None
+    job_match_breakdown: dict[str, Any] | None = None
     if reqs:
         role_skill_evals = evaluate_role_skills(sec_tuples, reqs)
-        total_weight = sum(2.0 if r["requirement_level"] == "mandatory" else 1.0 for r in reqs)
-        matched_weight = 0.0
-        for eval_item in role_skill_evals:
-            w = 2.0 if eval_item.requirement_level == "mandatory" else 1.0
-            if eval_item.match_status == "matched":
-                matched_weight += w
-            elif eval_item.match_status == "synonym_matched":
-                matched_weight += w * 0.75
-            elif eval_item.match_status == "uncertain":
-                matched_weight += w * 0.25
-        if total_weight > 0:
-            skill_match_pct = round((matched_weight / total_weight) * 100.0, 1)
+        job_match_breakdown = compute_job_match_breakdown(
+            role_skill_evals,
+            experience_track=experience_track,
+            sections=sections,
+            required_experience_years=req_exp_years,
+            education_requirements=req_edu_list,
+        )
+        skill_match_pct = job_match_breakdown.get("weighted_match_pct")
 
     recommendations = _generate_recommendations(
         quality=quality_breakdown,
@@ -801,7 +974,61 @@ def run_resume_analysis(
         detected_skill_names=detected_skill_names,
         version=version,
         sections=sections,
+        audit_report=audit_report,
     )
+
+    target_text_for_semantic: str | None = None
+    if cleaned_jd_text:
+        target_text_for_semantic = cleaned_jd_text
+    elif job_description_id is not None and persisted_jd_id is not None:
+        jd_lookup = session.scalar(select(JobDescription).where(JobDescription.id == persisted_jd_id))
+        if jd_lookup is not None:
+            target_text_for_semantic = jd_lookup.raw_text
+    elif target_role is not None:
+        role_terms = " ".join(r["skill_name"] for r in reqs)
+        target_text_for_semantic = f"{target_role.title}. {target_role.description}. {role_terms}"
+    elif cleaned_custom_skills:
+        target_text_for_semantic = ", ".join(cleaned_custom_skills)
+
+    enable_hf = False
+    if has_app_context():
+        app_cfg = current_app.config.get("APP_CONFIG")
+        enable_hf = bool(getattr(app_cfg, "ENABLE_HF_EMBEDDINGS", False))
+
+    has_gpa_conflict = any(f.issue_id == "CONFLICTING_GPA_VALUES" for f in audit_report.findings)
+    hybrid_report = evaluate_hybrid_semantic_context(
+        raw_text=version.raw_text,
+        sections=sections,
+        experience_track=experience_track,
+        target_text=target_text_for_semantic,
+        enable_hf_embeddings=enable_hf,
+        has_gpa_conflict=has_gpa_conflict,
+    )
+
+    ext_conf = float(version.extraction_confidence)
+    payload = version.structured_payload_json or {}
+    ext_status = str(payload.get("extraction_confidence_status") or classify_confidence_status(ext_conf))
+    rule_set_ver = get_rule_set_version()
+
+    independent_scores_payload = {
+        "quality_score": quality_score,
+        "ats_compatibility_score": ats_estimate,
+        "job_match_score": float(skill_match_pct) if skill_match_pct is not None else None,
+        "technical_skills_score": hybrid_report.technical_skills_score,
+        "experience_relevance_score": hybrid_report.experience_relevance_score,
+        "education_relevance_score": hybrid_report.education_relevance_score,
+        "extraction_confidence_pct": round(ext_conf * 100.0, 1),
+        "structure_validation_score": structure_score,
+    }
+    hybrid_metadata_payload = {
+        "semantic_mode": hybrid_report.semantic_mode,
+        "hf_requested": hybrid_report.hf_requested,
+        "hf_available": hybrid_report.hf_available,
+        "model_name": hybrid_report.model_name,
+        "semantic_similarity_pct": hybrid_report.semantic_similarity_pct,
+        "skill_evidence_ratio": hybrid_report.skill_evidence_ratio,
+        "contextual_notes": list(hybrid_report.contextual_notes),
+    }
 
     analysis = Analysis(
         workspace_id=workspace.id,
@@ -812,10 +1039,23 @@ def run_resume_analysis(
         experience_track=experience_track,
         quality_score=quality_score,
         ats_estimate=ats_estimate,
+        structure_score=structure_score,
+        extraction_confidence=ext_conf,
+        extraction_confidence_status=ext_status,
         skill_match_pct=skill_match_pct,
         quality_breakdown_json=quality_breakdown.model_dump(mode="json"),
         ats_breakdown_json=ats_breakdown.model_dump(mode="json"),
-        engine_version="ResumeIQ-Deterministic-1.0",
+        findings_json={
+            "structure_breakdown": structure_breakdown.model_dump(mode="json"),
+            "findings": [f.to_dict() for f in audit_report.findings],
+            "positive_validations": audit_report.positive_validations,
+            "independent_scores": independent_scores_payload,
+            "hybrid_metadata": hybrid_metadata_payload,
+        },
+        skill_evidence_summary_json=audit_report.skill_evidence_summary,
+        job_match_breakdown_json=job_match_breakdown,
+        rule_set_version=rule_set_ver,
+        engine_version="ResumeIQ-Hybrid-2.1",
     )
     session.add(analysis)
     session.flush()
@@ -888,6 +1128,49 @@ def get_analysis_detail(session: Session, workspace: Workspace, analysis_id: UUI
     ordered_recs = sorted(analysis.recommendations, key=lambda r: priority_rank.get(r.priority, 3))
 
     has_job_match = analysis.skill_match_pct is not None
+    findings_payload = analysis.findings_json or {}
+    raw_findings = findings_payload.get("findings") or []
+    raw_positives = findings_payload.get("positive_validations") or []
+    raw_struct_bd = findings_payload.get("structure_breakdown")
+    raw_indep = findings_payload.get("independent_scores")
+    raw_hybrid = findings_payload.get("hybrid_metadata")
+
+    ver_payload = version.structured_payload_json or {}
+    raw_signals = ver_payload.get("confidence_signals") or {}
+    conf_signals = {str(k): float(v) for k, v in raw_signals.items()} if isinstance(raw_signals, dict) else {}
+
+    ext_conf = (
+        float(analysis.extraction_confidence)
+        if analysis.extraction_confidence is not None
+        else float(version.extraction_confidence)
+    )
+    ext_status = analysis.extraction_confidence_status or classify_confidence_status(ext_conf)
+
+    resolved_struct_score = (
+        int(analysis.structure_score)
+        if analysis.structure_score is not None
+        else int(round((quality_bd.structure.score / max(1, quality_bd.structure.max_score)) * 100))
+    )
+    if isinstance(raw_indep, dict):
+        indep_dto = IndependentScoresDTO.model_validate(raw_indep)
+    else:
+        indep_dto = IndependentScoresDTO(
+            quality_score=analysis.quality_score,
+            ats_compatibility_score=analysis.ats_estimate,
+            job_match_score=float(analysis.skill_match_pct) if analysis.skill_match_pct is not None else None,
+            technical_skills_score=int(round((quality_bd.skills.score / max(1, quality_bd.skills.max_score)) * 100)),
+            experience_relevance_score=int(round((quality_bd.projects.score / max(1, quality_bd.projects.max_score)) * 100)),
+            education_relevance_score=int(round((quality_bd.education.score / max(1, quality_bd.education.max_score)) * 100)),
+            extraction_confidence_pct=round(ext_conf * 100.0, 1),
+            structure_validation_score=resolved_struct_score,
+        )
+
+    hybrid_dto = (
+        HybridIntelligenceMetadataDTO.model_validate(raw_hybrid)
+        if isinstance(raw_hybrid, dict)
+        else None
+    )
+
     return AnalysisDetailDTO(
         analysis_id=analysis.id,
         resume_id=resume.id,
@@ -898,12 +1181,36 @@ def get_analysis_detail(session: Session, workspace: Workspace, analysis_id: UUI
         experience_track=analysis.experience_track,
         quality_score=analysis.quality_score,
         ats_estimate=analysis.ats_estimate,
+        structure_score=resolved_struct_score,
+        structure_breakdown=(
+            StructureBreakdownDTO.model_validate(raw_struct_bd)
+            if isinstance(raw_struct_bd, dict)
+            else None
+        ),
+        extraction_confidence=ext_conf,
+        extraction_confidence_status=ext_status,
+        confidence_signals=conf_signals,
         has_job_match=has_job_match,
         skill_match_pct=float(analysis.skill_match_pct) if analysis.skill_match_pct is not None else None,
         quality_breakdown=quality_bd,
         ats_breakdown=ats_bd,
         skill_matches=skill_match_dtos,
         recommendations=[RecommendationDTO.model_validate(r) for r in ordered_recs],
+        findings=[ValidationFindingDTO.model_validate(f) for f in raw_findings if isinstance(f, dict)],
+        positive_validations=[str(p) for p in raw_positives],
+        skill_evidence_summary=(
+            SkillEvidenceSummaryDTO.model_validate(analysis.skill_evidence_summary_json)
+            if isinstance(analysis.skill_evidence_summary_json, dict) and analysis.skill_evidence_summary_json
+            else None
+        ),
+        job_match_breakdown=(
+            JobMatchBreakdownDTO.model_validate(analysis.job_match_breakdown_json)
+            if isinstance(analysis.job_match_breakdown_json, dict) and analysis.job_match_breakdown_json
+            else None
+        ),
+        independent_scores=indep_dto,
+        hybrid_metadata=hybrid_dto,
+        rule_set_version=analysis.rule_set_version or get_rule_set_version(),
         engine_version=analysis.engine_version,
         created_at=analysis.created_at,
     )
@@ -935,6 +1242,8 @@ def list_workspace_analyses(session: Session, workspace: Workspace) -> list[Anal
                 job_role_title=_resolve_target_label(a),
                 quality_score=a.quality_score,
                 ats_estimate=a.ats_estimate,
+                structure_score=a.structure_score,
+                extraction_confidence_status=a.extraction_confidence_status,
                 has_job_match=a.skill_match_pct is not None,
                 skill_match_pct=float(a.skill_match_pct) if a.skill_match_pct is not None else None,
                 recommendations_count=len(recs),
