@@ -37,6 +37,7 @@ function parseIntEnv(value: string | undefined, defaultVal: number): number {
 
 export const appConfig = {
   APP_ENV: process.env.NODE_ENV || 'development',
+  TRUST_PROXY_HEADERS: parseBool(process.env.TRUST_PROXY_HEADERS, false),
   MAX_UPLOAD_BYTES: parseIntEnv(process.env.MAX_UPLOAD_BYTES, 5 * 1024 * 1024),
   MULTIPART_OVERHEAD_BYTES: parseIntEnv(process.env.MULTIPART_OVERHEAD_BYTES, 256 * 1024),
   WORKSPACE_TTL_DAYS: parseIntEnv(process.env.WORKSPACE_TTL_DAYS, 30),
@@ -45,6 +46,7 @@ export const appConfig = {
   RATE_LIMIT_SESSION_PER_MIN: parseIntEnv(process.env.RATE_LIMIT_SESSION_PER_MIN, 20),
   RATE_LIMIT_UPLOAD_PER_MIN: parseIntEnv(process.env.RATE_LIMIT_UPLOAD_PER_MIN, 15),
   RATE_LIMIT_DELETE_PER_MIN: parseIntEnv(process.env.RATE_LIMIT_DELETE_PER_MIN, 20),
+  RATE_LIMIT_EXPORT_PER_MIN: parseIntEnv(process.env.RATE_LIMIT_EXPORT_PER_MIN, 20),
   ENABLE_HF_EMBEDDINGS: parseBool(process.env.ENABLE_HF_EMBEDDINGS, false),
   ENABLE_DOCX_BUILDER_EXPORT: parseBool(process.env.ENABLE_DOCX_BUILDER_EXPORT, false),
   AUTO_SEED_CORE: parseBool(process.env.AUTO_SEED_CORE, true),

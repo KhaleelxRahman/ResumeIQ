@@ -58,8 +58,12 @@ def _client_identity() -> str:
     if len(raw_token) >= 32:
         return f"tok:{hash_workspace_token(raw_token)[:16]}"
 
-    forwarded = (request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
-    return f"ip:{forwarded or request.remote_addr or 'local'}"
+    cfg = current_app.config.get("APP_CONFIG")
+    if cfg is not None and getattr(cfg, "TRUST_PROXY_HEADERS", False):
+        forwarded = (request.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+        if forwarded:
+            return f"ip:{forwarded}"
+    return f"ip:{request.remote_addr or 'local'}"
 
 
 def enforce_rate_limit(scope: str, limit: int, window_seconds: int = 60) -> None:

@@ -7,6 +7,7 @@ import {
   History,
   Save,
   Sparkles,
+  Target,
   Trash2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -271,6 +272,16 @@ export function BuilderHeader({
               <Download size={14} aria-hidden="true" />
               <span>{busyAction === 'export' ? 'Exporting PDF...' : 'Export PDF'}</span>
             </button>
+
+            {resumeId && (
+              <Link
+                to={`/results?resumeId=${encodeURIComponent(resumeId)}${versionId ? `&versionId=${encodeURIComponent(versionId)}` : ''}`}
+                className="inline-flex min-h-[42px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+              >
+                <Target size={14} aria-hidden="true" />
+                <span>Analyze Resume</span>
+              </Link>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

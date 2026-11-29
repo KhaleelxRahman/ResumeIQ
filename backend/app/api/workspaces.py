@@ -1,11 +1,13 @@
 from __future__ import annotations
 
-from flask import Blueprint, current_app, g, jsonify
+from flask import Blueprint, Response, current_app, g, jsonify, make_response
 
 from app.api.auth_workspace import (
+    clear_workspace_cookie,
     issue_workspace_session,
     purge_expired_workspaces,
     require_workspace,
+    set_workspace_cookie,
 )
 from app.api.rate_limit import enforce_rate_limit
 from app.models.entities import Workspace
@@ -30,7 +32,24 @@ def create_workspace_session():
         token=raw_token,
         expires_at=workspace.expires_at,
     )
-    return jsonify(payload.model_dump(mode="json")), 201
+    response = make_response(jsonify(payload.model_dump(mode="json")), 201)
+    set_workspace_cookie(response, raw_token, cfg)
+    return response
+
+
+@workspaces_bp.get("/session")
+@require_workspace
+def check_workspace_session():
+    """Verify whether the browser already holds an active cookie or header session."""
+    ws: Workspace = g.workspace
+    payload = WorkspaceSessionStatusResponse(
+        workspace_id=ws.id,
+        created_at=ws.created_at,
+        last_seen_at=ws.last_seen_at,
+        expires_at=ws.expires_at,
+    ).model_dump(mode="json")
+    payload["authenticated"] = True
+    return jsonify(payload), 200
 
 
 @workspaces_bp.get("/current")
@@ -56,4 +75,6 @@ def delete_current_workspace():
     ws: Workspace = g.workspace
     g.db_session.delete(ws)
     g.db_session.commit()
-    return "", 204
+    response = Response("", status=204)
+    clear_workspace_cookie(response, cfg)
+    return response

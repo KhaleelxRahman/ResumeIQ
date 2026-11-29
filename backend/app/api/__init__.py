@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from flask import Blueprint, Flask, jsonify
+from flask import Blueprint, Flask, jsonify, request
 from pydantic import ValidationError
 from werkzeug.exceptions import HTTPException, RequestEntityTooLarge
 
+from app.api.analyses import analyses_bp
 from app.api.auth_workspace import ApiError
 from app.api.health import health_bp
 from app.api.resumes import resumes_bp
@@ -22,6 +23,7 @@ def register_api_blueprints(app: Flask) -> None:
     api_bp.register_blueprint(workspaces_bp)
     api_bp.register_blueprint(roles_bp)
     api_bp.register_blueprint(samples_bp)
+    api_bp.register_blueprint(analyses_bp)
     app.register_blueprint(api_bp)
 
     @app.errorhandler(ApiError)
@@ -47,7 +49,7 @@ def register_api_blueprints(app: Flask) -> None:
             error=ErrorBody(
                 code="VALIDATION_ERROR",
                 message="Request payload failed schema validation.",
-                details={"issues": err.errors(include_url=False, include_input=False)},
+                details={"issues": err.errors(include_url=False, include_input=False, include_context=False)},
             )
         )
         return jsonify(envelope.model_dump(mode="json")), 400
@@ -75,8 +77,13 @@ def register_api_blueprints(app: Flask) -> None:
         return jsonify(envelope.model_dump(mode="json")), err.code or 500
 
     @app.errorhandler(Exception)
-    def handle_unexpected_exception(_err: Exception):
-        app.logger.exception("Unhandled server error occurred (details redacted from response).")
+    def handle_unexpected_exception(err: Exception):
+        app.logger.error(
+            "Unhandled server error (%s) on %s %s",
+            type(err).__name__,
+            request.method,
+            request.path,
+        )
         envelope = ErrorEnvelope(
             error=ErrorBody(
                 code="INTERNAL_SERVER_ERROR",

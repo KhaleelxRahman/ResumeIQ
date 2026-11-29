@@ -1,11 +1,21 @@
 from __future__ import annotations
 
+import os
 import shutil
+import stat
 import tempfile
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Callable, Iterator
+from typing import Any, Callable, Iterator
+
+
+def _handle_remove_readonly(func: Callable[..., Any], path: str, _exc: Any) -> None:
+    try:
+        os.chmod(path, stat.S_IWRITE | stat.S_IREAD)
+        func(path)
+    except OSError:
+        raise
 
 
 @contextmanager
@@ -29,6 +39,6 @@ def ephemeral_upload_path(
         yield target_path
     finally:
         if temp_dir.exists():
-            shutil.rmtree(temp_dir, ignore_errors=False)
+            shutil.rmtree(temp_dir, onerror=_handle_remove_readonly)
         if on_cleanup is not None:
             on_cleanup(temp_dir)

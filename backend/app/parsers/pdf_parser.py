@@ -8,6 +8,9 @@ import pymupdf as fitz
 from app.parsers.detector import DocumentValidationError
 from app.parsers.normalizer import normalize_extracted_text
 
+MAX_PDF_PAGES = 50
+MAX_EXTRACTED_TEXT_CHARS = 250_000
+
 
 @dataclass(frozen=True, slots=True)
 class ParseWarning:
@@ -115,11 +118,19 @@ def parse_pdf_document(file_path: Path) -> ParsedDocumentResult:
         page_count = doc.page_count
         if page_count <= 0:
             raise DocumentValidationError(422, "EMPTY_DOCUMENT", "PDF contains zero pages.")
+        if page_count > MAX_PDF_PAGES:
+            raise DocumentValidationError(
+                422,
+                "PDF_PAGE_LIMIT_EXCEEDED",
+                f"PDF exceeds the {MAX_PDF_PAGES}-page safety limit for resume parsing.",
+                {"page_count": page_count, "max_pages": MAX_PDF_PAGES},
+            )
 
         page_chunks: list[str] = []
         total_images = 0
         total_drawings = 0
         any_multi_column = False
+        accumulated_chars = 0
 
         for page in doc:
             images = page.get_images(full=True)
@@ -132,7 +143,16 @@ def parse_pdf_document(file_path: Path) -> ParsedDocumentResult:
             if is_multi_col:
                 any_multi_column = True
             if ordered_texts:
-                page_chunks.append("\n".join(ordered_texts))
+                chunk = "\n".join(ordered_texts)
+                accumulated_chars += len(chunk)
+                if accumulated_chars > MAX_EXTRACTED_TEXT_CHARS:
+                    raise DocumentValidationError(
+                        422,
+                        "DOCUMENT_TEXT_LIMIT_EXCEEDED",
+                        "Extracted PDF text exceeds safe character limits.",
+                        {"max_chars": MAX_EXTRACTED_TEXT_CHARS},
+                    )
+                page_chunks.append(chunk)
     finally:
         doc.close()
 

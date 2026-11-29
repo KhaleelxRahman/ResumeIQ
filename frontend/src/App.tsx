@@ -14,6 +14,7 @@ export function AppRoutes() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/builder" element={<BuilderPage />} />
         <Route path="/analyze" element={<AnalyzePage />} />
+        <Route path="/results" element={<ResultsPage />} />
         <Route path="/results/:analysisId" element={<ResultsPage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/about" element={<AboutPage />} />

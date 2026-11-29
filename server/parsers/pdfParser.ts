@@ -149,10 +149,20 @@ export async function parsePdfDocument(buffer: Buffer): Promise<ParsedDocumentRe
     );
   }
 
+  const MAX_PDF_PAGES = 50;
   const pageCount = doc.numPages;
   if (pageCount <= 0) {
     await doc.destroy();
     throw new ApiError(422, 'EMPTY_DOCUMENT', 'PDF contains zero pages.');
+  }
+  if (pageCount > MAX_PDF_PAGES) {
+    await doc.destroy();
+    throw new ApiError(
+      422,
+      'PDF_PAGE_LIMIT_EXCEEDED',
+      `PDF exceeds the ${MAX_PDF_PAGES}-page safety limit for resume parsing.`,
+      { page_count: pageCount, max_pages: MAX_PDF_PAGES },
+    );
   }
 
   const pageChunks: string[] = [];

@@ -93,8 +93,8 @@ export function validateUploadMetadata(
     throw new ApiError(
       415,
       'UNSUPPORTED_MEDIA_TYPE',
-      `Content-Type '${mime}' does not match expected .${ext} document type.`,
-      { content_type: mime, extension: ext },
+      `Uploaded Content-Type does not match expected .${ext} document type.`,
+      { extension: ext },
     );
   }
 
@@ -223,6 +223,13 @@ async function validateOoxmlZipSafety(buffer: Buffer): Promise<JSZip> {
   const namesLower = new Set<string>();
 
   for (const entry of entries) {
+    if (/[\x00-\x1f\x7f]/.test(entry.name)) {
+      throw new ApiError(
+        422,
+        'CORRUPTED_OR_UNSAFE_DOCUMENT',
+        'DOCX archive contains unsafe entry filenames.',
+      );
+    }
     const normalized = entry.name.replace(/\\/g, '/');
     if (
       normalized.startsWith('/') ||
@@ -265,7 +272,7 @@ async function validateOoxmlZipSafety(buffer: Buffer): Promise<JSZip> {
 
     const lowerName = normalized.toLowerCase();
     if (lowerName.endsWith('.xml') || lowerName.endsWith('.rels')) {
-      const upperXml = Buffer.from(data).toString('utf-8').toUpperCase();
+      const upperXml = Buffer.from(data).toString('utf-8').replace(/\x00/g, '').toUpperCase();
       if (upperXml.includes('<!ENTITY') || upperXml.includes('<!DOCTYPE')) {
         throw new ApiError(
           422,

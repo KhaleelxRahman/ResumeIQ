@@ -67,7 +67,7 @@ function CalibrationPrismRig({
       {/* Calibrated axis ring (576 tris; total rig = 612 tris, well under 6,000 ceiling) */}
       <mesh rotation={[Math.PI / 2.2, 0.2, 0]}>
         <torusGeometry args={[1.65, 0.015, 8, 36]} />
-        <meshBasicMaterial color="#E45B42" transparent opacity={0.85} />
+        <meshBasicMaterial color="#C44028" transparent opacity={0.85} />
       </mesh>
     </group>
   );

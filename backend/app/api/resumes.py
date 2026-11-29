@@ -129,11 +129,12 @@ def create_version_snapshot(resume_id: str):
 @require_workspace
 def export_resume_version(resume_id: str, version_id: str):
     """Stream an ATS-safe ReportLab PDF for the specified saved resume version."""
+    cfg = current_app.config["APP_CONFIG"]
+    enforce_rate_limit("resume_export", cfg.RATE_LIMIT_EXPORT_PER_MIN, window_seconds=60)
     parsed_resume_id = _parse_uuid(resume_id, "Resume ID")
     parsed_version_id = _parse_uuid(version_id, "Version ID")
     fmt = (request.args.get("format") or "pdf").strip().lower()
     if fmt == "docx":
-        cfg = current_app.config["APP_CONFIG"]
         if not cfg.ENABLE_DOCX_BUILDER_EXPORT:
             raise ApiError(
                 400,
@@ -171,6 +172,8 @@ def export_resume_version(resume_id: str, version_id: str):
 @require_workspace
 def patch_parsed_version(resume_id: str, version_id: str):
     """Save reviewed edits to parsed resume sections while preserving original raw_text."""
+    cfg = current_app.config["APP_CONFIG"]
+    enforce_rate_limit("resume_patch", cfg.RATE_LIMIT_UPLOAD_PER_MIN, window_seconds=60)
     parsed_resume_id = _parse_uuid(resume_id, "Resume ID")
     parsed_version_id = _parse_uuid(version_id, "Version ID")
 
@@ -194,6 +197,8 @@ def patch_parsed_version(resume_id: str, version_id: str):
 @require_workspace
 def delete_resume(resume_id: str):
     """Permanently delete a workspace-owned resume and cascade all versions/sections."""
+    cfg = current_app.config["APP_CONFIG"]
+    enforce_rate_limit("resume_delete", cfg.RATE_LIMIT_DELETE_PER_MIN, window_seconds=60)
     parsed_id = _parse_uuid(resume_id, "Resume ID")
     ws: Workspace = g.workspace
     delete_workspace_resume(g.db_session, ws, parsed_id)

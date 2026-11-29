@@ -75,8 +75,11 @@ function getClientIdentity(req: WorkspaceRequest): string {
   if (rawToken.length >= 32) {
     return `tok:${hashWorkspaceToken(rawToken).slice(0, 16)}`;
   }
-  const forwarded = (req.header('X-Forwarded-For') ?? '').split(',')[0].trim();
-  return `ip:${forwarded || req.ip || 'local'}`;
+  if (appConfig.TRUST_PROXY_HEADERS) {
+    const forwarded = (req.header('X-Forwarded-For') ?? '').split(',')[0].trim();
+    if (forwarded) return `ip:${forwarded}`;
+  }
+  return `ip:${req.ip || 'local'}`;
 }
 
 function enforceRateLimit(req: WorkspaceRequest, scope: string, limit: number, windowSeconds = 60): void {
@@ -128,7 +131,17 @@ function toResumeDetailDto(resume: ResumeRecord, version: ResumeVersionRecord) {
 
 function cleanSingleLine(val: unknown): string {
   if (typeof val !== 'string') return '';
-  return val.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return val.replace(/[\x00-\x1f\x7f]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+const DANGEROUS_URL_SCHEME_RE = /^(?:javascript|data|vbscript|file|about):/i;
+
+function assertSafeOptionalUrl(val: string, fieldName: string): string {
+  if (!val) return '';
+  if (DANGEROUS_URL_SCHEME_RE.test(val) || /\s/.test(val)) {
+    throw new ApiError(400, 'VALIDATION_ERROR', `${fieldName} must be a valid safe URL.`);
+  }
+  return val;
 }
 
 function parseBuilderContact(raw: unknown): BuilderContactInput {
@@ -145,9 +158,9 @@ function parseBuilderContact(raw: unknown): BuilderContactInput {
     email: cleanSingleLine(obj.email).slice(0, 160),
     phone: cleanSingleLine(obj.phone).slice(0, 60),
     location: cleanSingleLine(obj.location).slice(0, 120),
-    github: cleanSingleLine(obj.github).slice(0, 240),
-    linkedin: cleanSingleLine(obj.linkedin).slice(0, 240),
-    portfolio: cleanSingleLine(obj.portfolio).slice(0, 240),
+    github: assertSafeOptionalUrl(cleanSingleLine(obj.github).slice(0, 240), 'contact.github'),
+    linkedin: assertSafeOptionalUrl(cleanSingleLine(obj.linkedin).slice(0, 240), 'contact.linkedin'),
+    portfolio: assertSafeOptionalUrl(cleanSingleLine(obj.portfolio).slice(0, 240), 'contact.portfolio'),
   };
 }
 
@@ -244,7 +257,7 @@ export function createApiRouter(): Router {
     const slug = String(req.params.slug);
     const role = getJobRoleBySlug(slug);
     if (!role) {
-      throw new ApiError(404, 'JOB_ROLE_NOT_FOUND', `Target job role '${slug}' was not found.`);
+      throw new ApiError(404, 'JOB_ROLE_NOT_FOUND', 'Target job role was not found.');
     }
     const sortedSkills = [...role.skills].sort((a, b) => {
       const lvlDiff = (a.requirement_level === 'mandatory' ? 0 : 1) - (b.requirement_level === 'mandatory' ? 0 : 1);
@@ -463,6 +476,7 @@ export function createApiRouter(): Router {
     requireWorkspace,
     async (req: WorkspaceRequest, res: Response, next: NextFunction) => {
       try {
+        enforceRateLimit(req, 'resume_export', appConfig.RATE_LIMIT_EXPORT_PER_MIN, 60);
         const resumeId = parseUuid(String(req.params.resumeId), 'Resume ID');
         const versionId = parseUuid(String(req.params.versionId), 'Version ID');
         const fmt = String(req.query.format ?? 'pdf').trim().toLowerCase();
@@ -560,6 +574,7 @@ export function createApiRouter(): Router {
   );
 
   router.patch('/resumes/:resumeId/versions/:versionId', requireWorkspace, (req: WorkspaceRequest, res) => {
+    enforceRateLimit(req, 'resume_patch', appConfig.RATE_LIMIT_UPLOAD_PER_MIN, 60);
     const resumeId = parseUuid(String(req.params.resumeId), 'Resume ID');
     const versionId = parseUuid(String(req.params.versionId), 'Version ID');
 
@@ -681,6 +696,7 @@ export function createApiRouter(): Router {
   });
 
   router.delete('/resumes/:resumeId', requireWorkspace, (req: WorkspaceRequest, res) => {
+    enforceRateLimit(req, 'resume_delete', appConfig.RATE_LIMIT_DELETE_PER_MIN, 60);
     const resumeId = parseUuid(String(req.params.resumeId), 'Resume ID');
     const resume = getResumeById(resumeId);
     assertWorkspaceOwnership(resume.workspace_id, req.workspace!, 'Resume');
@@ -728,7 +744,7 @@ export function createApiRouter(): Router {
       return;
     }
 
-    console.error('[ResumeIQ API Error]', err);
+    console.error('[ResumeIQ API Error]', err instanceof Error ? err.name : 'UnknownError');
     res.status(500).json({
       error: {
         code: 'INTERNAL_SERVER_ERROR',

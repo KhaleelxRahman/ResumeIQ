@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from sqlalchemy import pool
 
 import app.models  # noqa: F401
-from app.extensions import Base, build_engine
+from app.extensions import Base, build_engine, normalize_database_url
 
 load_dotenv()
 
@@ -20,7 +20,8 @@ target_metadata = Base.metadata
 
 
 def get_database_url() -> str:
-    return os.getenv("DATABASE_URL") or config.get_main_option("sqlalchemy.url")
+    raw = os.getenv("DATABASE_URL") or config.get_main_option("sqlalchemy.url") or ""
+    return normalize_database_url(raw)
 
 
 def run_migrations_offline() -> None:

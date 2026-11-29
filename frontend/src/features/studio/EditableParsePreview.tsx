@@ -9,6 +9,7 @@ import {
   Info,
   Plus,
   Save,
+  Target,
   Trash2,
 } from 'lucide-react';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
@@ -147,6 +148,14 @@ export function EditableParsePreview({ resume, onUpdated, onDeleted }: Props) {
               {confidencePct}%
             </div>
           </div>
+
+          <Link
+            to={`/results?resumeId=${encodeURIComponent(resume.id)}&versionId=${encodeURIComponent(resume.version.version_id)}`}
+            className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg bg-[var(--accent-primary)] px-3 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)]"
+          >
+            <Target size={14} aria-hidden="true" />
+            <span>Analyze Resume</span>
+          </Link>
 
           <Link
             to={`/builder?resumeId=${encodeURIComponent(resume.id)}`}

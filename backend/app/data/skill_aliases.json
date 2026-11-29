@@ -57,6 +57,17 @@
     { "canonical_key": "ci_cd", "display_name": "CI/CD", "category": "cloud", "aliases": ["CI/CD", "CICD", "GitHub Actions", "Jenkins"], "disambiguation": "standard" },
     { "canonical_key": "networking", "display_name": "Networking", "category": "concept", "aliases": ["Networking", "TCP/IP", "DNS", "HTTP", "VPC"], "disambiguation": "standard" },
     { "canonical_key": "iam", "display_name": "IAM", "category": "cloud", "aliases": ["IAM", "Identity and Access Management", "RBAC"], "disambiguation": "strict_upper" },
-    { "canonical_key": "monitoring", "display_name": "Monitoring", "category": "cloud", "aliases": ["Prometheus", "Grafana", "CloudWatch", "Observability", "Monitoring"], "disambiguation": "standard" }
+    { "canonical_key": "monitoring", "display_name": "Monitoring", "category": "cloud", "aliases": ["Prometheus", "Grafana", "CloudWatch", "Observability", "Monitoring"], "disambiguation": "standard" },
+    { "canonical_key": "django", "display_name": "Django", "category": "framework", "aliases": ["Django", "Django REST Framework", "DRF"], "disambiguation": "standard" },
+    { "canonical_key": "fastapi", "display_name": "FastAPI", "category": "framework", "aliases": ["FastAPI"], "disambiguation": "standard" },
+    { "canonical_key": "graphql", "display_name": "GraphQL", "category": "concept", "aliases": ["GraphQL"], "disambiguation": "standard" },
+    { "canonical_key": "jupyter", "display_name": "Jupyter", "category": "data_ml", "aliases": ["Jupyter", "Jupyter Notebook", "JupyterLab"], "disambiguation": "standard" },
+
+    { "canonical_key": "communication", "display_name": "Communication", "category": "soft_skill", "aliases": ["Communication", "Technical Communication", "Cross-functional Communication", "Stakeholder Communication"], "disambiguation": "standard" },
+    { "canonical_key": "teamwork", "display_name": "Teamwork & Collaboration", "category": "soft_skill", "aliases": ["Teamwork", "Collaboration", "Cross-functional Collaboration", "Pair Programming"], "disambiguation": "standard" },
+    { "canonical_key": "problem_solving", "display_name": "Problem Solving", "category": "soft_skill", "aliases": ["Problem Solving", "Problem-Solving", "Analytical Thinking", "Troubleshooting"], "disambiguation": "standard" },
+    { "canonical_key": "leadership", "display_name": "Leadership", "category": "soft_skill", "aliases": ["Leadership", "Team Lead", "Mentoring", "Project Management"], "disambiguation": "standard" },
+    { "canonical_key": "agile", "display_name": "Agile & Scrum", "category": "soft_skill", "aliases": ["Agile", "Scrum", "Kanban", "Sprint Planning"], "disambiguation": "standard" },
+    { "canonical_key": "technical_writing", "display_name": "Technical Writing", "category": "soft_skill", "aliases": ["Technical Writing", "API Documentation", "Technical Documentation"], "disambiguation": "standard" }
   ]
 }

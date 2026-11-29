@@ -6,14 +6,16 @@ app = create_app()
 
 if __name__ == "__main__":
     cfg = app.config["APP_CONFIG"]
-    debug_override = os.getenv("FLASK_DEBUG")
+    host = os.getenv("HOST", "127.0.0.1")
+    debug_override = os.getenv("FLASK_DEBUG", "")
+    is_loopback = host.strip() in {"127.0.0.1", "localhost"}
     debug_enabled = (
         debug_override.strip().lower() in {"1", "true", "yes", "on"}
-        if debug_override is not None
-        else cfg.APP_ENV.strip().lower() == "development"
+        and cfg.APP_ENV.strip().lower() == "development"
+        and is_loopback
     )
     app.run(
-        host=os.getenv("HOST", "127.0.0.1"),
+        host=host,
         port=int(os.getenv("FLASK_PORT", os.getenv("PORT", "5000"))),
         debug=debug_enabled,
     )

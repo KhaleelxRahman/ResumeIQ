@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: resumeiq-api
+    runtime: python
+    rootDir: backend
+    buildCommand: ./build.sh
+    startCommand: gunicorn "app:create_app()" --workers 1 --threads 4 --worker-class gthread --preload --bind 0.0.0.0:$PORT --timeout 120
+    healthCheckPath: /api/health/live
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: SESSION_COOKIE_HTTPONLY
+        value: "true"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SESSION_COOKIE_SAMESITE
+        value: None
+      - key: AUTO_SEED_CORE
+        value: "true"
+      - key: ENABLE_HF_EMBEDDINGS
+        value: "false"
+      - key: ENABLE_DOCX_BUILDER_EXPORT
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

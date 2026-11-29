@@ -267,7 +267,9 @@ def parse_and_persist_upload(
         )
 
     sections = segment_resume_sections(parsed.raw_text)
-    clean_title = (title_override or "").strip() or meta.safe_display_name.rsplit(".", 1)[0]
+    raw_title = " ".join(ch for ch in (title_override or "").splitlines() if ch).strip()
+    raw_title = "".join(ch if ord(ch) >= 32 and ord(ch) != 127 else " " for ch in raw_title)
+    clean_title = " ".join(raw_title.split()) or meta.safe_display_name.rsplit(".", 1)[0]
     clean_title = clean_title[:160] or "Uploaded Resume"
 
     resume = Resume(

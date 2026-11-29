@@ -1,22 +1,214 @@
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import express from 'express';
-import { createApiRouter } from './server/routes/api.js';
-import { initializeStore } from './server/store.js';
+import express, { type Request, type Response } from 'express';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = process.env.HOST || '0.0.0.0';
+const FLASK_HOST = process.env.FLASK_HOST || '127.0.0.1';
+const FLASK_PORT = Number(process.env.FLASK_PORT) || 5000;
+
+function resolvePythonBin(): string {
+  return process.env.PYTHON_BIN || 'python3';
+}
+
+function resolveAlembicCommand(): { cmd: string; prefixArgs: string[] } {
+  const localAlembic = '/root/.local/bin/alembic';
+  if (fs.existsSync(localAlembic)) {
+    return { cmd: localAlembic, prefixArgs: [] };
+  }
+  return { cmd: resolvePythonBin(), prefixArgs: ['-m', 'alembic'] };
+}
+
+function resolveGunicornBin(): string | null {
+  const candidates = ['/root/.local/bin/gunicorn', '/usr/local/bin/gunicorn', '/usr/bin/gunicorn'];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) return candidate;
+  }
+  return null;
+}
+
+async function waitForFlaskHealth(timeoutMs = 15000): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    const ok = await new Promise<boolean>((resolve) => {
+      const req = http.get(
+        {
+          hostname: FLASK_HOST,
+          port: FLASK_PORT,
+          path: '/api/health',
+          timeout: 1500,
+        },
+        (res) => {
+          res.resume();
+          resolve(res.statusCode === 200);
+        },
+      );
+      req.on('error', () => resolve(false));
+      req.on('timeout', () => {
+        req.destroy();
+        resolve(false);
+      });
+    });
+    if (ok) return;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  throw new Error(`Canonical Flask backend failed health check on ${FLASK_HOST}:${FLASK_PORT} within ${timeoutMs}ms.`);
+}
+
+function startCanonicalFlaskBackend(): ChildProcess | null {
+  if (process.env.FLASK_AUTO_START === 'false') {
+    return null;
+  }
+
+  const backendDir = path.resolve(__dirname, 'backend');
+  const defaultDbPath = path.join(backendDir, 'resumeiq_dev.db');
+  const databaseUrl = process.env.DATABASE_URL || `sqlite:///${defaultDbPath}`;
+
+  const isProd = process.env.NODE_ENV === 'production';
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    FLASK_ENV: process.env.FLASK_ENV || (isProd ? 'production' : 'development'),
+    DATABASE_URL: databaseUrl,
+    HOST: FLASK_HOST,
+    FLASK_PORT: String(FLASK_PORT),
+    TRUST_PROXY_HEADERS: process.env.TRUST_PROXY_HEADERS || 'true',
+    CORS_ORIGINS:
+      process.env.CORS_ORIGINS ||
+      'http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173',
+  };
+
+  const alembic = resolveAlembicCommand();
+  const migrate = spawnSync(alembic.cmd, [...alembic.prefixArgs, '-c', 'alembic.ini', 'upgrade', 'head'], {
+    cwd: backendDir,
+    env,
+    stdio: 'inherit',
+  });
+  if (migrate.status !== 0) {
+    throw new Error(`Alembic upgrade head failed with status ${migrate.status ?? 'unknown'}.`);
+  }
+
+  const gunicornBin = isProd ? resolveGunicornBin() : null;
+
+  const child = gunicornBin
+    ? spawn(
+        gunicornBin,
+        [
+          '--workers',
+          '1',
+          '--threads',
+          '4',
+          '--worker-class',
+          'gthread',
+          '--preload',
+          '--bind',
+          `${FLASK_HOST}:${FLASK_PORT}`,
+          '--timeout',
+          '120',
+          'run:app',
+        ],
+        {
+          cwd: backendDir,
+          env,
+          stdio: 'inherit',
+        },
+      )
+    : spawn(resolvePythonBin(), ['run.py'], {
+        cwd: backendDir,
+        env,
+        stdio: 'inherit',
+      });
+
+  child.on('exit', (code, signal) => {
+    if (code !== null && code !== 0 && signal !== 'SIGTERM' && signal !== 'SIGINT') {
+      console.error(`Canonical Flask backend exited unexpectedly (code=${code}, signal=${signal ?? 'none'}).`);
+    }
+  });
+
+  return child;
+}
+
+function proxyApiRequest(req: Request, res: Response): void {
+  const headers: http.OutgoingHttpHeaders = { ...req.headers };
+  const incomingHost = req.headers.host;
+  if (incomingHost && !headers['x-forwarded-host']) {
+    headers['x-forwarded-host'] = incomingHost;
+  }
+  if (!headers['x-forwarded-proto']) {
+    headers['x-forwarded-proto'] = req.protocol || 'http';
+  }
+  headers.host = `${FLASK_HOST}:${FLASK_PORT}`;
+
+  const proxyReq = http.request(
+    {
+      hostname: FLASK_HOST,
+      port: FLASK_PORT,
+      path: req.originalUrl,
+      method: req.method,
+      headers,
+    },
+    (proxyRes) => {
+      res.writeHead(proxyRes.statusCode || 502, proxyRes.headers);
+      proxyRes.pipe(res, { end: true });
+    },
+  );
+
+  proxyReq.on('error', () => {
+    if (!res.headersSent) {
+      res.status(503).json({
+        error: {
+          code: 'BACKEND_UNAVAILABLE',
+          message: 'ResumeIQ evaluation service is temporarily unavailable. Please retry shortly.',
+        },
+      });
+    }
+  });
+
+  req.pipe(proxyReq, { end: true });
+}
 
 async function startServer() {
-  initializeStore();
+  const flaskChild = startCanonicalFlaskBackend();
+  const stopFlask = () => {
+    if (flaskChild && !flaskChild.killed) {
+      flaskChild.kill('SIGTERM');
+    }
+  };
+  process.on('SIGINT', () => {
+    stopFlask();
+    process.exit(0);
+  });
+  process.on('SIGTERM', () => {
+    stopFlask();
+    process.exit(0);
+  });
+  process.on('exit', stopFlask);
+
+  await waitForFlaskHealth();
 
   const app = express();
-  app.use(express.json({ limit: '2mb' }));
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    const forwardedProto = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
+    if (process.env.NODE_ENV === 'production' && (req.secure || forwardedProto === 'https')) {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    if (req.path.startsWith('/api/')) {
+      res.setHeader('Cache-Control', 'no-store, private');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+    }
+    next();
+  });
 
-  // Mount ResumeIQ API routes under /api
-  app.use('/api', createApiRouter());
+  // Forward all /api requests raw/unbuffered to canonical Python/Flask backend.
+  app.use('/api', proxyApiRequest);
 
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');
@@ -33,7 +225,6 @@ async function startServer() {
     });
     app.use(vite.middlewares);
 
-    // Ensure SPA fallback renders frontend/index.html if Vite middleware passes through
     app.use('*', async (req, res, next) => {
       try {
         const indexPath = path.resolve(__dirname, 'frontend', 'index.html');
@@ -47,7 +238,7 @@ async function startServer() {
   }
 
   app.listen(PORT, HOST, () => {
-    console.log(`ResumeIQ server listening on http://${HOST}:${PORT}`);
+    console.log(`ResumeIQ server listening on http://${HOST}:${PORT} (proxying /api -> http://${FLASK_HOST}:${FLASK_PORT})`);
   });
 }
 

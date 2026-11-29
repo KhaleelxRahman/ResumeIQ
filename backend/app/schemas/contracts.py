@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import re
 from datetime import datetime
 from typing import Any, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+
+_CONTROL_CHARS_INLINE_RE = re.compile(r"[\x00-\x1f\x7f]")
+_CONTROL_CHARS_MULTILINE_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+_DANGEROUS_URL_SCHEME_RE = re.compile(r"^\s*(?:javascript|data|vbscript|file|about):", re.IGNORECASE)
 
 TemplateSlug = Literal["swiss-technical", "academic-editorial"]
 BuilderSectionType = Literal[
@@ -20,6 +25,29 @@ BuilderSectionType = Literal[
     "languages",
     "other",
 ]
+EditableSectionType = Literal[
+    "header_contact",
+    "summary",
+    "objective",
+    "education",
+    "skills",
+    "projects",
+    "internships",
+    "experience",
+    "certifications",
+    "achievements",
+    "languages",
+    "other",
+]
+
+
+def _strip_inline_controls(value: str) -> str:
+    cleaned = _CONTROL_CHARS_INLINE_RE.sub(" ", value)
+    return " ".join(cleaned.split())
+
+
+def _strip_multiline_controls(value: str) -> str:
+    return _CONTROL_CHARS_MULTILINE_RE.sub("", value).strip()
 
 
 class ErrorBody(BaseModel):
@@ -177,16 +205,37 @@ class BuilderContactDTO(BaseModel):
     @classmethod
     def _clean_single_line(cls, value: Any) -> Any:
         if isinstance(value, str):
-            return " ".join(value.replace("\r", " ").replace("\n", " ").split())
+            return _strip_inline_controls(value)
+        return value
+
+    @field_validator("github", "linkedin", "portfolio")
+    @classmethod
+    def _validate_safe_url(cls, value: str) -> str:
+        if not value:
+            return value
+        if _DANGEROUS_URL_SCHEME_RE.match(value):
+            raise ValueError("Unsupported URL scheme.")
+        if any(ch.isspace() for ch in value):
+            raise ValueError("URLs must not contain whitespace.")
         return value
 
 
 class EditableSectionInputDTO(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    section_type: str = Field(min_length=1, max_length=48)
+    section_type: EditableSectionType
     raw_heading: str = Field(min_length=1, max_length=120)
     content_text: str = Field(max_length=40000)
+
+    @field_validator("raw_heading", mode="before")
+    @classmethod
+    def _clean_heading(cls, value: Any) -> Any:
+        return _strip_inline_controls(value) if isinstance(value, str) else value
+
+    @field_validator("content_text", mode="before")
+    @classmethod
+    def _clean_content(cls, value: Any) -> Any:
+        return _strip_multiline_controls(value) if isinstance(value, str) else value
 
 
 class BuilderSectionInputDTO(BaseModel):
@@ -196,10 +245,15 @@ class BuilderSectionInputDTO(BaseModel):
     raw_heading: str = Field(min_length=1, max_length=120)
     content_text: str = Field(min_length=1, max_length=40000)
 
-    @field_validator("raw_heading", "content_text", mode="before")
+    @field_validator("raw_heading", mode="before")
+    @classmethod
+    def _clean_heading(cls, value: Any) -> Any:
+        return _strip_inline_controls(value) if isinstance(value, str) else value
+
+    @field_validator("content_text", mode="before")
     @classmethod
     def _strip_text(cls, value: Any) -> Any:
-        return value.strip() if isinstance(value, str) else value
+        return _strip_multiline_controls(value) if isinstance(value, str) else value
 
 
 class BuilderDocumentPayloadDTO(BaseModel):
@@ -216,7 +270,7 @@ class CreateBuilderResumeRequestDTO(BuilderDocumentPayloadDTO):
     @field_validator("title", mode="before")
     @classmethod
     def _strip_title(cls, value: Any) -> Any:
-        return value.strip() if isinstance(value, str) else value
+        return _strip_inline_controls(value) if isinstance(value, str) else value
 
 
 class SaveBuilderVersionRequestDTO(BuilderDocumentPayloadDTO):
@@ -225,7 +279,9 @@ class SaveBuilderVersionRequestDTO(BuilderDocumentPayloadDTO):
     @field_validator("title", mode="before")
     @classmethod
     def _strip_optional_title(cls, value: Any) -> Any:
-        return value.strip() if isinstance(value, str) else value
+        if value is None:
+            return None
+        return _strip_inline_controls(value) if isinstance(value, str) else value
 
 
 class UpdateParsedVersionRequestDTO(BaseModel):
@@ -236,3 +292,140 @@ class UpdateParsedVersionRequestDTO(BaseModel):
     template_slug: TemplateSlug | None = None
     contact: BuilderContactDTO | None = None
     sections: list[EditableSectionInputDTO] | None = Field(default=None, min_length=1, max_length=25)
+
+    @field_validator("title", "candidate_label", mode="before")
+    @classmethod
+    def _clean_optional_labels(cls, value: Any) -> Any:
+        if value is None:
+            return None
+        return _strip_inline_controls(value) if isinstance(value, str) else value
+
+
+class RunAnalysisRequestDTO(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    job_role_slug: str | None = Field(default=None, max_length=64)
+    job_description_id: UUID | None = None
+    job_description_title: str | None = Field(default=None, max_length=160)
+    job_description_text: str | None = Field(default=None, max_length=20000)
+    custom_skill_requirements: list[str] | None = Field(default=None, max_length=50)
+    experience_track: Literal["student_fresher", "junior", "mid"] = "student_fresher"
+
+    @field_validator("job_role_slug", "job_description_title", mode="before")
+    @classmethod
+    def _clean_short_fields(cls, value: Any) -> Any:
+        if value is None:
+            return None
+        return _strip_inline_controls(value) if isinstance(value, str) else value
+
+    @field_validator("job_description_text", mode="before")
+    @classmethod
+    def _clean_jd_text(cls, value: Any) -> Any:
+        if value is None:
+            return None
+        return _strip_multiline_controls(value) if isinstance(value, str) else value
+
+
+class CategoryScoreDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    score: int
+    max_score: int
+    deductions: list[str]
+    strengths: list[str]
+
+
+class QualityBreakdownDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    structure: CategoryScoreDTO
+    skills: CategoryScoreDTO
+    education: CategoryScoreDTO
+    projects: CategoryScoreDTO
+    contact: CategoryScoreDTO
+    completeness: CategoryScoreDTO
+
+
+class AtsBreakdownDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    parseability_score: int
+    headings_score: int
+    skill_density_score: int
+    readability_score: int
+    notes: list[str]
+
+
+class SkillMatchEvaluationDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    skill_name: str
+    canonical_key: str
+    category: str
+    requirement_level: str
+    match_status: str
+    evidence_section: str | None
+    evidence_snippet: str | None
+    learning_priority: int | None
+    status_note: str
+
+
+class RecommendationDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    priority: str
+    category: str
+    issue: str
+    evidence: str
+    why_it_matters: str
+    suggested_improvement: str
+    example_rewrite: str | None
+
+
+class AnalysisDetailDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    analysis_id: UUID
+    resume_id: UUID
+    version_id: UUID
+    resume_title: str
+    version_number: int
+    job_role_title: str | None
+    experience_track: str
+    quality_score: int
+    ats_estimate: int
+    has_job_match: bool
+    skill_match_pct: float | None
+    quality_breakdown: QualityBreakdownDTO
+    ats_breakdown: AtsBreakdownDTO
+    skill_matches: list[SkillMatchEvaluationDTO]
+    recommendations: list[RecommendationDTO]
+    engine_version: str
+    created_at: datetime
+
+
+class AnalysisSummaryDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    analysis_id: UUID
+    resume_id: UUID
+    resume_title: str
+    version_number: int
+    job_role_title: str | None
+    quality_score: int
+    ats_estimate: int
+    has_job_match: bool
+    skill_match_pct: float | None
+    recommendations_count: int = 0
+    high_priority_count: int = 0
+    created_at: datetime
+
+
+class AnalysisListResponseDTO(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    analyses: list[AnalysisSummaryDTO]
+
+
+

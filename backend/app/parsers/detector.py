@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import stat
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -113,8 +114,8 @@ def validate_upload_metadata(
         raise DocumentValidationError(
             415,
             "UNSUPPORTED_MEDIA_TYPE",
-            f"Content-Type '{mime}' does not match expected .{ext} document type.",
-            {"content_type": mime, "extension": ext},
+            f"Uploaded Content-Type does not match expected .{ext} document type.",
+            {"extension": ext},
         )
 
     return ValidatedUploadMeta(
@@ -226,6 +227,21 @@ def _validate_ooxml_zip_safety(file_path: Path) -> None:
             names_lower: set[str] = set()
 
             for info in infos:
+                if any(ord(ch) < 32 or ord(ch) == 127 for ch in info.filename):
+                    raise DocumentValidationError(
+                        422,
+                        "CORRUPTED_OR_UNSAFE_DOCUMENT",
+                        "DOCX archive contains unsafe entry filenames.",
+                    )
+
+                mode = info.external_attr >> 16
+                if stat.S_ISLNK(mode):
+                    raise DocumentValidationError(
+                        422,
+                        "CORRUPTED_OR_UNSAFE_DOCUMENT",
+                        "DOCX archive contains unsafe symbolic link entries.",
+                    )
+
                 normalized_entry = info.filename.replace("\\", "/")
                 if (
                     normalized_entry.startswith("/")
@@ -284,14 +300,14 @@ def _validate_ooxml_zip_safety(file_path: Path) -> None:
                                 )
 
                             if is_xml_like:
-                                window = (prev_tail + chunk).upper()
+                                window = (prev_tail + chunk).replace(b"\x00", b"").upper()
                                 if b"<!ENTITY" in window or b"<!DOCTYPE" in window:
                                     raise DocumentValidationError(
                                         422,
                                         "CORRUPTED_OR_UNSAFE_DOCUMENT",
                                         "DOCX XML contains unsafe DOCTYPE/ENTITY declarations.",
                                     )
-                                prev_tail = chunk[-32:]
+                                prev_tail = chunk[-64:]
                 except RuntimeError as exc:
                     raise DocumentValidationError(
                         422,

@@ -2,7 +2,11 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from '../App';
-import { clearStoredWorkspaceToken, getStoredWorkspaceToken } from '../services/apiClient';
+import {
+  clearStoredWorkspaceToken,
+  getStoredWorkspaceToken,
+  setWorkspaceTokenForTest,
+} from '../services/apiClient';
 
 afterEach(() => {
   cleanup();
@@ -11,7 +15,7 @@ afterEach(() => {
 });
 
 function stubBaseSessionAndStudioFetch(extraHandler?: (url: string, init?: RequestInit) => Response | null) {
-  window.localStorage.setItem('resumeiq_server_workspace_token', 'server-token-valid-12345678901234567890');
+  setWorkspaceTokenForTest('server-token-valid-12345678901234567890');
 
   return vi.stubGlobal(
     'fetch',

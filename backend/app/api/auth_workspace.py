@@ -8,11 +8,17 @@ from typing import Any, Callable
 
 from uuid import UUID
 
-from flask import g, request
+from urllib.parse import urlparse
+
+from flask import Response, current_app, g, request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.entities import Workspace
+
+
+WORKSPACE_COOKIE_NAME = "resumeiq_ws_session"
+WORKSPACE_INDICATOR_COOKIE = "resumeiq_ws_active"
 
 
 class ApiError(Exception):
@@ -37,6 +43,121 @@ def hash_workspace_token(raw_token: str) -> str:
     return hashlib.sha256(raw_token.encode("utf-8")).hexdigest()
 
 
+def _is_https_request(cfg: Any) -> bool:
+    if request.is_secure:
+        return True
+    if getattr(cfg, "TRUST_PROXY_HEADERS", False):
+        proto = (request.headers.get("X-Forwarded-Proto") or "").split(",")[0].strip().lower()
+        return proto == "https"
+    return False
+
+
+def _is_cross_origin_request() -> bool:
+    origin = (request.headers.get("Origin") or "").strip()
+    if not origin:
+        return False
+    parsed = urlparse(origin)
+    origin_host = parsed.netloc.lower()
+    req_host = (request.headers.get("X-Forwarded-Host") or request.host or "").split(",")[0].strip().lower()
+    return bool(origin_host and req_host and origin_host != req_host)
+
+
+def _resolve_cookie_policy(cfg: Any) -> tuple[bool, str]:
+    is_https = _is_https_request(cfg)
+    explicit_secure = getattr(cfg, "SESSION_COOKIE_SECURE", None)
+    secure = is_https if explicit_secure is None else bool(explicit_secure)
+
+    explicit_samesite = getattr(cfg, "SESSION_COOKIE_SAMESITE", None)
+    if explicit_samesite in {"Lax", "Strict", "None"}:
+        samesite = explicit_samesite
+    else:
+        samesite = "None" if (secure and _is_cross_origin_request()) else "Lax"
+
+    if samesite == "None" and is_https:
+        secure = True
+    return secure, samesite
+
+
+def set_workspace_cookie(response: Response, raw_token: str, cfg: Any) -> None:
+    """Attach server-issued token in an HttpOnly cookie scoped to /api plus non-secret indicator."""
+    secure, samesite = _resolve_cookie_policy(cfg)
+    ttl_seconds = max(60, int(getattr(cfg, "WORKSPACE_TTL_DAYS", 30)) * 86400)
+    response.set_cookie(
+        WORKSPACE_COOKIE_NAME,
+        value=raw_token,
+        max_age=ttl_seconds,
+        path="/api",
+        httponly=True,
+        secure=secure,
+        samesite=samesite,
+    )
+    response.set_cookie(
+        WORKSPACE_INDICATOR_COOKIE,
+        value="1",
+        max_age=ttl_seconds,
+        path="/",
+        httponly=False,
+        secure=secure,
+        samesite=samesite,
+    )
+
+
+def clear_workspace_cookie(response: Response, cfg: Any) -> None:
+    """Expire the HttpOnly workspace session cookie and indicator immediately."""
+    secure, samesite = _resolve_cookie_policy(cfg)
+    response.delete_cookie(
+        WORKSPACE_COOKIE_NAME,
+        path="/api",
+        httponly=True,
+        secure=secure,
+        samesite=samesite,
+    )
+    response.delete_cookie(
+        WORKSPACE_INDICATOR_COOKIE,
+        path="/",
+        httponly=False,
+        secure=secure,
+        samesite=samesite,
+    )
+
+
+def extract_request_workspace_token() -> tuple[str | None, bool]:
+    """Read X-Workspace-Token header first, falling back to HttpOnly session cookie."""
+    header_token = request.headers.get("X-Workspace-Token")
+    if header_token and header_token.strip():
+        return header_token, False
+    cookie_token = request.cookies.get(WORKSPACE_COOKIE_NAME)
+    if cookie_token and cookie_token.strip():
+        return cookie_token, True
+    return None, False
+
+
+def _enforce_cookie_csrf(cfg: Any) -> None:
+    if request.method not in {"POST", "PUT", "PATCH", "DELETE"}:
+        return
+    requested_with = (request.headers.get("X-Requested-With") or "").strip()
+    if requested_with:
+        return
+    origin = (request.headers.get("Origin") or "").strip().rstrip("/")
+    if origin:
+        allowed_origins = {o.rstrip("/") for o in getattr(cfg, "CORS_ORIGINS", [])}
+        if origin in allowed_origins:
+            return
+        parsed = urlparse(origin)
+        req_host = (
+            (request.headers.get("X-Forwarded-Host") or request.host or "").split(",")[0].strip().lower()
+            if getattr(cfg, "TRUST_PROXY_HEADERS", False)
+            else (request.host or "").strip().lower()
+        )
+        if parsed.netloc.lower() == req_host and req_host:
+            return
+    raise ApiError(
+        status_code=403,
+        code="CSRF_VALIDATION_FAILED",
+        message="State-changing cookie-authenticated requests require a trusted origin or X-Requested-With header.",
+    )
+
+
 def issue_workspace_session(session: Session, ttl_days: int) -> tuple[Workspace, str]:
     """Generate a CSPRNG workspace session token on the server and persist its hash."""
     raw_token = secrets.token_urlsafe(32)
@@ -54,14 +175,14 @@ def issue_workspace_session(session: Session, ttl_days: int) -> tuple[Workspace,
 
 def resolve_valid_workspace(session: Session, raw_token: str | None) -> Workspace:
     """
-    Verify that X-Workspace-Token was issued by the server, exists in DB,
-    and has not expired. Arbitrary client-supplied strings are always rejected.
+    Verify that X-Workspace-Token or HttpOnly session cookie was issued by the server,
+    exists in DB, and has not expired. Arbitrary client-supplied strings are rejected.
     """
     if not raw_token or len(raw_token.strip()) < 32 or len(raw_token.strip()) > 128:
         raise ApiError(
             status_code=401,
             code="WORKSPACE_TOKEN_REQUIRED",
-            message="A valid server-issued X-Workspace-Token header is required.",
+            message="A valid server-issued workspace session is required.",
         )
 
     token_hash = hash_workspace_token(raw_token.strip())
@@ -138,12 +259,15 @@ def assert_workspace_ownership(
 
 
 def require_workspace(fn: Callable[..., Any]) -> Callable[..., Any]:
-    """Flask route decorator enforcing server-issued workspace token authentication."""
+    """Flask route decorator enforcing server-issued workspace authentication."""
 
     @wraps(fn)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
         session: Session = g.db_session
-        raw_token = request.headers.get("X-Workspace-Token")
+        raw_token, used_cookie = extract_request_workspace_token()
+        if used_cookie:
+            cfg = current_app.config["APP_CONFIG"]
+            _enforce_cookie_csrf(cfg)
         g.workspace = resolve_valid_workspace(session, raw_token)
         return fn(*args, **kwargs)
 

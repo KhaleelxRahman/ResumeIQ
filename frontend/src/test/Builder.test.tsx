@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from '../App';
-import { clearStoredWorkspaceToken } from '../services/apiClient';
+import { clearStoredWorkspaceToken, setWorkspaceTokenForTest } from '../services/apiClient';
 import type { ResumeDetail } from '../types/api';
 
 afterEach(() => {
@@ -94,7 +94,7 @@ function makeParsedResume(overrides: Partial<ResumeDetail> = {}): ResumeDetail {
 }
 
 function stubBuilderFetch(handler: (url: string, init?: RequestInit) => Response | Promise<Response> | null) {
-  window.localStorage.setItem('resumeiq_server_workspace_token', 'server-token-valid-12345678901234567890');
+  setWorkspaceTokenForTest('server-token-valid-12345678901234567890');
   return vi.stubGlobal(
     'fetch',
     vi.fn().mockImplementation(async (input: string | URL, init?: RequestInit) => {

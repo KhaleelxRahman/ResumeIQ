@@ -1,4 +1,6 @@
 import type {
+  AnalysisDetail,
+  AnalysisSummary,
   ApiErrorEnvelope,
   CreateBuilderResumeRequest,
   HealthResponse,
@@ -6,6 +8,7 @@ import type {
   JobRoleSummary,
   ResumeDetail,
   ResumeListItem,
+  RunAnalysisRequest,
   SaveBuilderVersionRequest,
   UpdateParsedVersionRequest,
   WorkspaceSessionResponse,
@@ -13,21 +16,28 @@ import type {
 } from '../types/api';
 
 function resolveApiBase(): string {
-  const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '');
+  const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/$/, '');
   if (!configured) return '/api';
-  if (
-    typeof window !== 'undefined' &&
-    /^https?:\/\/(127\.0\.0\.1|localhost):5000\/api$/i.test(configured) &&
-    window.location.port !== '5173'
-  ) {
-    return '/api';
+  if (typeof window !== 'undefined') {
+    const isLocalConfigured = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(configured);
+    const isBrowserLocal =
+      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+    if (isLocalConfigured && (import.meta.env.PROD || !isBrowserLocal || window.location.port !== '5173')) {
+      return '/api';
+    }
   }
   return configured;
 }
 
 const API_BASE = resolveApiBase();
 
-const STORAGE_KEY = 'resumeiq_server_workspace_token';
+const LEGACY_STORAGE_KEY = 'resumeiq_server_workspace_token';
+
+// Store server-issued workspace session token strictly in JS memory (never in
+// localStorage/sessionStorage), while supporting HttpOnly cookie restoration across reloads.
+let inMemoryWorkspaceToken: string | null = null;
+let hasCookieSession = false;
+let inflightSessionPromise: Promise<WorkspaceStatusResponse> | null = null;
 
 export class ApiClientError extends Error {
   status: number;
@@ -43,27 +53,29 @@ export class ApiClientError extends Error {
 }
 
 export function getStoredWorkspaceToken(): string | null {
-  try {
-    return window.localStorage.getItem(STORAGE_KEY);
-  } catch {
-    return null;
-  }
+  return inMemoryWorkspaceToken;
+}
+
+export function setWorkspaceTokenForTest(token: string | null): void {
+  inMemoryWorkspaceToken = token;
+  hasCookieSession = false;
+  inflightSessionPromise = null;
 }
 
 export function clearStoredWorkspaceToken(): void {
+  inMemoryWorkspaceToken = null;
+  hasCookieSession = false;
+  inflightSessionPromise = null;
   try {
-    window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(LEGACY_STORAGE_KEY);
   } catch {
     // Ignore storage unavailability in restricted contexts.
   }
 }
 
 function saveWorkspaceToken(token: string): void {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, token);
-  } catch {
-    // Ignore storage unavailability.
-  }
+  inMemoryWorkspaceToken = token;
+  hasCookieSession = true;
 }
 
 async function requestJson<T>(
@@ -75,12 +87,14 @@ async function requestJson<T>(
   if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
     headers.set('Content-Type', 'application/json');
   }
+  headers.set('X-Requested-With', 'ResumeIQ-SPA');
   if (workspaceToken) {
     headers.set('X-Workspace-Token', workspaceToken);
   }
 
   const res = await fetch(`${API_BASE}${path}`, {
     ...options,
+    credentials: 'include',
     headers,
   });
 
@@ -106,10 +120,7 @@ async function requestJson<T>(
   return parsed as T;
 }
 
-/**
- * Ensure a server-issued workspace token exists. Never invents client-side tokens.
- */
-export async function ensureServerWorkspaceSession(): Promise<WorkspaceStatusResponse> {
+async function resolveOrCreateWorkspaceSession(): Promise<WorkspaceStatusResponse> {
   const existing = getStoredWorkspaceToken();
   if (existing) {
     try {
@@ -123,11 +134,63 @@ export async function ensureServerWorkspaceSession(): Promise<WorkspaceStatusRes
     }
   }
 
+  if (hasCookieSession) {
+    try {
+      return await requestJson<WorkspaceStatusResponse>('/workspaces/current', {});
+    } catch (err) {
+      if (err instanceof ApiClientError && err.status === 401) {
+        clearStoredWorkspaceToken();
+      } else {
+        throw err;
+      }
+    }
+  }
+
+  const hasCookieIndicator =
+    hasCookieSession ||
+    (typeof document !== 'undefined' &&
+      document.cookie.split(';').some((part) => part.trim().startsWith('resumeiq_ws_active=1')));
+
+  // Attempt seamless HttpOnly cookie restoration after full page reload without touching Web Storage.
+  if (hasCookieIndicator) {
+    try {
+      const restored = await requestJson<WorkspaceStatusResponse & { authenticated?: boolean }>(
+        '/workspaces/session',
+        { method: 'GET' },
+      );
+      if (restored && restored.authenticated === true && typeof restored.workspace_id === 'string') {
+        hasCookieSession = true;
+        return {
+          workspace_id: restored.workspace_id,
+          created_at: restored.created_at,
+          last_seen_at: restored.last_seen_at,
+          expires_at: restored.expires_at,
+        };
+      }
+    } catch (err) {
+      if (!(err instanceof ApiClientError && (err.status === 401 || err.status === 404))) {
+        throw err;
+      }
+    }
+  }
+
   const created = await requestJson<WorkspaceSessionResponse>('/workspaces/session', {
     method: 'POST',
   });
   saveWorkspaceToken(created.token);
   return await requestJson<WorkspaceStatusResponse>('/workspaces/current', {}, created.token);
+}
+
+/**
+ * Ensure a server-issued workspace session exists. Never invents client-side tokens.
+ */
+export async function ensureServerWorkspaceSession(): Promise<WorkspaceStatusResponse> {
+  if (!inflightSessionPromise) {
+    inflightSessionPromise = resolveOrCreateWorkspaceSession().finally(() => {
+      inflightSessionPromise = null;
+    });
+  }
+  return inflightSessionPromise;
 }
 
 async function requestWithWorkspace<T>(path: string, options: RequestInit = {}): Promise<T> {
@@ -147,7 +210,7 @@ async function requestWithWorkspace<T>(path: string, options: RequestInit = {}):
 
 export async function purgeCurrentWorkspace(): Promise<void> {
   const token = getStoredWorkspaceToken();
-  if (!token) return;
+  if (!token && !hasCookieSession) return;
   await requestJson<void>('/workspaces/current', { method: 'DELETE' }, token);
   clearStoredWorkspaceToken();
 }
@@ -230,9 +293,16 @@ export async function downloadResumePdf(
   let token = getStoredWorkspaceToken();
   const path = `/resumes/${encodeURIComponent(resumeId)}/versions/${encodeURIComponent(versionId)}/export?format=pdf`;
 
+  const buildDownloadHeaders = (t: string | null): HeadersInit => {
+    const h: Record<string, string> = { 'X-Requested-With': 'ResumeIQ-SPA' };
+    if (t) h['X-Workspace-Token'] = t;
+    return h;
+  };
+
   let res = await fetch(`${API_BASE}${path}`, {
     method: 'GET',
-    headers: token ? { 'X-Workspace-Token': token } : {},
+    credentials: 'include',
+    headers: buildDownloadHeaders(token),
   });
 
   if (res.status === 401) {
@@ -241,7 +311,8 @@ export async function downloadResumePdf(
     token = getStoredWorkspaceToken();
     res = await fetch(`${API_BASE}${path}`, {
       method: 'GET',
-      headers: token ? { 'X-Workspace-Token': token } : {},
+      credentials: 'include',
+      headers: buildDownloadHeaders(token),
     });
   }
 
@@ -287,4 +358,103 @@ export async function deleteResume(resumeId: string): Promise<void> {
     method: 'DELETE',
   });
 }
+
+export async function runResumeAnalysis(
+  resumeId: string,
+  versionId: string,
+  payload: RunAnalysisRequest,
+): Promise<AnalysisDetail> {
+  return requestWithWorkspace<AnalysisDetail>(
+    `/resumes/${encodeURIComponent(resumeId)}/versions/${encodeURIComponent(versionId)}/analyze`,
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+  );
+}
+
+export async function fetchAnalysisDetail(analysisId: string): Promise<AnalysisDetail> {
+  return requestWithWorkspace<AnalysisDetail>(`/analyses/${encodeURIComponent(analysisId)}`);
+}
+
+export async function fetchWorkspaceAnalyses(): Promise<AnalysisSummary[]> {
+  const data = await requestWithWorkspace<{ analyses?: AnalysisSummary[] }>('/analyses');
+  return Array.isArray(data?.analyses) ? data.analyses : [];
+}
+
+export async function deleteAnalysis(analysisId: string): Promise<void> {
+  await requestWithWorkspace<void>(`/analyses/${encodeURIComponent(analysisId)}`, {
+    method: 'DELETE',
+  });
+}
+
+export async function downloadAnalysisPdf(
+  analysisId: string,
+  fallbackFilename = 'analysis_audit_report.pdf',
+): Promise<string> {
+  await ensureServerWorkspaceSession();
+  let token = getStoredWorkspaceToken();
+  const path = `/analyses/${encodeURIComponent(analysisId)}/export?format=pdf`;
+
+  const buildDownloadHeaders = (t: string | null): HeadersInit => {
+    const h: Record<string, string> = { 'X-Requested-With': 'ResumeIQ-SPA' };
+    if (t) h['X-Workspace-Token'] = t;
+    return h;
+  };
+
+  let res = await fetch(`${API_BASE}${path}`, {
+    method: 'GET',
+    credentials: 'include',
+    headers: buildDownloadHeaders(token),
+  });
+
+  if (res.status === 401) {
+    clearStoredWorkspaceToken();
+    await ensureServerWorkspaceSession();
+    token = getStoredWorkspaceToken();
+    res = await fetch(`${API_BASE}${path}`, {
+      method: 'GET',
+      credentials: 'include',
+      headers: buildDownloadHeaders(token),
+    });
+  }
+
+  if (!res.ok) {
+    const text = await res.text();
+    let parsed: ApiErrorEnvelope | null = null;
+    try {
+      parsed = text ? (JSON.parse(text) as ApiErrorEnvelope) : null;
+    } catch {
+      parsed = null;
+    }
+    throw new ApiClientError(
+      res.status,
+      parsed?.error?.code ?? 'EXPORT_ERROR',
+      parsed?.error?.message ?? 'Could not generate the analysis PDF export right now.',
+      parsed?.error?.details,
+    );
+  }
+
+  const blob = await res.blob();
+  const disposition = res.headers.get('Content-Disposition') ?? '';
+  const match = /filename="?([^"]+)"?/i.exec(disposition);
+  const fileName = match?.[1] || fallbackFilename;
+
+  const objectUrl = window.URL.createObjectURL(blob);
+  try {
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = fileName;
+    link.style.display = 'none';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  } finally {
+    window.setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000);
+  }
+
+  return fileName;
+}
+
+
 

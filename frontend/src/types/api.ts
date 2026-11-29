@@ -192,3 +192,96 @@ export interface UpdateParsedVersionRequest {
   sections?: EditableSectionInput[];
 }
 
+export interface CategoryScore {
+  score: number;
+  max_score: number;
+  deductions: string[];
+  strengths: string[];
+}
+
+export interface QualityBreakdown {
+  structure: CategoryScore;
+  skills: CategoryScore;
+  education: CategoryScore;
+  projects: CategoryScore;
+  contact: CategoryScore;
+  completeness: CategoryScore;
+}
+
+export interface AtsBreakdown {
+  parseability_score: number;
+  headings_score: number;
+  skill_density_score: number;
+  readability_score: number;
+  notes: string[];
+}
+
+export interface SkillMatchEvaluation {
+  skill_name: string;
+  canonical_key: string;
+  category: string;
+  requirement_level: string;
+  match_status: 'matched' | 'synonym_matched' | 'uncertain' | 'missing';
+  evidence_section?: string | null;
+  evidence_snippet?: string | null;
+  learning_priority?: number | null;
+  status_note: string;
+}
+
+export interface Recommendation {
+  id: string;
+  priority: 'high' | 'medium' | 'low';
+  category: string;
+  issue: string;
+  evidence: string;
+  why_it_matters: string;
+  suggested_improvement: string;
+  example_rewrite?: string | null;
+}
+
+export interface AnalysisDetail {
+  analysis_id: string;
+  resume_id: string;
+  version_id: string;
+  resume_title: string;
+  version_number: number;
+  job_role_title?: string | null;
+  experience_track: string;
+  quality_score: number;
+  ats_estimate: number;
+  has_job_match: boolean;
+  skill_match_pct: number | null;
+  quality_breakdown: QualityBreakdown;
+  ats_breakdown: AtsBreakdown;
+  skill_matches: SkillMatchEvaluation[];
+  recommendations: Recommendation[];
+  engine_version: string;
+  created_at: string;
+}
+
+export interface AnalysisSummary {
+  analysis_id: string;
+  resume_id: string;
+  resume_title: string;
+  version_number: number;
+  job_role_title?: string | null;
+  quality_score: number;
+  ats_estimate: number;
+  has_job_match: boolean;
+  skill_match_pct: number | null;
+  recommendations_count?: number;
+  high_priority_count?: number;
+  created_at: string;
+}
+
+export interface RunAnalysisRequest {
+  job_role_slug?: string | null;
+  job_description_id?: string | null;
+  job_description_title?: string | null;
+  job_description_text?: string | null;
+  custom_skill_requirements?: string[] | null;
+  experience_track?: 'student_fresher' | 'junior' | 'mid';
+}
+
+
+

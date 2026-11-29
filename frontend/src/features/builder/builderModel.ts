@@ -818,7 +818,7 @@ const SAFE_URL_RE = /^(?:https?:\/\/)?[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-
 export function isValidOptionalUrl(raw: string): boolean {
   const val = raw.trim();
   if (!val) return true;
-  if (/^(javascript|data|vbscript):/i.test(val)) return false;
+  if (/^(javascript|data|vbscript|file|about):/i.test(val)) return false;
   if (/\s/.test(val)) return false;
   return SAFE_URL_RE.test(val);
 }

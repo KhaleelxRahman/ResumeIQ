@@ -44,7 +44,7 @@ def get_job_role_detail(slug: str):
         select(JobRole).where(JobRole.slug == slug).options(selectinload(JobRole.skills))
     )
     if role is None:
-        raise ApiError(404, "JOB_ROLE_NOT_FOUND", f"Target job role '{slug}' was not found.")
+        raise ApiError(404, "JOB_ROLE_NOT_FOUND", "Target job role was not found.")
 
     mandatory_count = sum(1 for s in role.skills if s.requirement_level == "mandatory")
     preferred_count = sum(1 for s in role.skills if s.requirement_level == "preferred")

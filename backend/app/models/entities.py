@@ -209,7 +209,8 @@ class Analysis(Base):
     )
     quality_score: Mapped[int] = mapped_column(Integer, nullable=False)
     ats_estimate: Mapped[int] = mapped_column(Integer, nullable=False)
-    skill_match_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    skill_match_pct: Mapped[float | None] = mapped_column(Float, nullable=True)
+    target_label: Mapped[str | None] = mapped_column(String(160), nullable=True)
     quality_breakdown_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     ats_breakdown_json: Mapped[dict] = mapped_column(JSON, default=dict, nullable=False)
     engine_version: Mapped[str] = mapped_column(String(32), nullable=False)
@@ -217,6 +218,8 @@ class Analysis(Base):
 
     workspace: Mapped[Workspace] = relationship(back_populates="analyses")
     resume_version: Mapped[ResumeVersion] = relationship(back_populates="analyses")
+    job_role: Mapped[JobRole | None] = relationship()
+    job_description: Mapped[JobDescription | None] = relationship()
     skill_matches: Mapped[list[AnalysisSkillMatch]] = relationship(
         back_populates="analysis", cascade="all, delete-orphan", passive_deletes=True
     )
@@ -238,6 +241,7 @@ class AnalysisSkillMatch(Base):
         Uuid(as_uuid=True), ForeignKey("analyses.id", ondelete="CASCADE"), nullable=False, index=True
     )
     skill_name: Mapped[str] = mapped_column(String(100), nullable=False)
+    canonical_key: Mapped[str | None] = mapped_column(String(100), nullable=True)
     category: Mapped[str] = mapped_column(String(64), nullable=False)
     requirement_level: Mapped[str] = mapped_column(
         Enum("mandatory", "preferred", name="match_requirement_level", native_enum=False, create_constraint=True),
@@ -250,6 +254,7 @@ class AnalysisSkillMatch(Base):
     evidence_section: Mapped[str | None] = mapped_column(String(48), nullable=True)
     evidence_snippet: Mapped[str | None] = mapped_column(String(320), nullable=True)
     learning_priority: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    status_note: Mapped[str | None] = mapped_column(String(320), nullable=True)
 
     analysis: Mapped[Analysis] = relationship(back_populates="skill_matches")
 

@@ -204,17 +204,32 @@ def extract_skills_from_sections(
     return detected
 
 
+def resolve_skill_requirement(raw_skill: str) -> tuple[str, str, str]:
+    """Resolve a user-supplied skill name to (canonical_key, display_name, category)."""
+    cleaned = " ".join(raw_skill.strip().split())
+    lowered = cleaned.lower()
+    for entry in load_skill_taxonomy():
+        if lowered == entry.canonical_key.lower() or lowered == entry.display_name.lower():
+            return entry.canonical_key, entry.display_name, entry.category
+        if any(lowered == alias.lower() for alias in entry.aliases):
+            return entry.canonical_key, entry.display_name, entry.category
+
+    fallback_key = re.sub(r"[^a-z0-9_+#]+", "_", lowered).strip("_") or "custom_skill"
+    return fallback_key, cleaned, "custom"
+
+
 def evaluate_role_skills(
     sections: Iterable[tuple[str, str]],
     role_requirements: Iterable[dict[str, object]],
 ) -> list[RoleMatchEvaluation]:
     """
-    Compare detected resume skills against structured role requirements.
+    Compare detected resume skills against structured role, job-description, or custom requirements.
     Missing keywords explicitly clarify that absence in resume text does not
     prove a candidate lacks the skill.
     """
+    section_list = [(sec_type, text) for sec_type, text in sections if text]
     taxonomy_by_key = {entry.canonical_key: entry for entry in load_skill_taxonomy()}
-    detected = extract_skills_from_sections(sections)
+    detected = extract_skills_from_sections(section_list)
 
     implied_sources: dict[str, DetectedSkill] = {}
     for key, hit in detected.items():
@@ -226,8 +241,13 @@ def evaluate_role_skills(
                 implied_sources[implied_key] = hit
 
     results: list[RoleMatchEvaluation] = []
+    seen_keys: set[str] = set()
     for req in role_requirements:
         c_key = str(req["canonical_key"])
+        if c_key in seen_keys:
+            continue
+        seen_keys.add(c_key)
+
         skill_name = str(req["skill_name"])
         category = str(req["category"])
         req_level = str(req["requirement_level"])
@@ -264,18 +284,46 @@ def evaluate_role_skills(
                 )
             )
         else:
-            results.append(
-                RoleMatchEvaluation(
-                    skill_name=skill_name,
-                    canonical_key=c_key,
-                    category=category,
-                    requirement_level=req_level,
-                    match_status="missing",
-                    evidence_section=None,
-                    evidence_snippet=None,
-                    learning_priority=priority,
-                    status_note="Not detected in resume text (absence in text does not prove lack of skill).",
+            # Support direct deterministic boundary matching for custom skills outside JSON taxonomy
+            custom_hit: tuple[str, str, str] | None = None
+            if c_key not in taxonomy_by_key and skill_name:
+                custom_pattern = _build_boundary_regex(skill_name, case_sensitive=len(skill_name) <= 2)
+                for sec_type, sec_text in section_list:
+                    m = custom_pattern.search(sec_text)
+                    if m:
+                        s_idx, e_idx = m.span()
+                        custom_hit = (sec_type, _extract_snippet(sec_text, s_idx, e_idx), sec_text[s_idx:e_idx])
+                        break
+
+            if custom_hit is not None:
+                sec_type, snippet, matched_token = custom_hit
+                results.append(
+                    RoleMatchEvaluation(
+                        skill_name=skill_name,
+                        canonical_key=c_key,
+                        category=category,
+                        requirement_level=req_level,
+                        match_status="matched",
+                        evidence_section=sec_type,
+                        evidence_snippet=snippet,
+                        learning_priority=None,
+                        status_note=f"Exact custom skill match ('{matched_token}') detected in {sec_type}.",
+                    )
                 )
-            )
+            else:
+                results.append(
+                    RoleMatchEvaluation(
+                        skill_name=skill_name,
+                        canonical_key=c_key,
+                        category=category,
+                        requirement_level=req_level,
+                        match_status="missing",
+                        evidence_section=None,
+                        evidence_snippet=None,
+                        learning_priority=priority,
+                        status_note="Not found in extracted resume text (absence in text does not prove lack of skill).",
+                    )
+                )
 
     return results
+

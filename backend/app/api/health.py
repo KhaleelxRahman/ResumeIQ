@@ -8,6 +8,12 @@ from app.schemas.contracts import HealthResponse
 health_bp = Blueprint("health", __name__)
 
 
+@health_bp.get("/health/live")
+def get_liveness():
+    """Lightweight process liveness probe without database queries or secret disclosure."""
+    return jsonify({"status": "ok"}), 200
+
+
 @health_bp.get("/health")
 def get_health():
     """Verify Flask readiness, database connectivity, and deterministic NLP state."""
