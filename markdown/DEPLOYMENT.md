@@ -25,38 +25,52 @@
 
 ## 3. Render Build & Start Commands
 
-1. **Current Phase 4–5 Build (`backend/build.sh`):**
+- **Render Service Type:** Web Service
+- **Runtime:** `Python 3`
+- **Root Directory:** `backend` *(Recommended; if left blank as repository root, root `build.sh` automatically delegates to `backend/build.sh`)*
+- **Python Version:** `3.13.2` (configured via `.python-version` and `PYTHON_VERSION=3.13.2`)
+- **Dependency Manager:** Native `pip` (Poetry is bypassed by removing ambiguous `pyproject.toml` and using standard `pytest.ini`)
+
+1. **Production Build Command (when Root Directory is `backend`):**
    ```bash
-   pip install -r requirements.txt
-   alembic upgrade head
-   flask --app run.py seed-db
+   bash ./build.sh
    ```
-2. **Future Phase 7–9 Additions (once `spaCy` & `NLTK` are installed):**
+   *Alternative inline command:*
    ```bash
-   python -m spacy download en_core_web_sm
-   python -m nltk.downloader stopwords punkt_tab
+   pip install -r requirements.txt && alembic upgrade head && flask --app run.py seed-db
    ```
-3. **Production Start (Unix/Render):**
+2. **Production Build Command (when Root Directory is repository root `.`):**
+   ```bash
+   bash ./build.sh
+   ```
+   *(Root `build.sh` automatically enters `backend` and executes `backend/build.sh`)*
+3. **Production Start Command:**
    ```bash
    gunicorn "app:create_app()" --workers 1 --threads 4 --worker-class gthread --preload --bind 0.0.0.0:$PORT --timeout 120
    ```
-4. **Local Maintenance & Dev Server:**
-   ```bash
-   flask --app run.py purge-expired-workspaces
-   python run.py  # honors FLASK_ENV / FLASK_DEBUG (never forces debug=True in production)
+4. **Health Check Path:**
+   ```text
+   /api/health/live
    ```
 
 ---
 
 ## 4. Required Environment Variables
 
-### Backend
-- `FLASK_ENV=production` *(omit `FLASK_DEBUG` in production)*
-- `HOST=127.0.0.1` / `PORT=5000`
-- `DATABASE_URL=postgresql+psycopg://...` *(Neon connection string with `sslmode=require`, never committed)*
-- `CORS_ORIGINS=https://your-resumeiq.vercel.app`
-- `MAX_UPLOAD_BYTES=5242880`
-- `MULTIPART_OVERHEAD_BYTES=262144`
+### Backend (Render Web Service)
+- `PYTHON_VERSION=3.13.2` *(pins Python 3.13 runtime)*
+- `FLASK_ENV=production` *(disables debug and enables production security headers)*
+- `DATABASE_URL=postgresql+psycopg://...` *(Neon connection string with `sslmode=require`, keep secret, never committed)*
+- `SECRET_KEY=...` *(64+ random hex characters for cryptographic session hashing)*
+- `TRUST_PROXY_HEADERS=true` *(enables Werkzeug ProxyFix behind Render load balancer)*
+- `SESSION_COOKIE_HTTPONLY=true`
+- `SESSION_COOKIE_SECURE=true`
+- `SESSION_COOKIE_SAMESITE=None` *(enables cross-origin session cookies from Vercel)*
+- `AUTO_SEED_CORE=true` *(auto-seeds the 4 SkillOrbit roles on first boot)*
+- `FRONTEND_URL=https://your-resumeiq.vercel.app` *(exact Vercel domain without trailing slash)*
+- `CORS_ORIGINS=https://your-resumeiq.vercel.app` *(comma-separated allowed origins)*
+- `MAX_UPLOAD_BYTES=5242880` *(5 MB upload limit)*
+- `MULTIPART_OVERHEAD_BYTES=262144` *(256 KB multipart buffer)*
 - `WORKSPACE_TTL_DAYS=30`
 - `MAX_RESUMES_PER_WORKSPACE=25`
 - `RATE_LIMIT_ENABLED=true`
@@ -66,5 +80,6 @@
 - `ENABLE_HF_EMBEDDINGS=false`
 - `ENABLE_DOCX_BUILDER_EXPORT=false`
 
-### Frontend
+### Frontend (Vercel)
 - `VITE_API_BASE_URL=https://your-resumeiq-api.onrender.com/api`
+
