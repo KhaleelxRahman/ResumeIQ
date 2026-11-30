@@ -124,5 +124,7 @@ class AppConfig:
                 self.CORS_ORIGINS = explicit
             elif self.FRONTEND_URL and self.FRONTEND_URL != "*":
                 self.CORS_ORIGINS = [self.FRONTEND_URL]
-            else:
+            elif raw_cors.strip() == "*":
                 self.CORS_ORIGINS = []
+            else:
+                self.CORS_ORIGINS = ["https://resume-iq-xi-two.vercel.app"]
