@@ -71,12 +71,82 @@ async function waitForFlaskHealth(timeoutMs = 15000): Promise<void> {
   throw new Error(`Canonical Flask backend failed health check on ${FLASK_HOST}:${FLASK_PORT} within ${timeoutMs}ms.`);
 }
 
+function hasRequiredPythonDeps(pythonBin: string): boolean {
+  const probe = spawnSync(
+    pythonBin,
+    ['-c', 'import flask, alembic, sqlalchemy, pydantic, fitz, docx, reportlab'],
+    { stdio: 'ignore' },
+  );
+  return probe.status === 0;
+}
+
+function ensureBackendPythonEnv(backendDir: string): void {
+  const currentPython = resolvePythonBin();
+  if (hasRequiredPythonDeps(currentPython)) {
+    return;
+  }
+
+  console.log('Backend Python environment incomplete; bootstrapping backend/.venv...');
+  const venvDir = path.join(backendDir, '.venv');
+  const venvPython = path.join(venvDir, 'bin', 'python3');
+
+  if (!fs.existsSync(venvPython)) {
+    const standardVenv = spawnSync('python3', ['-m', 'venv', venvDir], { stdio: 'inherit' });
+    if (standardVenv.status !== 0) {
+      fs.rmSync(venvDir, { recursive: true, force: true });
+      const withoutPip = spawnSync('python3', ['-m', 'venv', '--without-pip', venvDir], {
+        stdio: 'inherit',
+      });
+      if (withoutPip.status !== 0) {
+        throw new Error(`Failed to create Python virtualenv at ${venvDir}.`);
+      }
+    }
+  }
+
+  const pipCheck = spawnSync(venvPython, ['-m', 'pip', '--version'], { stdio: 'ignore' });
+  if (pipCheck.status !== 0) {
+    const getPipPath = path.join('/tmp', 'resumeiq-get-pip.py');
+    const downloadPip = spawnSync(
+      'python3',
+      [
+        '-c',
+        `import urllib.request; urllib.request.urlretrieve("https://bootstrap.pypa.io/get-pip.py", ${JSON.stringify(getPipPath)})`,
+      ],
+      { stdio: 'inherit' },
+    );
+    if (downloadPip.status !== 0) {
+      throw new Error('Failed to download get-pip.py for backend virtualenv bootstrap.');
+    }
+    try {
+      const installPip = spawnSync(venvPython, [getPipPath, '--no-warn-script-location'], {
+        stdio: 'inherit',
+      });
+      if (installPip.status !== 0) {
+        throw new Error(`Failed to bootstrap pip into ${venvDir}.`);
+      }
+    } finally {
+      fs.rmSync(getPipPath, { force: true });
+    }
+  }
+
+  const installDeps = spawnSync(
+    venvPython,
+    ['-m', 'pip', 'install', '--no-cache-dir', '-r', 'requirements.txt'],
+    { cwd: backendDir, stdio: 'inherit' },
+  );
+  if (installDeps.status !== 0) {
+    throw new Error(`Failed to install backend Python dependencies (status ${installDeps.status ?? 'unknown'}).`);
+  }
+}
+
 function startCanonicalFlaskBackend(): ChildProcess | null {
   if (process.env.FLASK_AUTO_START === 'false') {
     return null;
   }
 
   const backendDir = path.resolve(__dirname, 'backend');
+  ensureBackendPythonEnv(backendDir);
+
   const defaultDbPath = path.join(backendDir, 'resumeiq_dev.db');
   const databaseUrl = process.env.DATABASE_URL || `sqlite:///${defaultDbPath}`;
 
@@ -183,7 +253,7 @@ function proxyApiRequest(req: Request, res: Response): void {
 }
 
 async function startServer() {
-  const flaskChild = startCanonicalFlaskBackend();
+  let flaskChild: ChildProcess | null = null;
   const stopFlask = () => {
     if (flaskChild && !flaskChild.killed) {
       flaskChild.kill('SIGTERM');
@@ -199,7 +269,13 @@ async function startServer() {
   });
   process.on('exit', stopFlask);
 
-  await waitForFlaskHealth();
+  const needsPythonBootstrap =
+    process.env.FLASK_AUTO_START !== 'false' && !hasRequiredPythonDeps(resolvePythonBin());
+
+  if (!needsPythonBootstrap) {
+    flaskChild = startCanonicalFlaskBackend();
+    await waitForFlaskHealth();
+  }
 
   const app = express();
   app.disable('x-powered-by');
@@ -251,6 +327,18 @@ async function startServer() {
 
   app.listen(PORT, HOST, () => {
     console.log(`ResumeIQ server listening on http://${HOST}:${PORT} (proxying /api -> http://${FLASK_HOST}:${FLASK_PORT})`);
+    if (needsPythonBootstrap) {
+      setTimeout(() => {
+        try {
+          flaskChild = startCanonicalFlaskBackend();
+          waitForFlaskHealth(30000).catch((err) => {
+            console.error('Delayed Flask startup health check failed:', err);
+          });
+        } catch (err) {
+          console.error('Failed to bootstrap canonical Flask backend:', err);
+        }
+      }, 0);
+    }
   });
 }
 
