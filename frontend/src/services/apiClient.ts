@@ -16,18 +16,45 @@ import type {
   WorkspaceStatusResponse,
 } from '../types/api';
 
-function resolveApiBase(): string {
-  const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim().replace(/\/$/, '');
+export function resolveApiBase(
+  rawConfigured: string | undefined = import.meta.env.VITE_API_BASE_URL as string | undefined,
+  loc: { hostname: string; port: string; origin: string } | undefined = typeof window !== 'undefined'
+    ? window.location
+    : undefined,
+  isProd: boolean = Boolean(import.meta.env.PROD),
+): string {
+  const configured = rawConfigured?.trim().replace(/\/+$/, '');
   if (!configured) return '/api';
-  if (typeof window !== 'undefined') {
+  if (loc) {
     const isLocalConfigured = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(configured);
-    const isBrowserLocal =
-      window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    if (isLocalConfigured && (import.meta.env.PROD || !isBrowserLocal || window.location.port !== '5173')) {
+    const isBrowserLocal = loc.hostname === 'localhost' || loc.hostname === '127.0.0.1';
+    if (isLocalConfigured && (isProd || !isBrowserLocal || loc.port !== '5173')) {
       return '/api';
     }
   }
+  if (/^https?:\/\//i.test(configured)) {
+    try {
+      const parsed = new URL(configured);
+      if (parsed.pathname === '' || parsed.pathname === '/') {
+        return `${configured}/api`;
+      }
+    } catch {
+      // Fall through to configured string if URL parsing fails.
+    }
+  }
   return configured;
+}
+
+export function isCrossOriginApiBase(
+  apiBase: string,
+  browserOrigin: string | undefined = typeof window !== 'undefined' ? window.location.origin : undefined,
+): boolean {
+  if (!/^https?:\/\//i.test(apiBase) || !browserOrigin) return false;
+  try {
+    return new URL(apiBase).origin !== new URL(browserOrigin).origin;
+  } catch {
+    return !apiBase.startsWith(browserOrigin);
+  }
 }
 
 const API_BASE = resolveApiBase();
@@ -151,9 +178,12 @@ async function resolveOrCreateWorkspaceSession(): Promise<WorkspaceStatusRespons
     hasCookieSession ||
     (typeof document !== 'undefined' &&
       document.cookie.split(';').some((part) => part.trim().startsWith('resumeiq_ws_active=1')));
+  const attemptCookieRestore = hasCookieIndicator || isCrossOriginApiBase(API_BASE);
 
   // Attempt seamless HttpOnly cookie restoration after full page reload without touching Web Storage.
-  if (hasCookieIndicator) {
+  // On cross-origin deployments (e.g. Vercel -> Render), resumeiq_ws_active lives on the API origin,
+  // so we probe GET /workspaces/session directly and fall back cleanly to POST on 401.
+  if (attemptCookieRestore) {
     try {
       const restored = await requestJson<WorkspaceStatusResponse & { authenticated?: boolean }>(
         '/workspaces/session',

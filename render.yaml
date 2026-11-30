@@ -3,7 +3,7 @@ services:
     name: resumeiq-api
     runtime: python
     rootDir: backend
-    buildCommand: ./build.sh
+    buildCommand: bash ./build.sh
     startCommand: gunicorn "app:create_app()" --workers 1 --threads 4 --worker-class gthread --preload --bind 0.0.0.0:$PORT --timeout 120
     healthCheckPath: /api/health/live
     envVars:

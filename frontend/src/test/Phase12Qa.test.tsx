@@ -10,6 +10,8 @@ import {
   ensureServerWorkspaceSession,
   fetchWorkspaceAnalyses,
   getStoredWorkspaceToken,
+  isCrossOriginApiBase,
+  resolveApiBase,
 } from '../services/apiClient';
 
 afterEach(() => {
@@ -245,5 +247,35 @@ describe('Phase 12 Frontend QA & Regression Suite', () => {
     expect(tokensCss).toContain('--surface-peach: #FAD9C8;');
     expect(tokensCss).toContain('--bg-paper: #FFFFFF;');
     expect(tokensCss).not.toContain('#73746D');
+  });
+
+  it('normalizes bare-origin VITE_API_BASE_URL to /api and detects cross-origin Render API targets', () => {
+    expect(
+      resolveApiBase('https://resumeiq-api.onrender.com', {
+        hostname: 'resumeiq.vercel.app',
+        port: '',
+        origin: 'https://resumeiq.vercel.app',
+      }, true),
+    ).toBe('https://resumeiq-api.onrender.com/api');
+
+    expect(
+      resolveApiBase('https://resumeiq-api.onrender.com/api/', {
+        hostname: 'resumeiq.vercel.app',
+        port: '',
+        origin: 'https://resumeiq.vercel.app',
+      }, true),
+    ).toBe('https://resumeiq-api.onrender.com/api');
+
+    expect(
+      resolveApiBase('http://127.0.0.1:5000/api', {
+        hostname: 'resumeiq.vercel.app',
+        port: '',
+        origin: 'https://resumeiq.vercel.app',
+      }, true),
+    ).toBe('/api');
+
+    expect(isCrossOriginApiBase('https://resumeiq-api.onrender.com/api', 'https://resumeiq.vercel.app')).toBe(true);
+    expect(isCrossOriginApiBase('/api', 'https://resumeiq.vercel.app')).toBe(false);
+    expect(isCrossOriginApiBase('https://resumeiq.vercel.app/api', 'https://resumeiq.vercel.app')).toBe(false);
   });
 });
