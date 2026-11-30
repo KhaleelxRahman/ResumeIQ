@@ -321,7 +321,7 @@ export function ResultsPage() {
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
         <div>
           <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-secondary)]">
-            <span className="font-mono-tabular font-medium text-[var(--accent-secondary-ink)]">
+            <span className="font-mono-tabular font-semibold text-[var(--accent-powder-ink)]">
               Evaluation Report
             </span>
             {analysis && (
@@ -339,10 +339,10 @@ export function ResultsPage() {
               </>
             )}
           </div>
-          <h1 className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Analysis Workspace
           </h1>
-          <p className="mt-1 max-w-[70ch] text-sm text-[var(--text-secondary)]">
+          <p className="mt-1.5 max-w-[70ch] text-sm text-[var(--text-secondary)]">
             Deterministic quality scoring, ATS parseability audit, keyword gap evidence, and grounded improvement guidance.
           </p>
         </div>
@@ -628,8 +628,8 @@ export function ResultsPage() {
                   : 'sm:grid-cols-2'
             }`}
           >
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
-              <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-powder-soft)]/70 p-6">
+              <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-powder-ink)]">
                 Resume Quality Score
               </span>
               <div className="mt-2 flex items-baseline gap-1.5">
@@ -644,8 +644,8 @@ export function ResultsPage() {
             </div>
 
             {hasStructureScore && (
-              <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
-                <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
+                <span className="font-mono-tabular text-xs font-semibold text-[var(--text-secondary)]">
                   Resume Structure Score
                 </span>
                 <div className="mt-2 flex items-baseline gap-1.5">
@@ -660,8 +660,8 @@ export function ResultsPage() {
               </div>
             )}
 
-            <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
-              <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
+            <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-lavender-soft)]/70 p-6">
+              <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-secondary-ink)]">
                 ATS Compatibility Estimate
               </span>
               <div className="mt-2 flex items-baseline gap-1.5">
@@ -689,8 +689,8 @@ export function ResultsPage() {
             </div>
 
             {showJobMatchCard ? (
-              <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6">
-                <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
+              <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-peach-soft)]/75 p-6">
+                <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-peach-ink)]">
                   Job Match Score · {analysis.job_role_title || 'Target Criteria'}
                 </span>
                 <div className="mt-2 flex items-baseline gap-1">
@@ -720,8 +720,8 @@ export function ResultsPage() {
               </div>
             ) : (
               analysis.job_role_title && (
-                <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:col-span-2 lg:col-span-4">
-                  <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
+                <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-peach-soft)]/60 p-6 sm:col-span-2 lg:col-span-4">
+                  <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-peach-ink)]">
                     Job Match Score · {analysis.job_role_title}
                   </span>
                   <p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
@@ -866,7 +866,7 @@ export function ResultsPage() {
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-elevated)]">
                       <div
-                        className="h-full bg-[var(--accent-primary)] transition-all"
+                        className="h-full rounded-full bg-[var(--accent-secondary)] transition-all"
                         style={{ width: `${cat.max_score > 0 ? (cat.score / cat.max_score) * 100 : 0}%` }}
                       />
                     </div>
@@ -1083,9 +1083,9 @@ export function ResultsPage() {
               </p>
 
               <div className="mt-4 grid gap-4 md:grid-cols-3">
-                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+                <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
                   <div className="font-mono-tabular text-[11px] font-semibold text-[var(--status-success)]">
-                    DEMONSTRATED IN WORK ({analysis.skill_evidence_summary.demonstrated_skills.length})
+                    Demonstrated in Work ({analysis.skill_evidence_summary.demonstrated_skills.length})
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--text-primary)]">
                     {analysis.skill_evidence_summary.demonstrated_skills.length > 0
@@ -1094,9 +1094,9 @@ export function ResultsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-[var(--status-warning)]/35 bg-[var(--status-warning-bg)] p-4">
+                <div className="rounded-xl border border-[var(--status-warning)]/35 bg-[var(--status-warning-bg)] p-4">
                   <div className="font-mono-tabular text-[11px] font-semibold text-[var(--status-warning)]">
-                    DEMONSTRATED OUTSIDE SKILLS SECTION ({analysis.skill_evidence_summary.demonstrated_not_listed.length})
+                    Demonstrated Outside Skills Section ({analysis.skill_evidence_summary.demonstrated_not_listed.length})
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--text-primary)]">
                     {analysis.skill_evidence_summary.demonstrated_not_listed.length > 0
@@ -1105,9 +1105,9 @@ export function ResultsPage() {
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
+                <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4">
                   <div className="font-mono-tabular text-[11px] font-semibold text-[var(--text-secondary)]">
-                    LISTED ONLY ({analysis.skill_evidence_summary.listed_only_skills.length})
+                    Listed Only ({analysis.skill_evidence_summary.listed_only_skills.length})
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {analysis.skill_evidence_summary.listed_only_skills.length > 0
@@ -1387,8 +1387,8 @@ export function ResultsPage() {
 
                 {assistantResponse.evidence_used.length > 0 && (
                   <div className="border-t border-[var(--border-hairline)] pt-2.5">
-                    <div className="mb-1 font-mono-tabular text-[11px] font-semibold text-[var(--text-secondary)]">
-                      EVIDENCE USED FROM THIS ANALYSIS
+                    <div className="mb-1 font-mono-tabular text-[11px] font-semibold text-[var(--accent-powder-ink)]">
+                      Evidence Used From This Analysis
                     </div>
                     <ul className="space-y-1 text-[var(--text-secondary)]">
                       {assistantResponse.evidence_used.map((ev, idx) => (
@@ -1400,14 +1400,14 @@ export function ResultsPage() {
 
                 {assistantResponse.cited_rules.length > 0 && (
                   <div className="border-t border-[var(--border-hairline)] pt-2.5">
-                    <div className="mb-1 font-mono-tabular text-[11px] font-semibold text-[var(--text-secondary)]">
-                      CITED KNOWLEDGE BASE RULES
+                    <div className="mb-1 font-mono-tabular text-[11px] font-semibold text-[var(--accent-secondary-ink)]">
+                      Cited Knowledge Base Rules
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {assistantResponse.cited_rules.map((rule) => (
                         <span
                           key={rule.rule_id}
-                          className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tabular text-[11px] text-[var(--text-primary)]"
+                          className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono-tabular text-[11px] text-[var(--text-primary)]"
                         >
                           {rule.rule_id}: {rule.title} ({rule.confidence_tier})
                         </span>

@@ -160,13 +160,13 @@ export function HistoryPage() {
     <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6">
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-5">
         <div>
-          <span className="font-mono-tabular text-xs font-medium text-[var(--accent-secondary-ink)]">
+          <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-powder-ink)]">
             Analytics &amp; Saved Evaluations
           </span>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Resume Version &amp; Analysis History
           </h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             Track persisted Resume Quality Scores, ATS Compatibility Estimates, optional Job Match evaluations, and export PDF audit reports.
           </p>
         </div>
@@ -212,7 +212,7 @@ export function HistoryPage() {
 
       {/* Database-backed KPI Strip */}
       <div className="mb-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
           <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
             Saved Analyses
           </span>
@@ -224,8 +224,8 @@ export function HistoryPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-          <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-powder-soft)]/70 p-5">
+          <span className="font-mono-tabular text-xs font-medium text-[var(--accent-powder-ink)]">
             Highest Quality Score
           </span>
           <div className="mt-2 flex items-baseline gap-1.5">
@@ -244,8 +244,8 @@ export function HistoryPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-          <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-lavender-soft)]/70 p-5">
+          <span className="font-mono-tabular text-xs font-medium text-[var(--accent-secondary-ink)]">
             Latest ATS Estimate
           </span>
           <div className="mt-2 flex items-baseline gap-1.5">
@@ -264,8 +264,8 @@ export function HistoryPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-          <span className="font-mono-tabular text-xs font-medium text-[var(--text-secondary)]">
+        <div className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--surface-peach-soft)]/75 p-5">
+          <span className="font-mono-tabular text-xs font-medium text-[var(--accent-peach-ink)]">
             Average Job Match
           </span>
           <div className="mt-2 flex items-baseline gap-2">

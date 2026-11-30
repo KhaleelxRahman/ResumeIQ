@@ -471,7 +471,7 @@ export function BuilderPage() {
             mobilePane === 'preview' ? 'hidden xl:grid' : 'block'
           }`}
         >
-          <div className="xl:col-span-4">
+          <div className="xl:col-span-5">
             <SectionSidebar
               activeTarget={activeTarget}
               sections={doc.sections}
@@ -483,7 +483,7 @@ export function BuilderPage() {
             />
           </div>
 
-          <div className="xl:col-span-8">
+          <div className="xl:col-span-7">
             {activeTarget === 'personal' || !activeSection ? (
               <PersonalInfoForm
                 contact={doc.contact}

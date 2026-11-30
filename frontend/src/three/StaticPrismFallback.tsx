@@ -1,264 +1,200 @@
 export function StaticPrismFallback() {
   return (
     <div
-      className="relative flex h-full min-h-[500px] w-full flex-col justify-between overflow-hidden rounded-2xl bg-[#171A18] p-6 text-[#F7F6F1]"
-      aria-label="Resume Intelligence Ecosystem 2D Fallback"
+      className="relative flex h-full min-h-[380px] w-full flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#EBF4FD] via-[#FFFFFF] to-[#F3ECFC] p-4 sm:p-6 lg:min-h-[480px] text-[#30384A]"
+      aria-label="Resume Intelligence Ecosystem Editorial Preview"
     >
-      {/* Top Header Bar */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[11px]">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#C7F36B]" />
-          <span className="font-semibold text-white">RESUMEIQ 3D ECOSYSTEM</span>
-          <span className="sr-only">Calibration Prism · Static SVG</span>
-        </div>
-        <span className="rounded-full border border-[#C7F36B]/30 bg-[#C7F36B]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#C7F36B]">
-          Verified Architecture
+      <div className="flex items-center justify-between border-b border-[#DCE5F2] pb-3 text-[11px]">
+        <span className="font-semibold tracking-tight text-[#30384A]">
+          Resume Intelligence Preview
+        </span>
+        <span className="font-mono-tabular text-[#5342C7]">
+          Sample Illustrative View
         </span>
       </div>
 
-      {/* Main SVG Vector Composition */}
-      <div className="relative my-auto flex items-center justify-center py-4">
+      <div className="relative my-auto flex items-center justify-center py-2 sm:py-4">
         <svg
-          className="h-80 w-full max-w-[440px] drop-shadow-2xl"
+          className="h-64 w-full max-w-[440px] sm:h-80"
           viewBox="0 0 500 400"
           role="img"
-          aria-label="Layered 3D resume document with animated scanning beam, floating ATS score card, and skill badges"
+          aria-label="Layered resume document with refractive prism, interconnected skill nodes, and sample ATS profile"
         >
           <defs>
-            {/* Gradients */}
-            <linearGradient id="pedestalGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#1E2320" />
-              <stop offset="50%" stopColor="#2A322C" />
-              <stop offset="100%" stopColor="#1E2320" />
+            <linearGradient id="studioPedestal" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#DCEBFA" />
+              <stop offset="50%" stopColor="#FFFFFF" />
+              <stop offset="100%" stopColor="#E9E1FA" />
             </linearGradient>
-            <linearGradient id="resumeFaceGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FFFFFF" />
-              <stop offset="100%" stopColor="#F7F5F0" />
+            <linearGradient id="prismFace" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#E9E1FA" stopOpacity="0.92" />
+              <stop offset="50%" stopColor="#DCEBFA" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#FAD9C8" stopOpacity="0.88" />
             </linearGradient>
-            <linearGradient id="sheetUnderGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#EBE8DF" />
-              <stop offset="100%" stopColor="#DFDCD2" />
+            <linearGradient id="beamRibbon" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#7EB2E8" stopOpacity="0" />
+              <stop offset="35%" stopColor="#F2A486" stopOpacity="0.85" />
+              <stop offset="65%" stopColor="#A78BFA" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#7EB2E8" stopOpacity="0" />
             </linearGradient>
-            <linearGradient id="scanBeamGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#315C49" stopOpacity="0" />
-              <stop offset="30%" stopColor="#C7F36B" stopOpacity="0.9" />
-              <stop offset="70%" stopColor="#C7F36B" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#315C49" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="scanGlowGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#C7F36B" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#C7F36B" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="cardGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#242925" />
-              <stop offset="100%" stopColor="#171A18" />
-            </linearGradient>
-            <filter id="shadowGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="12" stdDeviation="16" floodColor="#000000" floodOpacity="0.5" />
-            </filter>
-            <filter id="limeGlow" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
-              <feMerge>
-                <feMergeNode in="blur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
+            <filter id="softPaperShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="10" stdDeviation="14" floodColor="#30384A" floodOpacity="0.12" />
             </filter>
           </defs>
 
-          {/* 1. Pedestal Base */}
-          <ellipse cx="250" cy="355" rx="190" ry="24" fill="#0E1110" opacity="0.6" />
-          <ellipse cx="250" cy="348" rx="175" ry="20" fill="url(#pedestalGrad)" stroke="#315C49" strokeWidth="1" />
-          <ellipse cx="250" cy="345" rx="145" ry="15" fill="#171A18" stroke="#315C49" strokeWidth="0.8" strokeDasharray="4 4" />
-          <ellipse cx="250" cy="342" rx="110" ry="11" fill="none" stroke="#C7F36B" strokeWidth="0.8" opacity="0.7" />
+          {/* Pedestal */}
+          <ellipse cx="250" cy="354" rx="176" ry="20" fill="#DCEBFA" opacity="0.5" />
+          <ellipse cx="250" cy="346" rx="160" ry="16" fill="url(#studioPedestal)" stroke="#C5D2E3" strokeWidth="1.2" />
+          <ellipse cx="250" cy="343" rx="116" ry="11" fill="none" stroke="#A78BFA" strokeWidth="0.9" strokeDasharray="5 4" opacity="0.7" />
 
-          {/* 2. Outer Orbital Rings */}
+          {/* Orbital Gyroscope Rings */}
           <ellipse
             cx="250"
             cy="185"
-            rx="210"
-            ry="75"
+            rx="200"
+            ry="70"
             fill="none"
-            stroke="#315C49"
+            stroke="#8CBCEB"
             strokeWidth="1.2"
-            transform="rotate(-15 250 185)"
-            strokeDasharray="12 4"
-            opacity="0.8"
+            transform="rotate(-14 250 185)"
+            opacity="0.75"
           />
           <ellipse
             cx="250"
-            cy="190"
-            rx="185"
-            ry="60"
+            cy="188"
+            rx="178"
+            ry="58"
             fill="none"
-            stroke="#C7F36B"
-            strokeWidth="1"
-            transform="rotate(18 250 190)"
-            opacity="0.6"
+            stroke="#C4B5FD"
+            strokeWidth="1.1"
+            transform="rotate(17 250 188)"
+            opacity="0.7"
           />
 
-          {/* 3. Layered Paper Sheets (Back Layer 3) */}
+          {/* Connecting Skill Lines */}
+          <g stroke="#9BB4D8" strokeWidth="1" opacity="0.6">
+            <line x1="250" y1="170" x2="96" y2="112" />
+            <line x1="250" y1="170" x2="404" y2="122" />
+            <line x1="250" y1="190" x2="88" y2="225" />
+            <line x1="250" y1="210" x2="408" y2="238" />
+          </g>
+
+          {/* Layered Paper Sheets */}
           <g transform="rotate(4 250 190)">
-            <rect
-              x="166"
-              y="60"
-              width="170"
-              height="240"
-              rx="6"
-              fill="#D6D2C4"
-              stroke="#B8B3A2"
-              strokeWidth="1"
-              opacity="0.8"
-            />
+            <rect x="166" y="58" width="170" height="240" rx="8" fill="#DCEBFA" stroke="#C5D2E3" strokeWidth="1" />
+          </g>
+          <g transform="rotate(-3.5 250 190)">
+            <rect x="160" y="54" width="170" height="240" rx="8" fill="#E9E1FA" stroke="#D1C4F6" strokeWidth="1" />
           </g>
 
-          {/* 4. Layered Paper Sheets (Middle Layer 2) */}
-          <g transform="rotate(-3 250 190)">
-            <rect
-              x="160"
-              y="56"
-              width="170"
-              height="240"
-              rx="6"
-              fill="url(#sheetUnderGrad)"
-              stroke="#CBC7B8"
-              strokeWidth="1"
-              filter="url(#shadowGlow)"
-            />
+          {/* Main Porcelain Paper */}
+          <g filter="url(#softPaperShadow)">
+            <rect x="165" y="48" width="170" height="240" rx="8" fill="#FFFFFF" stroke="#D4DFEE" strokeWidth="1.4" />
+            <rect x="176" y="58" width="102" height="3.5" rx="1.75" fill="#7EB2E8" />
+            <rect x="282" y="58" width="42" height="3.5" rx="1.75" fill="#F2A486" />
+            <text x="176" y="75" fill="#30384A" fontFamily="Manrope, sans-serif" fontSize="11" fontWeight="700">
+              ANANYA SHARMA
+            </text>
+            <text x="176" y="85" fill="#535D73" fontFamily="DM Sans, sans-serif" fontSize="6.5" fontWeight="600">
+              AI &amp; Data Systems Graduate
+            </text>
+            <line x1="176" y1="91" x2="324" y2="91" stroke="#E2E9F2" strokeWidth="1" />
+
+            <text x="176" y="104" fill="#5342C7" fontFamily="Manrope, sans-serif" fontSize="7" fontWeight="700">
+              EXPERIENCE &amp; PROJECTS
+            </text>
+            <rect x="176" y="109" width="138" height="4" rx="2" fill="#30384A" opacity="0.22" />
+            <rect x="176" y="116" width="124" height="4" rx="2" fill="#30384A" opacity="0.16" />
+            <rect x="176" y="123" width="132" height="4" rx="2" fill="#30384A" opacity="0.16" />
+
+            <text x="176" y="139" fill="#5342C7" fontFamily="Manrope, sans-serif" fontSize="7" fontWeight="700">
+              TECHNICAL SKILLS
+            </text>
+            <rect x="176" y="144" width="34" height="9" rx="3" fill="#EBF4FD" stroke="#B9D6F2" strokeWidth="0.6" />
+            <rect x="214" y="144" width="32" height="9" rx="3" fill="#F3EEFC" stroke="#D4C5F9" strokeWidth="0.6" />
+            <rect x="250" y="144" width="34" height="9" rx="3" fill="#FDF1EA" stroke="#F5C4AD" strokeWidth="0.6" />
+            <rect x="288" y="144" width="34" height="9" rx="3" fill="#EBF4FD" stroke="#B9D6F2" strokeWidth="0.6" />
+
+            <text x="176" y="168" fill="#5342C7" fontFamily="Manrope, sans-serif" fontSize="7" fontWeight="700">
+              EDUCATION
+            </text>
+            <rect x="176" y="173" width="126" height="4" rx="2" fill="#30384A" opacity="0.22" />
+            <rect x="176" y="180" width="104" height="4" rx="2" fill="#30384A" opacity="0.16" />
+
+            <rect x="176" y="205" width="148" height="48" rx="6" fill="#F7FAFD" stroke="#E2E9F2" strokeWidth="0.8" />
+            <rect x="184" y="216" width="128" height="4" rx="2" fill="#7EB2E8" />
+            <rect x="184" y="227" width="118" height="4" rx="2" fill="#A78BFA" />
+            <rect x="184" y="238" width="108" height="4" rx="2" fill="#F2A486" />
           </g>
 
-          {/* 5. Main Hero Resume Document (Layer 1) */}
-          <g filter="url(#shadowGlow)">
-            <rect
-              x="165"
-              y="50"
-              width="170"
-              height="240"
-              rx="6"
-              fill="url(#resumeFaceGrad)"
-              stroke="#FFFFFF"
-              strokeWidth="1.5"
-            />
-
-            {/* Document Header Bar */}
-            <rect x="175" y="60" width="150" height="3" rx="1.5" fill="#315C49" />
-            <text x="175" y="75" fill="#171A18" fontFamily="Manrope, sans-serif" fontSize="11" fontWeight="800">
-              ALEX MORGAN
-            </text>
-            <text x="175" y="85" fill="#52564F" fontFamily="DM Sans, sans-serif" fontSize="6.5" fontWeight="600">
-              Staff AI &amp; Distributed Systems Architect
-            </text>
-            <line x1="175" y1="91" x2="325" y2="91" stroke="#E4E2D9" strokeWidth="1" />
-
-            {/* Resume Body Blocks */}
-            <text x="175" y="103" fill="#315C49" fontFamily="Manrope, sans-serif" fontSize="7" fontWeight="700">
-              EXPERIENCE
-            </text>
-            <rect x="175" y="108" width="140" height="4" rx="2" fill="#52564F" opacity="0.3" />
-            <rect x="175" y="115" width="130" height="4" rx="2" fill="#52564F" opacity="0.25" />
-            <rect x="175" y="122" width="135" height="4" rx="2" fill="#52564F" opacity="0.25" />
-
-            <text x="175" y="137" fill="#315C49" fontFamily="Manrope, sans-serif" fontSize="7" fontWeight="700">
-              SKILLS &amp; ARCHITECTURE
-            </text>
-            <rect x="175" y="142" width="36" height="8" rx="4" fill="#315C49" opacity="0.15" />
-            <rect x="215" y="142" width="32" height="8" rx="4" fill="#315C49" opacity="0.15" />
-            <rect x="251" y="142" width="34" height="8" rx="4" fill="#315C49" opacity="0.15" />
-            <rect x="289" y="142" width="36" height="8" rx="4" fill="#315C49" opacity="0.15" />
-
-            <text x="175" y="162" fill="#315C49" fontFamily="Manrope, sans-serif" fontSize="7" fontWeight="700">
-              SYSTEMS PROJECTS
-            </text>
-            <rect x="175" y="167" width="138" height="4" rx="2" fill="#52564F" opacity="0.3" />
-            <rect x="175" y="174" width="128" height="4" rx="2" fill="#52564F" opacity="0.25" />
-            <rect x="175" y="181" width="134" height="4" rx="2" fill="#52564F" opacity="0.25" />
-
-            <text x="175" y="196" fill="#315C49" fontFamily="Manrope, sans-serif" fontSize="7" fontWeight="700">
-              EDUCATION &amp; HONORS
-            </text>
-            <rect x="175" y="201" width="120" height="4" rx="2" fill="#52564F" opacity="0.3" />
-            <rect x="175" y="208" width="105" height="4" rx="2" fill="#52564F" opacity="0.25" />
-
-            {/* Document Watermark Seal */}
-            <circle cx="312" cy="265" r="11" fill="#315C49" fillOpacity="0.1" stroke="#315C49" strokeWidth="0.8" />
-            <text x="312" y="267" textAnchor="middle" fill="#315C49" fontFamily="JetBrains Mono, monospace" fontSize="6" fontWeight="700">
-              ATS
-            </text>
+          {/* Translucent Refractive Prism */}
+          <g transform="translate(152, 86)" filter="url(#softPaperShadow)">
+            <polygon points="0,-24 21,0 0,24 -21,0" fill="url(#prismFace)" stroke="#7B68EE" strokeWidth="1.2" />
+            <line x1="0" y1="-24" x2="0" y2="24" stroke="#FFFFFF" strokeWidth="1" opacity="0.8" />
+            <line x1="-21" y1="0" x2="21" y2="0" stroke="#FFFFFF" strokeWidth="0.8" opacity="0.6" />
           </g>
 
-          {/* 6. Animated Scanning Beam */}
-          <g>
-            <rect x="160" y="152" width="180" height="28" fill="url(#scanGlowGrad)" opacity="0.6" />
-            <rect x="155" y="150" width="190" height="3" rx="1.5" fill="url(#scanBeamGrad)" filter="url(#limeGlow)" />
-            <circle cx="160" cy="151.5" r="2.5" fill="#C7F36B" />
-            <circle cx="340" cy="151.5" r="2.5" fill="#C7F36B" />
-          </g>
+          {/* Scanning Ribbon */}
+          <rect x="155" y="150" width="190" height="3" rx="1.5" fill="url(#beamRibbon)" />
 
-          {/* 7. Floating 3D ATS Score Card (Top-Right) */}
-          <g transform="translate(305, 75)" filter="url(#shadowGlow)">
-            <rect x="0" y="0" width="145" height="95" rx="10" fill="url(#cardGrad)" stroke="#315C49" strokeWidth="1.2" />
-            <rect x="10" y="10" width="80" height="14" rx="7" fill="#315C49" fillOpacity="0.35" />
-            <text x="18" y="20" fill="#C7F36B" fontFamily="JetBrains Mono, monospace" fontSize="7" fontWeight="700">
-              ATS COMPATIBILITY
+          {/* Floating Score Card */}
+          <g transform="translate(306, 76)" filter="url(#softPaperShadow)">
+            <rect x="0" y="0" width="144" height="94" rx="10" fill="#FFFFFF" stroke="#C5D2E3" strokeWidth="1.2" />
+            <text x="12" y="22" fill="#275A8C" fontFamily="JetBrains Mono, monospace" fontSize="7" fontWeight="700">
+              QUALITY &amp; ATS
             </text>
-            <text x="14" y="58" fill="#C7F36B" fontFamily="Manrope, sans-serif" fontSize="32" fontWeight="800">
-              96
+            <text x="12" y="55" fill="#30384A" fontFamily="Manrope, sans-serif" fontSize="29" fontWeight="800">
+              94
             </text>
-            <text x="58" y="52" fill="#A8B5A0" fontFamily="DM Sans, sans-serif" fontSize="12" fontWeight="600">
+            <text x="52" y="50" fill="#647089" fontFamily="Manrope, sans-serif" fontSize="11" fontWeight="600">
               / 100
             </text>
-            <text x="14" y="72" fill="#F7F6F1" fontFamily="DM Sans, sans-serif" fontSize="8" fontWeight="600">
-              Parser Status: 100% Pass
+            <text x="12" y="70" fill="#5342C7" fontFamily="DM Sans, sans-serif" fontSize="7.5" fontWeight="600">
+              Sample Illustrative Metric
             </text>
-            <rect x="14" y="78" width="117" height="4" rx="2" fill="#315C49" />
-            <rect x="14" y="78" width="112" height="4" rx="2" fill="#C7F36B" />
+            <rect x="12" y="78" width="120" height="4" rx="2" fill="#E2E9F2" />
+            <rect x="12" y="78" width="110" height="4" rx="2" fill="#7EB2E8" />
           </g>
 
-          {/* 8. Floating Skill Badges */}
-          {/* Badge 1: Top-Left */}
-          <g transform="translate(45, 100)" filter="url(#shadowGlow)">
-            <rect x="0" y="0" width="125" height="32" rx="16" fill="url(#cardGrad)" stroke="#315C49" strokeWidth="1" />
-            <circle cx="16" cy="16" r="4.5" fill="#C7F36B" />
-            <text x="26" y="15" fill="#F7F6F1" fontFamily="Manrope, sans-serif" fontSize="8" fontWeight="700">
-              Python / AI Core
+          {/* Skill Node Cards */}
+          <g transform="translate(38, 100)" filter="url(#softPaperShadow)">
+            <rect x="0" y="0" width="120" height="34" rx="8" fill="#FFFFFF" stroke="#C5D2E3" strokeWidth="1" />
+            <circle cx="15" cy="17" r="4.5" fill="#7EB2E8" />
+            <text x="25" y="15" fill="#30384A" fontFamily="Manrope, sans-serif" fontSize="8" fontWeight="700">
+              Python &amp; NLP
             </text>
-            <text x="26" y="24" fill="#C7F36B" fontFamily="JetBrains Mono, monospace" fontSize="7" fontWeight="600">
-              Exact Match · 100%
-            </text>
-          </g>
-
-          {/* Badge 2: Mid-Left */}
-          <g transform="translate(55, 205)" filter="url(#shadowGlow)">
-            <rect x="0" y="0" width="120" height="32" rx="16" fill="url(#cardGrad)" stroke="#315C49" strokeWidth="1" />
-            <circle cx="16" cy="16" r="4.5" fill="#A8B5A0" />
-            <text x="26" y="15" fill="#F7F6F1" fontFamily="Manrope, sans-serif" fontSize="8" fontWeight="700">
-              Cloud Architecture
-            </text>
-            <text x="26" y="24" fill="#A8B5A0" fontFamily="JetBrains Mono, monospace" fontSize="7" fontWeight="600">
-              Verified · 96%
+            <text x="25" y="25" fill="#5342C7" fontFamily="JetBrains Mono, monospace" fontSize="6.5" fontWeight="600">
+              Verified Evidence
             </text>
           </g>
 
-          {/* Badge 3: Bottom-Right */}
-          <g transform="translate(320, 220)" filter="url(#shadowGlow)">
-            <rect x="0" y="0" width="125" height="32" rx="16" fill="url(#cardGrad)" stroke="#315C49" strokeWidth="1" />
-            <circle cx="16" cy="16" r="4.5" fill="#C7F36B" />
-            <text x="26" y="15" fill="#F7F6F1" fontFamily="Manrope, sans-serif" fontSize="8" fontWeight="700">
-              Standard Headings
+          <g transform="translate(38, 206)" filter="url(#softPaperShadow)">
+            <rect x="0" y="0" width="120" height="34" rx="8" fill="#FFFFFF" stroke="#C5D2E3" strokeWidth="1" />
+            <circle cx="15" cy="17" r="4.5" fill="#F2A486" />
+            <text x="25" y="15" fill="#30384A" fontFamily="Manrope, sans-serif" fontSize="8" fontWeight="700">
+              Role Alignment
             </text>
-            <text x="26" y="24" fill="#C7F36B" fontFamily="JetBrains Mono, monospace" fontSize="7" fontWeight="600">
-              Deterministic Valid
+            <text x="25" y="25" fill="#9E4322" fontFamily="JetBrains Mono, monospace" fontSize="6.5" fontWeight="600">
+              Weighted Matrix
+            </text>
+          </g>
+
+          <g transform="translate(324, 222)" filter="url(#softPaperShadow)">
+            <rect x="0" y="0" width="126" height="34" rx="8" fill="#FFFFFF" stroke="#C5D2E3" strokeWidth="1" />
+            <circle cx="15" cy="17" r="4.5" fill="#A78BFA" />
+            <text x="25" y="15" fill="#30384A" fontFamily="Manrope, sans-serif" fontSize="8" fontWeight="700">
+              ATS Headings
+            </text>
+            <text x="25" y="25" fill="#5342C7" fontFamily="JetBrains Mono, monospace" fontSize="6.5" fontWeight="600">
+              Linear Hierarchy
             </text>
           </g>
         </svg>
       </div>
 
-      {/* Footer Specification Bar */}
-      <div className="flex flex-wrap items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-[#A8B5A0]">
-        <span>Resume Intelligence Ecosystem · 3D Rig</span>
-        <span className="flex items-center gap-1.5 text-[#C7F36B]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#C7F36B]" />
-          PBR Render Engine
-        </span>
+      <div className="flex flex-wrap items-center justify-between border-t border-[#DCE5F2] pt-3 text-[11px] text-[#4D576E]">
+        <span>Deterministic NLP &amp; ATS Preview</span>
+        <span className="font-mono-tabular font-medium text-[#5342C7]">Accessible Editorial View</span>
       </div>
     </div>
   );

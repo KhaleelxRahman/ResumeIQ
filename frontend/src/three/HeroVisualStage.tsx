@@ -37,7 +37,7 @@ export function HeroVisualStage() {
   return (
     <aside
       aria-label="Visual Calibration Stage"
-      className="flex h-[520px] min-h-[500px] w-full flex-col justify-between overflow-hidden rounded-2xl bg-[#171A18]"
+      className="relative flex h-[380px] min-h-[380px] w-full flex-col justify-between overflow-hidden rounded-3xl border border-[#D4DFEE] bg-gradient-to-br from-[#EBF4FD] via-[#FFFFFF] to-[#F3ECFC] shadow-[0_24px_64px_-24px_rgba(48,56,74,0.16)] sm:h-[440px] lg:h-[500px] lg:min-h-[480px]"
     >
       {allow3D ? (
         <WebGLErrorBoundary fallback={<StaticPrismFallback />}>

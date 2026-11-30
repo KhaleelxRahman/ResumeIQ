@@ -76,7 +76,7 @@ describe('ResumeIQ Phase 4 Frontend Shell', () => {
     expect(
       screen.getByRole('heading', { name: /ATS Compatibility Estimate/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/ACTIVE 3D ECOSYSTEM RIG/i)).toBeInTheDocument();
+    expect(screen.getByText(/Resume Intelligence Preview/i)).toBeInTheDocument();
     expect(await screen.findByText('6 mandatory · 8 preferred')).toBeInTheDocument();
     expect(screen.getByText('Data Analyst')).toBeInTheDocument();
   });
@@ -152,7 +152,7 @@ describe('ResumeIQ Phase 4 Frontend Shell', () => {
     );
 
     const routes: Array<{ path: string; heading: RegExp }> = [
-      { path: '/', heading: /Your next career milestone/i },
+      { path: '/', heading: /Your Resume\./i },
       { path: '/builder', heading: /Student Resume Builder/i },
       { path: '/results/test-id', heading: /Analysis Workspace/i },
       { path: '/history', heading: /Resume Version & Analysis History/i },
@@ -167,7 +167,7 @@ describe('ResumeIQ Phase 4 Frontend Shell', () => {
       );
       expect(await screen.findByRole('heading', { name: entry.heading })).toBeInTheDocument();
       if (entry.path === '/') {
-        expect(screen.getByText(/ACTIVE 3D ECOSYSTEM RIG/i)).toBeInTheDocument();
+        expect(screen.getByText(/Resume Intelligence Preview/i)).toBeInTheDocument();
       }
       cleanup();
     }
@@ -184,7 +184,7 @@ describe('ResumeIQ Phase 4 Frontend Shell', () => {
         <BoomCanvas />
       </WebGLErrorBoundary>,
     );
-    expect(screen.getByText(/Calibration Prism · Static SVG/i)).toBeInTheDocument();
+    expect(screen.getByText(/Resume Intelligence Preview/i)).toBeInTheDocument();
     consoleErr.mockRestore();
   });
 
@@ -213,7 +213,7 @@ describe('ResumeIQ Phase 4 Frontend Shell', () => {
     const { default: HeroPrismCanvas } = await import('../three/HeroPrismCanvas');
     render(<HeroPrismCanvas />);
 
-    const canvas = screen.getByLabelText(/Interactive 3D calibration prism/i);
+    const canvas = screen.getByLabelText(/Interactive 3D resume intelligence ecosystem/i);
     expect(screen.queryByTestId('webgl-context-lost-fallback')).not.toBeInTheDocument();
 
     const lostEvent = new Event('webglcontextlost', { cancelable: true });

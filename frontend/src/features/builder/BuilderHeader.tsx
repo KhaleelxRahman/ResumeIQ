@@ -85,10 +85,10 @@ export function BuilderHeader({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2.5 text-xs text-[var(--text-secondary)]">
-            <span className="font-mono-tabular font-medium uppercase tracking-wider text-[var(--accent-secondary-ink)]">
+            <span className="font-mono-tabular font-semibold text-[var(--accent-powder-ink)]">
               Resume Builder
             </span>
-            <span aria-hidden="true">•</span>
+            <span aria-hidden="true">·</span>
             <span role="status" aria-live="polite" className="inline-flex items-center gap-1.5 font-medium">
               {saveStatus === 'saving' && <span className="text-[var(--accent-secondary-ink)]">Saving changes...</span>}
               {saveStatus === 'saved' && (
@@ -108,10 +108,10 @@ export function BuilderHeader({
             </span>
           </div>
 
-          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Student Resume Builder
           </h1>
-          <p className="mt-1 text-sm text-[var(--text-secondary)]">
+          <p className="mt-1.5 text-sm text-[var(--text-secondary)]">
             Edit structured sections, switch between two ATS-friendly templates, save versions, and export a print-ready PDF.
           </p>
         </div>

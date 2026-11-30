@@ -33,7 +33,6 @@ export function ConfirmDialog({
 
     previousFocusRef.current =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    // Focus the non-destructive Cancel control by default so Enter never triggers deletion accidentally.
     cancelBtnRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -76,7 +75,7 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#07090E]/75 px-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#30384A]/45 px-4 backdrop-blur-xs"
       onClick={() => {
         if (!busy) onCancel();
       }}
@@ -87,10 +86,10 @@ export function ConfirmDialog({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-xl"
+        className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 shadow-xl"
       >
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--status-danger)]/30 bg-[var(--status-danger-bg)] text-[var(--status-danger)]">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--status-danger)]/25 bg-[var(--status-danger-bg)] text-[var(--status-danger)]">
             <AlertTriangle size={18} aria-hidden="true" />
           </div>
           <div>
@@ -109,7 +108,7 @@ export function ConfirmDialog({
             type="button"
             disabled={busy}
             onClick={onCancel}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] disabled:opacity-50"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-4 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -118,7 +117,7 @@ export function ConfirmDialog({
             type="button"
             disabled={busy}
             onClick={() => void onConfirm()}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[var(--status-danger)] px-4 text-xs font-semibold text-white hover:bg-[var(--status-danger-hover)] disabled:opacity-60"
+            className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[var(--status-danger)] px-4 text-xs font-semibold text-white hover:bg-[var(--status-danger-hover)] disabled:opacity-60"
           >
             {busy ? 'Processing...' : confirmLabel}
           </button>

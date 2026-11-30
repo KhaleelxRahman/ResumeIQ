@@ -12,10 +12,21 @@ const FLASK_HOST = process.env.FLASK_HOST || '127.0.0.1';
 const FLASK_PORT = Number(process.env.FLASK_PORT) || 5000;
 
 function resolvePythonBin(): string {
-  return process.env.PYTHON_BIN || 'python3';
+  if (process.env.PYTHON_BIN) {
+    return process.env.PYTHON_BIN;
+  }
+  const venvPython = path.resolve(__dirname, 'backend', '.venv', 'bin', 'python3');
+  if (fs.existsSync(venvPython)) {
+    return venvPython;
+  }
+  return 'python3';
 }
 
 function resolveAlembicCommand(): { cmd: string; prefixArgs: string[] } {
+  const venvAlembic = path.resolve(__dirname, 'backend', '.venv', 'bin', 'alembic');
+  if (fs.existsSync(venvAlembic)) {
+    return { cmd: venvAlembic, prefixArgs: [] };
+  }
   const localAlembic = '/root/.local/bin/alembic';
   if (fs.existsSync(localAlembic)) {
     return { cmd: localAlembic, prefixArgs: [] };
@@ -24,7 +35,8 @@ function resolveAlembicCommand(): { cmd: string; prefixArgs: string[] } {
 }
 
 function resolveGunicornBin(): string | null {
-  const candidates = ['/root/.local/bin/gunicorn', '/usr/local/bin/gunicorn', '/usr/bin/gunicorn'];
+  const venvGunicorn = path.resolve(__dirname, 'backend', '.venv', 'bin', 'gunicorn');
+  const candidates = [venvGunicorn, '/root/.local/bin/gunicorn', '/usr/local/bin/gunicorn', '/usr/bin/gunicorn'];
   for (const candidate of candidates) {
     if (fs.existsSync(candidate)) return candidate;
   }

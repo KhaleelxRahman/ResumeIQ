@@ -36,10 +36,10 @@ export function ResumePaperPreview({ document: doc }: ResumePaperPreviewProps) {
 
   return (
     <section aria-label="Live Resume Document Preview" className="space-y-3">
-      <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5">
+      <div className="no-print flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5">
         <div className="flex items-center gap-2 font-mono-tabular text-xs text-[var(--text-secondary)]">
-          <span>LIVE DOCUMENT PREVIEW</span>
-          <span aria-hidden="true">•</span>
+          <span className="font-semibold text-[var(--accent-powder-ink)]">Live Document Preview</span>
+          <span aria-hidden="true">·</span>
           <span className="text-[var(--text-primary)]">
             {isAcademic ? 'Academic Editorial' : 'Swiss Technical'}
           </span>
@@ -48,7 +48,7 @@ export function ResumePaperPreview({ document: doc }: ResumePaperPreviewProps) {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-secondary)]"
         >
           <Printer size={14} aria-hidden="true" />
           <span>Print View</span>

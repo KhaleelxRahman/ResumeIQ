@@ -1,39 +1,54 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --bg-canvas: #F7F6F1;
+  /* Core Light Studio Neutrals (Powder White, Soft Slate Graphite) */
+  --bg-canvas: #F7FAFD;
   --bg-surface: #FFFFFF;
-  --bg-elevated: #E8E6DE;
-  --bg-charcoal: #171A18;
-  --bg-charcoal-card: #242925;
+  --bg-elevated: #EEF4FB;
   --bg-paper: #FFFFFF;
 
-  --border-hairline: #E4E2D9;
-  --border-strong: #C8C5BA;
+  /* Atmospheric Brand Surfaces */
+  --surface-powder: #DCEBFA;
+  --surface-powder-soft: #EBF4FD;
+  --surface-lavender: #E9E1FA;
+  --surface-lavender-soft: #F3EEFC;
+  --surface-peach: #FAD9C8;
+  --surface-peach-soft: #FDF1EA;
 
-  --text-primary: #171A18;
-  --text-secondary: #52564F;
-  --text-muted: #85877F;
-  --text-on-dark: #F7F6F1;
+  /* Structural Borders */
+  --border-hairline: #E2E9F2;
+  --border-strong: #C5D2E3;
 
-  --accent-primary: #315C49;
-  --accent-primary-hover: #234234;
-  --accent-primary-ink: #A8B5A0;
-  --accent-lime: #C7F36B;
-  --accent-lime-hover: #B4E252;
-  --accent-sage: #A8B5A0;
+  /* WCAG AA Ink Hierarchy (Deep Graphite & Accessible Accents) */
+  --text-primary: #30384A;
+  --text-secondary: #4D576E;
+  --text-muted: #647089;
+  --text-on-dark: #FFFFFF;
 
-  --status-success: #315C49;
-  --status-success-bg: rgba(49, 92, 73, 0.1);
-  --status-warning: #D97706;
-  --status-warning-bg: rgba(217, 119, 6, 0.1);
-  --status-danger: #DC2626;
-  --status-danger-bg: rgba(220, 38, 38, 0.1);
-  --status-info: #2563EB;
-  --status-info-bg: rgba(37, 99, 235, 0.1);
+  /* Primary & Secondary Action Tokens */
+  --accent-primary: #30384A;
+  --accent-primary-hover: #212735;
+  --accent-primary-ink: #30384A;
 
-  --font-display: 'Instrument Serif', Georgia, serif;
+  --accent-secondary: #6C5CE7;
+  --accent-secondary-ink: #5342C7;
+  --accent-powder-ink: #275A8C;
+  --accent-peach-ink: #9E4322;
+
+  /* Semantic Status Tokens (Light Studio Accessible) */
+  --status-success: #166534;
+  --status-success-bg: #ECFDF3;
+  --status-warning: #9A3412;
+  --status-warning-bg: #FFF7ED;
+  --status-danger: #B91C1C;
+  --status-danger-hover: #991B1B;
+  --status-danger-bg: #FEF2F2;
+  --status-info: #1D4ED8;
+  --status-info-bg: #EFF6FF;
+
+  /* Deliberate Editorial Typography */
+  --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 }

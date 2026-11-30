@@ -19,6 +19,10 @@
     text-wrap: balance;
   }
 
+  .font-body {
+    font-family: var(--font-body);
+  }
+
   .font-mono-tabular {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
@@ -46,6 +50,20 @@
 
 .skip-link:focus {
   top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {

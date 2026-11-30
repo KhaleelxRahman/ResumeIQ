@@ -42,10 +42,10 @@ export function SectionSidebar({
   return (
     <aside
       aria-label="Resume Sections Navigation"
-      className="no-print space-y-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
+      className="no-print space-y-4 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
     >
       <div>
-        <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+        <h2 className="text-xs font-semibold text-[var(--accent-powder-ink)]">
           Resume Sections
         </h2>
         <p className="mt-1 text-xs text-[var(--text-secondary)]">
@@ -57,9 +57,9 @@ export function SectionSidebar({
         <button
           type="button"
           onClick={() => onSelectTarget('personal')}
-          className={`flex min-h-[42px] w-full items-center gap-2 rounded-lg border px-3 py-2 text-left text-xs font-medium transition-colors ${
+          className={`flex min-h-[42px] w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-colors ${
             activeTarget === 'personal'
-              ? 'border-[var(--accent-primary)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+              ? 'border-[var(--accent-secondary)] bg-[var(--surface-powder-soft)] text-[var(--text-primary)]'
               : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
           }`}
         >
@@ -72,16 +72,16 @@ export function SectionSidebar({
           return (
             <div
               key={sec.id}
-              className={`flex items-center gap-1 rounded-lg border p-1 transition-colors ${
+              className={`flex items-center gap-1 rounded-xl border p-1 transition-colors ${
                 isSelected
-                  ? 'border-[var(--accent-primary)] bg-[var(--bg-elevated)]'
+                  ? 'border-[var(--accent-secondary)] bg-[var(--surface-powder-soft)]'
                   : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)]'
               }`}
             >
               <button
                 type="button"
                 onClick={() => onSelectTarget(sec.id)}
-                className="min-h-[38px] min-w-0 flex-1 truncate px-2 text-left text-xs font-medium text-[var(--text-primary)]"
+                className="min-h-[38px] min-w-0 flex-1 px-2 py-1 text-left text-[11px] font-medium leading-tight text-[var(--text-primary)] break-words"
                 title={sec.heading || sec.type}
               >
                 {sec.heading || sec.type}
@@ -94,27 +94,27 @@ export function SectionSidebar({
                     disabled={idx === 0}
                     aria-label={`Move ${sec.heading} up`}
                     onClick={() => onMoveSection(idx, -1)}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-30"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-30"
                   >
-                    <ArrowUp size={13} aria-hidden="true" />
+                    <ArrowUp size={12} aria-hidden="true" />
                   </button>
                   <button
                     type="button"
                     disabled={idx === sections.length - 1}
                     aria-label={`Move ${sec.heading} down`}
                     onClick={() => onMoveSection(idx, 1)}
-                    className="inline-flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-30"
+                    className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-30"
                   >
-                    <ArrowDown size={13} aria-hidden="true" />
+                    <ArrowDown size={12} aria-hidden="true" />
                   </button>
                   {sections.length > 1 && (
                     <button
                       type="button"
                       aria-label={`Remove ${sec.heading} section`}
                       onClick={() => onRemoveSection(sec.id)}
-                      className="inline-flex h-7 w-7 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--status-danger-bg)] hover:text-[var(--status-danger)]"
+                      className="inline-flex h-6 w-6 items-center justify-center rounded text-[var(--text-secondary)] hover:bg-[var(--status-danger-bg)] hover:text-[var(--status-danger)]"
                     >
-                      <Trash2 size={13} aria-hidden="true" />
+                      <Trash2 size={12} aria-hidden="true" />
                     </button>
                   )}
                 </div>

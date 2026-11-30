@@ -127,13 +127,13 @@ export function AnalyzePage() {
   return (
     <div className="mx-auto max-w-[1320px] px-4 py-10 sm:px-6">
       <div className="mb-6 border-b border-[var(--border-hairline)] pb-5">
-        <span className="font-mono-tabular text-xs font-medium tracking-wide text-[var(--accent-secondary-ink)]">
+        <span className="font-mono-tabular text-xs font-semibold text-[var(--accent-powder-ink)]">
           Upload &amp; Parse Studio
         </span>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+        <h1 className="mt-1.5 font-display text-3xl font-medium tracking-tight text-[var(--text-primary)] sm:text-4xl">
           Upload, Extract &amp; Verify Resume Structure
         </h1>
-        <p className="mt-1 text-sm text-[var(--text-secondary)]">
+        <p className="mt-1.5 max-w-[68ch] font-body text-sm text-[var(--text-secondary)]">
           Upload a PDF or DOCX resume to inspect extracted sections, layout warnings, and masked contact flags before editing or analysis.
         </p>
       </div>
@@ -180,9 +180,9 @@ export function AnalyzePage() {
 
           <section
             aria-label="Workspace Resumes"
-            className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+            className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
           >
-            <h2 className="mb-3 text-sm font-semibold">Workspace Resumes</h2>
+            <h2 className="mb-3 text-sm font-semibold text-[var(--text-primary)]">Workspace Resumes</h2>
             <ul className="space-y-2">
               {resumes.map((item) => {
                 const selected = activeResume?.id === item.id;
@@ -191,9 +191,9 @@ export function AnalyzePage() {
                     <button
                       type="button"
                       onClick={() => void handleSelectResume(item.id)}
-                      className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                      className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors ${
                         selected
-                          ? 'border-[var(--accent-primary)] bg-[var(--bg-elevated)]'
+                          ? 'border-[var(--accent-secondary)] bg-[var(--surface-powder-soft)]'
                           : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)]'
                       }`}
                     >
@@ -203,7 +203,7 @@ export function AnalyzePage() {
                           <span className="truncate">{item.title}</span>
                         </div>
                         <div className="mt-0.5 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
-                          {item.source_type.toUpperCase()} • {item.word_count} words
+                          {item.source_type.toUpperCase()} · {item.word_count} words
                         </div>
                       </div>
                       <span className="shrink-0 font-mono-tabular text-xs font-semibold text-[var(--accent-secondary-ink)]">
@@ -219,18 +219,13 @@ export function AnalyzePage() {
             </ul>
           </section>
 
-          <section className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
-            <h2 className="mb-2 text-sm font-semibold">Supported Target Roles</h2>
-            <div className="flex flex-wrap gap-2">
-              {roles.map((r) => (
-                <span
-                  key={r.id}
-                  className="rounded border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono-tabular text-[11px] text-[var(--text-secondary)]"
-                >
-                  {r.title}
-                </span>
-              ))}
-            </div>
+          <section className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5">
+            <h2 className="mb-2 text-sm font-semibold text-[var(--text-primary)]">Supported Target Roles</h2>
+            <p className="text-xs leading-relaxed text-[var(--text-secondary)]">
+              {roles.length > 0
+                ? roles.map((r) => r.title).join(' · ')
+                : 'Loading SkillOrbit target role catalog...'}
+            </p>
           </section>
         </div>
 

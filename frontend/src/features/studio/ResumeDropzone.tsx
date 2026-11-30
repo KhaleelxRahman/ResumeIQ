@@ -133,16 +133,16 @@ export function ResumeDropzone({ disabled = false, onUploaded }: Props) {
   return (
     <section
       aria-label="Resume Upload Dropzone"
-      className="rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+      className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold">Upload your resume</h2>
+          <h2 className="text-base font-semibold text-[var(--text-primary)]">Upload your resume</h2>
           <p className="text-xs text-[var(--text-secondary)]">
             Upload your resume in PDF or DOCX format. Original files are removed right after extraction.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] font-medium text-[var(--accent-secondary-ink)]">
+        <span className="inline-flex items-center gap-1.5 font-mono-tabular text-[11px] font-medium text-[var(--accent-powder-ink)]">
           <ShieldCheck size={14} aria-hidden="true" />
           <span>Privacy-first parsing</span>
         </span>
@@ -160,7 +160,7 @@ export function ResumeDropzone({ disabled = false, onUploaded }: Props) {
           disabled={disabled || uploading}
           onChange={(e) => setCustomTitle(e.target.value)}
           placeholder="Defaults to uploaded filename"
-          className="w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+          className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
         />
       </div>
 
@@ -182,10 +182,10 @@ export function ResumeDropzone({ disabled = false, onUploaded }: Props) {
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={`flex min-h-[168px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
+        className={`flex min-h-[176px] cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
           dragging
-            ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]/10'
-            : 'border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:border-[var(--accent-secondary)]'
+            ? 'border-[var(--accent-secondary)] bg-[var(--surface-lavender-soft)]'
+            : 'border-[var(--border-strong)] bg-gradient-to-b from-[var(--bg-canvas)] to-[var(--surface-powder-soft)]/50 hover:border-[var(--accent-secondary)]'
         } ${disabled || uploading ? 'cursor-not-allowed opacity-70' : ''}`}
       >
         <input
@@ -204,14 +204,16 @@ export function ResumeDropzone({ disabled = false, onUploaded }: Props) {
 
         {uploading ? (
           <div className="flex flex-col items-center gap-2" role="status" aria-live="polite">
-            <Loader2 size={28} className="animate-spin text-[var(--accent-primary)]" aria-hidden="true" />
-            <p className="text-sm font-medium">Reading resume text and organizing sections...</p>
+            <Loader2 size={28} className="animate-spin text-[var(--accent-secondary-ink)]" aria-hidden="true" />
+            <p className="text-sm font-medium text-[var(--text-primary)]">Reading resume text and organizing sections...</p>
             <p className="text-xs text-[var(--text-secondary)]">Your file will be cleared automatically once extraction finishes</p>
           </div>
         ) : (
           <div className="flex flex-col items-center gap-2.5">
-            <FileUp size={26} className="text-[var(--accent-secondary-ink)]" aria-hidden="true" />
-            <span className="inline-flex min-h-[38px] items-center rounded-lg bg-[var(--accent-primary)] px-4 text-xs font-semibold text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--surface-lavender-soft)] text-[var(--accent-secondary-ink)]">
+              <FileUp size={22} aria-hidden="true" />
+            </div>
+            <span className="inline-flex min-h-[38px] items-center rounded-xl bg-[var(--accent-primary)] px-4 text-xs font-semibold text-white">
               Choose file
             </span>
             <p className="text-xs text-[var(--text-secondary)]">

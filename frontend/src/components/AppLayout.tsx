@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Menu, ShieldCheck, X } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
 
 const NAV_ITEMS = [
@@ -15,23 +15,31 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col bg-[#F7F6F1] text-[#171A18] selection:bg-[#315C49] selection:text-[#C7F36B]">
+      <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[var(--surface-lavender)] selection:text-[var(--text-primary)]">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
 
-        <header className="sticky top-0 z-50 border-b border-[#E4E2D9] bg-[#F7F6F1]/90 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-8 px-4 py-4 sm:px-6">
+        <header className="sticky top-0 z-50 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/92 backdrop-blur-md">
+          <div className="mx-auto flex max-w-[1320px] items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
             <Link
               to="/"
-              className="font-display group flex items-center gap-2.5 shrink-0 whitespace-nowrap text-2xl font-normal tracking-tight text-[#171A18]"
+              className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xl font-semibold tracking-tight text-[var(--text-primary)]"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#315C49] text-[#C7F36B] shadow-sm">
-                <Sparkles size={16} aria-hidden="true" />
-              </span>
-              <span className="font-display">ResumeIQ</span>
-              <span className="rounded-full border border-[#315C49]/30 bg-[#315C49]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#315C49]">
-                v2.1
+              <svg
+                width="26"
+                height="26"
+                viewBox="0 0 28 28"
+                fill="none"
+                aria-hidden="true"
+                className="shrink-0 transition-transform duration-200 group-hover:scale-105"
+              >
+                <rect x="2" y="2" width="24" height="24" rx="7" fill="#DCEBFA" stroke="#C5D2E3" strokeWidth="1.2" />
+                <polygon points="14,6 21,18 7,18" fill="#E9E1FA" stroke="#5342C7" strokeWidth="1.3" strokeLinejoin="round" />
+                <circle cx="14" cy="14" r="2.2" fill="#30384A" />
+              </svg>
+              <span className="font-display text-2xl font-medium tracking-tight text-[var(--text-primary)]">
+                ResumeIQ
               </span>
             </Link>
 
@@ -41,10 +49,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `whitespace-nowrap shrink-0 text-sm font-medium transition-all ${
+                    `shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'text-[#171A18] font-bold underline decoration-[#315C49] decoration-2 underline-offset-8'
-                        : 'text-[#52564F] hover:text-[#171A18]'
+                        ? 'border-b-2 border-[var(--accent-secondary)] font-semibold text-[var(--text-primary)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`
                   }
                 >
@@ -56,10 +64,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
             <div className="flex shrink-0 items-center gap-3">
               <Link
                 to="/analyze"
-                className="hidden min-h-[44px] items-center gap-2 whitespace-nowrap shrink-0 rounded-xl bg-[#315C49] px-5 text-xs font-semibold text-[#F7F6F1] shadow-md transition-all hover:bg-[#234234] hover:scale-[1.02] md:inline-flex"
+                className="hidden min-h-[42px] shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-[var(--accent-primary)] px-4 text-xs font-semibold text-white shadow-xs transition-all hover:bg-[var(--accent-primary-hover)] md:inline-flex"
               >
-                <Sparkles size={14} aria-hidden="true" />
-                <span>Open Studio</span>
+                <span>Analyze Resume</span>
+                <ArrowRight size={14} aria-hidden="true" />
               </Link>
 
               <button
@@ -67,7 +75,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#C8C5BA] bg-white text-[#171A18] md:hidden"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] md:hidden"
               >
                 {mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
               </button>
@@ -77,15 +85,21 @@ export function AppLayout({ children }: { children: ReactNode }) {
           {mobileOpen && (
             <nav
               aria-label="Mobile Navigation"
-              className="border-t border-[#E4E2D9] bg-white px-4 py-5 shadow-lg md:hidden"
+              className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-4 shadow-lg md:hidden"
             >
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1.5">
                 {NAV_ITEMS.map((item) => (
                   <NavLink
                     key={item.to}
                     to={item.to}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium text-[#171A18] transition-colors hover:bg-[#F7F6F1]"
+                    className={({ isActive }) =>
+                      `flex min-h-[44px] items-center rounded-xl px-4 text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-[var(--surface-powder-soft)] font-semibold text-[var(--text-primary)]'
+                          : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'
+                      }`
+                    }
                   >
                     {item.label}
                   </NavLink>
@@ -93,10 +107,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 <Link
                   to="/analyze"
                   onClick={() => setMobileOpen(false)}
-                  className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[#315C49] px-4 text-sm font-semibold text-white shadow-md"
+                  className="mt-2 flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-[var(--accent-primary)] px-4 text-sm font-semibold text-white"
                 >
-                  <Sparkles size={14} aria-hidden="true" />
-                  <span>Open Studio</span>
+                  <span>Analyze Resume</span>
+                  <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
             </nav>
@@ -107,22 +121,20 @@ export function AppLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
 
-        <footer className="border-t border-[#E4E2D9] bg-white">
-          <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-4 py-8 text-xs text-[#52564F] sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <div className="flex items-center gap-3">
-              <ShieldCheck size={18} className="shrink-0 text-[#315C49]" aria-hidden="true" />
+        <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+          <div className="mx-auto flex max-w-[1320px] flex-col gap-4 px-4 py-7 text-xs text-[var(--text-secondary)] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex items-start gap-2.5 sm:items-center">
+              <ShieldCheck size={17} className="mt-0.5 shrink-0 text-[var(--accent-secondary-ink)] sm:mt-0" aria-hidden="true" />
               <span>
-                Free-first student career intelligence platform. ATS compatibility is an independent deterministic simulation estimate.
+                ResumeIQ · Free-first student resume builder and deterministic career intelligence. ATS scores are explainable estimates, never employer guarantees.
               </span>
             </div>
-            <div className="flex items-center gap-4 font-mono">
-              <span className="flex items-center gap-1.5 text-[#315C49] font-semibold">
-                <span className="h-2 w-2 rounded-full bg-[#315C49] animate-pulse" />
-                System Nominal
-              </span>
-              <span>·</span>
-              <span>ResumeIQ v2.1 Engine</span>
-            </div>
+            <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-5 font-medium text-[var(--text-secondary)]">
+              <Link to="/analyze" className="hover:text-[var(--text-primary)]">Studio</Link>
+              <Link to="/builder" className="hover:text-[var(--text-primary)]">Builder</Link>
+              <Link to="/history" className="hover:text-[var(--text-primary)]">History</Link>
+              <Link to="/about" className="hover:text-[var(--text-primary)]">Methodology</Link>
+            </nav>
           </div>
         </footer>
       </div>

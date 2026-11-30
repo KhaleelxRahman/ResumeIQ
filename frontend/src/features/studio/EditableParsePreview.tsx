@@ -123,29 +123,32 @@ export function EditableParsePreview({ resume, onUpdated, onDeleted }: Props) {
   return (
     <section
       aria-label="Editable Parse Preview"
-      className="space-y-5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
+      className="space-y-5 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 font-mono-tabular text-[11px] font-medium text-[var(--accent-secondary-ink)]">
             <span>Parse Preview · {resume.source_type.toUpperCase()}</span>
             {resume.version.structured_payload.user_edited && (
-              <span className="rounded bg-[var(--status-success-bg)] px-2 py-0.5 text-[var(--status-success)]">
-                VERIFIED BY USER
-              </span>
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-semibold text-[var(--status-success)]">
+                  Verified by user
+                </span>
+              </>
             )}
           </div>
-          <h2 className="mt-1 text-lg font-semibold">{resume.title}</h2>
+          <h2 className="mt-1 text-lg font-semibold text-[var(--text-primary)]">{resume.title}</h2>
           <p className="text-xs text-[var(--text-secondary)]">
             {resume.version.word_count} extracted words
-            {resume.version.file_name ? ` • File: ${resume.version.file_name}` : ''}
-            {extractedLinksCount > 0 ? ` • ${extractedLinksCount} PDF/DOCX hyperlink(s)` : ''}
+            {resume.version.file_name ? ` · File: ${resume.version.file_name}` : ''}
+            {extractedLinksCount > 0 ? ` · ${extractedLinksCount} PDF/DOCX hyperlink(s)` : ''}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1.5 text-right">
-            <div className="font-mono-tabular text-[10px] text-[var(--text-secondary)]">CONFIDENCE</div>
+          <div className="rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-powder-soft)] px-3 py-1.5 text-right">
+            <div className="font-mono-tabular text-[10px] font-medium text-[var(--text-secondary)]">Confidence</div>
             <div className="flex items-baseline justify-end gap-1.5">
               <span
                 className={`font-mono-tabular text-sm font-bold ${
@@ -218,10 +221,10 @@ export function EditableParsePreview({ resume, onUpdated, onDeleted }: Props) {
         </div>
       )}
 
-      <div className="grid gap-3 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 sm:grid-cols-2">
+      <div className="grid gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-4 sm:grid-cols-2">
         <div>
-          <div className="mb-1.5 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
-            EXTRACTED CONTACT SIGNALS (MASKED)
+          <div className="mb-1.5 font-mono-tabular text-[11px] font-semibold text-[var(--accent-powder-ink)]">
+            Extracted Contact Signals (Masked)
           </div>
           <ul className="space-y-1 text-xs text-[var(--text-secondary)]">
             <li>Email: {resume.version.masked_contact.email ?? 'Not detected'}</li>
@@ -245,8 +248,8 @@ export function EditableParsePreview({ resume, onUpdated, onDeleted }: Props) {
           </ul>
           {signalEntries.length > 0 && (
             <div className="mt-3 border-t border-[var(--border-hairline)] pt-2">
-              <div className="mb-1 font-mono-tabular text-[10px] text-[var(--text-secondary)]">
-                CALIBRATED EXTRACTION SIGNALS
+              <div className="mb-1 font-mono-tabular text-[10px] font-semibold text-[var(--text-secondary)]">
+                Calibrated Extraction Signals
               </div>
               <div className="grid grid-cols-2 gap-x-3 gap-y-0.5 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
                 {signalEntries.map(([key, val]) => (
@@ -262,17 +265,19 @@ export function EditableParsePreview({ resume, onUpdated, onDeleted }: Props) {
           )}
         </div>
         <div>
-          <div className="mb-1.5 font-mono-tabular text-[11px] text-[var(--text-secondary)]">
-            DETECTED CANONICAL SKILLS ({detectedSkills.length})
+          <div className="mb-1.5 font-mono-tabular text-[11px] font-semibold text-[var(--accent-secondary-ink)]">
+            Detected Canonical Skills ({detectedSkills.length})
           </div>
           {detectedSkills.length > 0 ? (
-            <div className="flex flex-wrap gap-1.5">
-              {detectedSkills.map((sk) => (
-                <span
-                  key={sk}
-                  className="rounded border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono-tabular text-[11px] text-[var(--text-primary)]"
-                >
-                  {sk}
+            <div className="flex flex-wrap items-baseline gap-y-1 text-xs leading-relaxed text-[var(--text-primary)]">
+              {detectedSkills.map((skill, idx) => (
+                <span key={skill} className="inline-flex items-baseline">
+                  <span>{skill}</span>
+                  {idx < detectedSkills.length - 1 && (
+                    <span aria-hidden="true" className="px-1.5 text-[var(--text-tertiary)]">
+                      ·
+                    </span>
+                  )}
                 </span>
               ))}
             </div>
