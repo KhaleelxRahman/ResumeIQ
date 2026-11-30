@@ -144,8 +144,13 @@ def test_hidden_text_contradictory_cgpa_typos_and_assistant_api(client, tmp_path
 
 
 def test_real_reference_resume_validation_when_present(client):
-    ref_pdf = Path("/app/applet/public/assets/aistudio/Khaleel_Rahman_ATS_Resume_f852917c.pdf")
-    if not ref_pdf.exists():
+    repo_root = Path(__file__).resolve().parents[2]
+    candidate_paths = [
+        repo_root / "public" / "assets" / "aistudio" / "Khaleel_Rahman_ATS_Resume_f852917c.pdf",
+        Path("/app/applet/public/assets/aistudio/Khaleel_Rahman_ATS_Resume_f852917c.pdf"),
+    ]
+    ref_pdf = next((p for p in candidate_paths if p.exists()), None)
+    if not ref_pdf:
         pytest.skip("Authorized reference PDF not present in this checkout.")
 
     headers = _create_workspace_headers(client)

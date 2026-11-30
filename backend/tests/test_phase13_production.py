@@ -26,6 +26,7 @@ def test_normalize_database_url_and_postgres_engine_config():
 
 def test_production_cors_never_falls_back_to_localhost(monkeypatch):
     monkeypatch.setenv("FLASK_ENV", "production")
+    monkeypatch.setenv("DATABASE_URL", "postgresql+psycopg://user:pass@ep-demo.neon.tech/neondb?sslmode=require")
     monkeypatch.setenv("CORS_ORIGINS", "*")
     monkeypatch.delenv("FRONTEND_URL", raising=False)
     cfg = AppConfig()
@@ -77,3 +78,17 @@ def test_production_https_hsts_cookies_and_liveness_probe():
         assert "Path=/api" in session_cookie
     finally:
         prod_app.config["DB_ENGINE"].dispose()
+
+
+def test_production_fails_startup_without_postgres_database_url(monkeypatch):
+    import pytest
+    monkeypatch.setenv("FLASK_ENV", "production")
+    monkeypatch.delenv("TESTING", raising=False)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    with pytest.raises(ValueError, match="DATABASE_URL is missing or points to SQLite"):
+        create_app({"TESTING": False})
+
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///./resumeiq_dev.db")
+    with pytest.raises(ValueError, match="DATABASE_URL is missing or points to SQLite"):
+        create_app({"TESTING": False})
+

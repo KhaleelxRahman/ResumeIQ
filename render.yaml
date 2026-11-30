@@ -18,7 +18,7 @@ services:
       - key: SESSION_COOKIE_SECURE
         value: "true"
       - key: SESSION_COOKIE_SAMESITE
-        value: None
+        value: "None"
       - key: AUTO_SEED_CORE
         value: "true"
       - key: ENABLE_HF_EMBEDDINGS
