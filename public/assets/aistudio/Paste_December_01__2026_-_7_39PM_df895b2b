@@ -1,0 +1,1241 @@
+# MASTER EXECUTION PROMPT: RESUMEIQ — FINAL SKILLORBIT CAPSTONE DOCUMENTATION & SUBMISSION PACKAGE
+
+## 1. YOUR ROLE
+
+Act as a Senior Software Architect, Technical Documentation Engineer, Academic Project Report Writer, QA Auditor, DevOps Engineer and Software Release Auditor.
+
+Your responsibility is to inspect the existing ResumeIQ project and produce a complete, professional, technically accurate and submission-ready SkillOrbit AI Capstone documentation package.
+
+You must work with the existing application.
+
+**This is a documentation, verification and packaging task — NOT an application redevelopment task.**
+
+You must not unnecessarily modify, replace, refactor or rebuild the application.
+
+---
+
+# 2. PROJECT IDENTITY
+
+**Project Name:** ResumeIQ
+
+**Official Project Title:** Smart Resume Analyzer with AI-Based Feedback
+
+**Program:** SkillOrbit AI Capstone
+
+**Submission Deadline:** 28 December 2026
+
+**Development Mode:** Individual Project
+
+**Canonical GitHub Repository:**
+https://github.com/KhaleelxRahman/ResumeIQ
+
+**Production Frontend:**
+https://resume-iq-xi-two.vercel.app/
+
+**Production Backend:**
+https://resumeiq-kcnz.onrender.com/
+
+**Backend Health Endpoint:**
+https://resumeiq-kcnz.onrender.com/api/health
+
+**Official SkillOrbit Submission Form:**
+https://forms.gle/KzjqMPLCy8LZ5jPT9
+
+Use these URLs as supplied. Verify availability where possible.
+
+Do not invent student registration numbers, mentor names, college certificates, signatures, submission IDs or other personal/academic details.
+
+Use clearly marked placeholders wherever information has not been supplied.
+
+---
+
+# 3. PRIMARY OBJECTIVE
+
+Create a complete academic and technical documentation package for ResumeIQ that can be submitted to SkillOrbit and evaluated by college or program evaluators.
+
+The package must demonstrate:
+
+- Understanding of the real-world problem.
+- Clear project objectives and scope.
+- Correct technical architecture.
+- Actual implementation of the five mandatory modules.
+- Resume parsing and analysis methodology.
+- Actual scoring and ATS matching logic.
+- Smart feedback methodology.
+- Database design and relationships.
+- Frontend and backend implementation.
+- Security and privacy considerations.
+- Testing methodology and available evidence.
+- Production deployment architecture.
+- Practical usage instructions.
+- Source code availability.
+- Project limitations and future enhancements.
+
+**The actual repository source code is the authority for implementation claims.**
+
+**The official SkillOrbit PDF is the authority for mandatory project requirements.**
+
+Existing Markdown documentation is supporting material and may contain outdated information. Reconcile it against the actual implementation.
+
+---
+
+# 4. FIRST: INSPECT THE COMPLETE PROJECT
+
+Before writing documentation, inspect the complete canonical repository.
+
+Inspect at minimum:
+
+### Root files
+- README.md
+- .gitignore
+- package.json, if present
+- package-lock.json, if present
+- requirements.txt or equivalent dependency files
+- configuration files
+- environment templates
+- deployment configuration
+
+### Backend
+- backend application entry points
+- Flask application factory
+- API routes and blueprints
+- service modules
+- parsing implementation
+- scoring implementation
+- ATS matching implementation
+- feedback implementation
+- report generation implementation
+- SQLAlchemy models
+- Pydantic schemas
+- configuration and security code
+- workspace/token implementation
+- error handling
+- database initialization
+
+### Database
+- all Alembic migrations
+- migration configuration
+- actual model relationships
+- indexes and constraints
+- database-specific configuration
+- SQLite development/testing setup
+- Neon PostgreSQL production configuration
+
+### Frontend
+- React application structure
+- pages and routing
+- components
+- API client
+- types and DTOs
+- state management
+- Resume Builder implementation
+- templates
+- dashboard
+- analysis/results screens
+- upload interface
+- responsive design and accessibility features
+
+### Tests
+- backend pytest tests
+- frontend Vitest tests
+- browser/E2E tests, if present
+- test configuration
+- fixtures and sample data
+- CI workflows, if present
+
+### Existing documentation
+- markdown/
+- docs/
+- README.md
+- project reports
+- API documentation
+- architecture documentation
+- known limitations
+- test plans
+
+### Official requirements
+Inspect the official SkillOrbit AI Capstone PDF if it is available in the workspace.
+
+Extract the mandatory modules, expected workflow, deliverables, evaluation criteria and limitations.
+
+If the official PDF is unavailable, explicitly report that limitation. Do not pretend to have inspected it.
+
+---
+
+# 5. CRITICAL ACCURACY AND SAFETY RULES
+
+These rules are mandatory.
+
+1. Never invent functionality, APIs, database entities, relationships, metrics, screenshots, tests or results.
+2. Verify every implementation claim against source code.
+3. Do not copy outdated documentation as implementation truth.
+4. Distinguish clearly between:
+   - Implemented and verified
+   - Implemented but not independently verified
+   - Previously reported but not re-executed
+   - Planned or future enhancement
+5. Never describe a planned feature as completed.
+6. Do not claim guaranteed ATS passage, interviews, placements or employment.
+7. Never expose production credentials, API keys, tokens or passwords.
+8. Preserve the canonical Python Flask backend and React frontend.
+9. Do not introduce Docker, FastAPI, a replacement Node backend or unnecessary technologies.
+10. Do not modify application source code.
+11. Do not delete existing application features.
+12. Do not commit, push, merge or publish changes.
+13. Do not modify production services or production databases.
+14. Do not fabricate academic certificates, signatures, acknowledgements or institutional approvals.
+15. Do not invent test execution results.
+16. Do not claim that a production feature is verified merely because its route exists.
+17. Do not include private student resumes or user data in the submission package.
+18. Use professional academic English throughout.
+
+If a fact cannot be verified, label it clearly instead of guessing.
+
+---
+
+# 6. OFFICIAL SKILLORBIT MODULES
+
+The documentation must explain all five mandatory modules.
+
+## Module 1: Resume Upload and Parsing
+
+Document the actual implementation of:
+
+- PDF upload
+- DOCX upload
+- File validation
+- File size restrictions
+- Text extraction
+- Parsing and normalization
+- Resume information storage
+- Error handling
+- Unsupported/scanned document handling, if implemented
+
+Verify actual parsing libraries and behavior.
+
+Do not claim OCR if OCR is not implemented.
+
+## Module 2: Resume Score Analyzer
+
+Document the actual resume score out of 100.
+
+Explain the six weighted Resume Quality categories.
+
+Verify from the scoring implementation:
+
+- Exact category names
+- Exact weights
+- Scoring rules
+- Input fields
+- Validation behavior
+- Score calculation
+- Normalization
+- Missing information handling
+
+Include a mathematical formula and a worked example only if they accurately reflect the actual implementation.
+
+Do not invent weights.
+
+Explain the distinction between Resume Quality Score and ATS Compatibility Estimate.
+
+## Module 3: ATS Keyword Checker
+
+Document role-based ATS compatibility analysis.
+
+The four mandatory roles are:
+
+1. Data Analyst
+2. Web Developer
+3. AI Engineer
+4. Cloud Engineer
+
+Explain the actual:
+
+- Role selection mechanism
+- Required skills and keywords
+- Skill normalization
+- Matching logic
+- Missing skills identification
+- Role-based comparison
+- ATS compatibility estimate
+- Limitations of deterministic matching
+
+Verify whether the application uses exact, normalized, token-based or other matching logic.
+
+Do not claim integration with commercial ATS platforms unless verified.
+
+Do not describe the estimate as a real employer ATS score.
+
+## Module 4: Smart Feedback System
+
+Explain the actual recommendation system.
+
+Cover only implemented behavior, such as:
+
+- Resume completeness suggestions
+- Formatting improvements
+- Missing skills
+- Technical projects
+- Certifications
+- Internship and experience suggestions
+- Role-specific improvements
+
+Verify whether feedback is rule-based, deterministic, model-assisted or generated using another method.
+
+If Hugging Face embeddings or LLM functionality is disabled, document that accurately.
+
+Do not claim generative AI functionality merely because the product title contains AI.
+
+## Module 5: Dashboard and Report Generation
+
+Document actual implementation of:
+
+- Resume score display
+- ATS compatibility estimate
+- Missing skills
+- Recommendations
+- Analysis results
+- Dashboard
+- Resume history
+- Report export or download
+
+Verify which report formats are actually available.
+
+Do not claim PDF analysis-report generation if only Resume Builder PDF export exists.
+
+Clearly distinguish an analysis report from an exported resume.
+
+---
+
+# 7. ADDITIONAL FEATURE: RESUME BUILDER
+
+Document Resume Builder as an additional product feature, not as a replacement for any mandatory module.
+
+Verify and explain:
+
+- Swiss Technical template
+- Academic Editorial template
+- Personal information editing
+- Resume sections
+- Section ordering
+- Optional sections
+- Validation
+- Autosave
+- Versioning
+- Resume recovery
+- Parsed resume integration
+- Preview
+- PDF export
+- Mobile behavior
+
+Clearly identify any functionality that is incomplete or not independently verified.
+
+---
+
+# 8. REQUIRED DOCUMENTATION FILES
+
+Create the following five files inside the canonical repository's docs/ directory.
+
+## FILE 1: docs/FINAL_PROJECT_DOCUMENTATION.md
+
+This is the main academic and technical project report.
+
+It must contain the following chapters.
+
+### Preliminary pages
+1. Cover Page
+2. Certificate Placeholder
+3. Declaration Placeholder
+4. Acknowledgement Placeholder
+5. Abstract
+6. Table of Contents
+7. List of Figures
+8. List of Tables
+9. Abbreviations
+
+Use placeholders for:
+- Student name
+- Roll number
+- College name
+- Department
+- Academic year
+- Mentor/guide name
+- Certificate signature
+- Date
+
+Do not fabricate an issued certificate or institutional approval.
+
+### Main chapters
+
+**Chapter 1 — Introduction**
+- Background
+- Resume screening challenges
+- Motivation
+- Industry relevance
+
+**Chapter 2 — Problem Statement**
+- Existing resume evaluation challenges
+- Skill mismatch
+- ATS keyword challenges
+- Need for structured feedback
+
+**Chapter 3 — Objectives and Scope**
+- Primary objectives
+- Secondary objectives
+- Scope
+- Out-of-scope features
+
+**Chapter 4 — Literature and Existing System**
+- Traditional resume screening
+- Keyword matching
+- Existing approaches
+- Proposed system advantages
+- Limitations of automated evaluation
+
+Do not invent research references.
+
+**Chapter 5 — Hardware and Software Requirements**
+- Minimum hardware requirements
+- Development environment
+- Operating system
+- Frontend dependencies
+- Backend dependencies
+- Database
+- Deployment platforms
+
+Separate actual development requirements from recommended minimum requirements.
+
+**Chapter 6 — Technology Stack and Justification**
+
+Verify the latest actual stack.
+
+Expected documented technologies may include:
+
+Frontend:
+- React 18.3
+- TypeScript 5.7
+- Vite 8
+- Tailwind CSS v4
+- React Router v7
+
+Backend:
+- Python
+- Flask 3.1+
+- SQLAlchemy 2
+- Alembic
+- Pydantic v2
+- Gunicorn
+
+Parsing and reporting:
+- PyMuPDF
+- python-docx
+- ReportLab
+
+Database:
+- Neon PostgreSQL in production
+- SQLite for local development/testing
+
+Deployment:
+- Vercel
+- Render
+- Neon PostgreSQL
+
+Only include versions and dependencies confirmed by actual project files.
+
+For each major technology, explain why it is used.
+
+**Chapter 7 — System Architecture**
+
+Include:
+- High-level architecture
+- Frontend architecture
+- Backend architecture
+- Database architecture
+- Deployment architecture
+- Component responsibilities
+
+**Chapter 8 — System Workflow and Data Flow**
+
+Explain the complete user journey.
+
+**Chapter 9 — Database Design**
+
+Include:
+- Actual database entities
+- Table descriptions
+- Primary keys
+- Foreign keys
+- Relationships
+- Constraints
+- Indexes
+- Migration history
+
+Create an ER diagram derived from actual SQLAlchemy models and Alembic migrations.
+
+**Chapter 10 — Mandatory Module Implementation**
+
+Provide separate detailed sections for all five mandatory SkillOrbit modules.
+
+**Chapter 11 — Resume Builder**
+
+Explain the additional Builder feature, templates and workflow.
+
+**Chapter 12 — Resume Parsing Methodology**
+
+Explain the actual PDF/DOCX extraction and validation pipeline.
+
+**Chapter 13 — Resume Quality Scoring Methodology**
+
+Document all six actual weighted categories and exact calculation.
+
+Include a worked example only if it uses verified weights and calculation rules.
+
+**Chapter 14 — ATS Compatibility Estimation**
+
+Explain actual role-based skill matching, normalization, missing skills and limitations.
+
+**Chapter 15 — Smart Feedback Generation**
+
+Explain the implemented recommendation logic.
+
+**Chapter 16 — Frontend Design and User Interface**
+
+Document:
+- Pages
+- Routes
+- Components
+- API integration
+- Responsive behavior
+- Accessibility
+- Loading and error states
+
+**Chapter 17 — Backend Architecture and API Design**
+
+Document actual API endpoints.
+
+For every endpoint, include:
+- HTTP method
+- Actual route
+- Purpose
+- Request body or parameters
+- Response structure
+- Validation and error behavior
+
+Do not invent endpoints.
+
+**Chapter 18 — Security and Privacy**
+
+Verify and document:
+- Workspace isolation
+- Workspace token generation
+- Token storage/hashing
+- File validation
+- Upload restrictions
+- File handling
+- Database security
+- CORS
+- Environment variables
+- Error handling
+- Data retention and deletion
+- Privacy limitations
+
+Do not claim encryption, authentication, authorization, automatic purging or deletion guarantees without source-code evidence.
+
+**Chapter 19 — Testing and Quality Assurance**
+
+Document actual:
+- Backend test framework
+- Frontend test framework
+- Type checking
+- Production build
+- E2E tests
+- Test coverage, only if measured
+- Known testing gaps
+
+**Chapter 20 — Deployment**
+
+Explain:
+- Vercel frontend
+- Render Flask backend
+- Neon PostgreSQL
+- Environment configuration
+- Production request flow
+- Health checks
+
+Use placeholders for secrets.
+
+**Chapter 21 — Screenshots**
+
+Use clearly marked placeholders for actual screenshots.
+
+Include suggested screenshot locations:
+1. Landing page
+2. Resume upload
+3. Role selection
+4. Resume analysis
+5. Resume quality score
+6. ATS results
+7. Smart feedback
+8. Dashboard/history
+9. Resume Builder
+10. PDF export
+
+Do not create fake screenshots or claim that placeholders are real screenshots.
+
+**Chapter 22 — Limitations**
+
+Document genuine limitations.
+
+**Chapter 23 — Future Enhancements**
+
+Clearly separate planned enhancements from existing functionality.
+
+**Chapter 24 — Conclusion**
+
+Summarize the actual project and outcomes without unsupported claims.
+
+**Chapter 25 — References**
+
+Include:
+- Official SkillOrbit brief
+- Official technology documentation
+- Actual libraries used
+- Relevant verified technical references
+
+Use valid URLs and access dates where appropriate.
+
+---
+
+## FILE 2: docs/USER_GUIDE.md
+
+Create a student-friendly user guide.
+
+Explain step by step:
+
+1. Opening ResumeIQ
+2. Uploading a PDF resume
+3. Uploading a DOCX resume
+4. File size and format requirements
+5. Selecting a target job role
+6. Starting analysis
+7. Understanding the Resume Quality Score
+8. Understanding ATS Compatibility Estimate
+9. Identifying missing skills
+10. Understanding smart recommendations
+11. Using the dashboard
+12. Reviewing resume history
+13. Opening Resume Builder
+14. Selecting a template
+15. Editing sections
+16. Reordering sections
+17. Saving and recovering work
+18. Exporting the resume PDF
+19. Understanding errors and troubleshooting
+20. Privacy and safe usage
+
+Use actual UI labels and workflows from the frontend.
+
+Avoid implementation-heavy terminology.
+
+---
+
+## FILE 3: docs/TESTING_AND_VERIFICATION.md
+
+Document testing evidence carefully.
+
+Previously reported results as of 1 December 2026:
+
+- Backend pytest: 61 passed
+- Frontend Vitest: 25 passed
+- TypeScript checks: passed
+- Frontend production build: passed
+
+These are historical reports unless you can independently reproduce them in the current workspace.
+
+If tests can be executed safely, execute them and record:
+- Exact command
+- Environment
+- Date/time
+- Actual result
+- Pass/fail count
+- Any failures
+
+If the environment does not support execution, explicitly label the results as previously reported or unverified.
+
+Include:
+- Test strategy
+- Backend unit tests
+- Frontend component tests
+- Integration tests
+- E2E tests, if available
+- Build validation
+- Type checking
+- API verification
+- Database verification
+- Production health checks
+- CORS checks
+- Known gaps
+
+Never fabricate a test run.
+
+---
+
+## FILE 4: docs/DEPLOYMENT_GUIDE.md
+
+Create a practical deployment guide for the actual architecture.
+
+### Vercel
+- Frontend project configuration
+- Root directory
+- Build command
+- Output directory
+- Frontend environment variables
+- Deployment verification
+
+### Render
+- Backend root directory
+- Build command
+- Start command
+- Python version
+- Backend environment variables
+- Health check
+- Deployment logs
+- Troubleshooting
+
+### Neon
+- PostgreSQL setup
+- Connection string placeholder
+- SSL requirements
+- Database migration process
+- Connection verification
+
+### Environment variable documentation
+
+Inspect actual configuration and create a table containing:
+
+| Variable | Purpose | Required | Example |
+|---|---|---|---|
+
+Use safe placeholders only.
+
+Never expose actual credentials.
+
+### Troubleshooting
+
+Cover:
+- CORS errors
+- Frontend/backend URL mismatch
+- Database connection failure
+- Missing environment variables
+- PDF/DOCX parsing errors
+- Upload limit errors
+- Deployment build failures
+- Backend cold starts, if applicable
+
+Only document behavior supported by the actual architecture.
+
+---
+
+## FILE 5: docs/DOCUMENTATION_COMPLETION_REPORT.md
+
+This must be the final audit report.
+
+Include:
+
+1. Files created
+2. Existing files inspected
+3. Official requirements reviewed
+4. Modules covered
+5. Diagrams created
+6. Source-code verification
+7. API verification
+8. Database verification
+9. Scoring and ATS verification
+10. Security review
+11. Testing evidence
+12. Production verification
+13. Markdown link validation
+14. Secret scanning
+15. Application source-code change audit
+16. Git status and commit/push status
+17. Unresolved discrepancies
+18. Remaining submission tasks
+
+For each verification, use one of:
+
+- PASS
+- PARTIAL
+- FAIL
+- NOT VERIFIED
+
+Explain the evidence supporting each result.
+
+Do not report overall PASS if any mandatory deliverable is missing.
+
+---
+
+# 9. PROFESSIONAL DIAGRAMS — MANDATORY
+
+Use Mermaid diagrams in FINAL_PROJECT_DOCUMENTATION.md wherever appropriate.
+
+Create at least these diagrams.
+
+### Diagram 1: System Architecture
+
+Show the actual architecture:
+
+Student/User
+→ React Frontend
+→ Flask REST API
+→ Actual backend services
+→ SQLAlchemy
+→ Neon PostgreSQL / SQLite where applicable
+
+Show Vercel and Render deployment boundaries.
+
+Do not invent external AI providers or services.
+
+### Diagram 2: Complete Application Flowchart
+
+Show the verified workflow:
+
+Resume upload
+→ File validation
+→ PDF/DOCX extraction
+→ Resume analysis
+→ Resume quality scoring
+→ Role-based ATS matching
+→ Feedback generation
+→ Results/dashboard
+
+Show actual error paths where implemented.
+
+### Diagram 3: Database ER Diagram
+
+Derive it from real SQLAlchemy models and migrations.
+
+Show actual table names, primary keys, foreign keys and relationships.
+
+Never use an old database design if it conflicts with current migrations.
+
+### Diagram 4: Data Flow Diagram
+
+Show:
+- User inputs
+- Frontend requests
+- Backend processing
+- Database operations
+- Result responses
+
+### Diagram 5: UML Use Case Diagram
+
+Show the student interacting with:
+- Resume upload
+- Resume analysis
+- Role selection
+- ATS results
+- Feedback
+- Dashboard
+- Resume Builder
+
+### Diagram 6: Resume Analysis Sequence Diagram
+
+Show the actual request sequence between frontend, backend, parsing services, scoring services, ATS services and database.
+
+### Diagram 7: Deployment Architecture
+
+Show:
+- Vercel
+- Render
+- Neon PostgreSQL
+- Browser/client
+- Actual network/API relationships
+
+### Diagram quality rules
+
+- Use accurate labels.
+- Include captions and figure numbers.
+- Explain each diagram in the surrounding text.
+- Ensure Mermaid syntax is valid.
+- Avoid overly complicated diagrams.
+- Keep all diagrams consistent with source code.
+- Do not use illustrative architecture as proof of implementation.
+
+---
+
+# 10. SOURCE CODE SUBMISSION PACKAGE — MANDATORY
+
+Prepare the actual canonical ResumeIQ source code as a separate submission deliverable.
+
+Create:
+
+1. ResumeIQ_Source_Code.zip
+2. SOURCE_CODE_INVENTORY.md
+
+The ZIP should include relevant project source files, including:
+
+- frontend/
+- backend/
+- Alembic migrations
+- tests/
+- safe configuration templates
+- package/dependency manifests
+- relevant project documentation
+- required project configuration
+
+Inspect the repository and decide the exact safe inclusion list.
+
+### EXCLUDE
+
+Never package:
+
+- .git/
+- node_modules/
+- .venv/
+- venv/
+- __pycache__/
+- .pytest_cache/
+- frontend/dist/
+- build outputs
+- temporary files
+- local uploaded resumes
+- user-generated personal data
+- local SQLite databases containing user data
+- real .env files
+- API keys
+- passwords
+- database credentials
+- private keys
+- certificates containing secrets
+- logs containing personal information
+- caches and unnecessary dependencies
+
+Include safe `.env.example` templates containing placeholders only.
+
+Do not replace, rewrite, simplify or regenerate application source code.
+
+### Source Code Inventory
+
+Create SOURCE_CODE_INVENTORY.md describing:
+
+- Main project folders
+- Frontend responsibilities
+- Backend responsibilities
+- Database migrations
+- Tests
+- Configuration templates
+- Documentation
+- Build and run instructions
+- Excluded sensitive/generated files
+
+### ZIP Verification
+
+After creating the ZIP:
+
+1. Confirm the file exists.
+2. Confirm it can be opened.
+3. Inspect its contents.
+4. Verify frontend and backend source are present.
+5. Verify Alembic migrations and tests are included.
+6. Check for .env files and secrets.
+7. Check for local databases and user data.
+8. Check for node_modules, virtual environments and build artifacts.
+9. Confirm the ZIP corresponds to the inspected canonical repository.
+10. Record exact file size and path.
+
+If safe packaging cannot be completed, report the reason. Do not fabricate a ZIP.
+
+---
+
+# 11. PDF AND ACADEMIC PRESENTATION
+
+In addition to Markdown, generate a polished academic PDF version of the main project documentation.
+
+Expected output:
+
+docs/FINAL_PROJECT_DOCUMENTATION.pdf
+
+Requirements:
+
+- Professional academic cover page
+- Table of contents
+- Numbered chapters
+- Header and footer
+- Page numbers
+- Consistent fonts and spacing
+- Figure numbers and captions
+- Tables with readable formatting
+- Diagrams rendered correctly
+- References
+- Screenshot placeholders
+- Certificate and declaration placeholders
+
+Do not create fake signatures, certificates, screenshots or institutional approvals.
+
+If PDF export is unavailable, report that limitation and preserve the complete Markdown source.
+
+If you can create the PDF, verify:
+- It opens successfully.
+- Text is readable.
+- Diagrams are visible.
+- Tables are not cut off.
+- Page numbers are correct.
+- No blank or corrupted pages exist.
+
+---
+
+# 12. README UPDATE
+
+Inspect the existing README.md.
+
+If appropriate, add a concise documentation section linking to:
+
+- Final Project Documentation
+- User Guide
+- Testing and Verification
+- Deployment Guide
+- Documentation Completion Report
+
+Preserve existing project information.
+
+Do not rewrite the entire README unnecessarily.
+
+Do not change unrelated README sections.
+
+---
+
+# 13. SOURCE AND TEST VERIFICATION
+
+Verify exact implementation details before writing them.
+
+### Resume scoring
+Find the actual scoring service/function and identify the six categories and weights.
+
+### ATS matching
+Find the actual role definitions, required skills, matching logic and calculation.
+
+### Feedback
+Find the actual recommendation generation code.
+
+### API
+Extract routes from the actual Flask application and blueprints.
+
+### Database
+Compare SQLAlchemy models against all Alembic migrations.
+
+### Security
+Inspect workspace token handling, hashing, upload validation, CORS, configuration, data retention and deletion behavior.
+
+### Builder
+Inspect actual frontend components, API methods and backend support.
+
+### Testing
+Inspect test files and execute tests only where safe and supported.
+
+### Deployment
+Inspect Vercel and Render configuration and environment variable handling.
+
+### Production
+If network access is available, check the supplied production frontend and backend health endpoint.
+
+Do not modify production.
+
+---
+
+# 14. FINAL QUALITY AUDIT
+
+After generating the documentation and source package, perform all checks.
+
+### Documentation checks
+- All five requested Markdown documents exist.
+- Main academic document has all required chapters.
+- User guide covers actual workflows.
+- Testing document distinguishes historical from newly executed results.
+- Deployment guide uses placeholders.
+- Completion report contains evidence.
+
+### Diagram checks
+- System architecture diagram exists.
+- Application flowchart exists.
+- Database ER diagram exists.
+- Data flow diagram exists.
+- UML use case diagram exists.
+- Sequence diagram exists.
+- Deployment diagram exists.
+- Mermaid syntax is valid.
+
+### Accuracy checks
+- Five official modules are covered.
+- Resume Builder is additional.
+- Scoring weights match implementation.
+- ATS methodology matches implementation.
+- API routes match actual code.
+- ER diagram matches actual database models.
+- Security claims match source.
+- Production URLs are correct.
+- Test claims are evidence-based.
+
+### File checks
+- Relative Markdown links work.
+- Code blocks are correctly formatted.
+- No broken references.
+- No fake screenshots.
+- No fabricated certificates.
+- No real secrets.
+- ZIP is valid.
+- PDF is valid if generated.
+
+### Application safety checks
+- No application source code modifications.
+- No database modifications.
+- No production configuration changes.
+- No Git commit.
+- No Git push.
+
+If any application source file changes accidentally, stop and report the exact files. Do not silently keep or commit those changes.
+
+---
+
+# 15. FINAL OUTPUT DIRECTORY
+
+The final expected structure is:
+
+ResumeIQ/
+│
+├── docs/
+│   ├── FINAL_PROJECT_DOCUMENTATION.md
+│   ├── FINAL_PROJECT_DOCUMENTATION.pdf
+│   ├── USER_GUIDE.md
+│   ├── TESTING_AND_VERIFICATION.md
+│   ├── DEPLOYMENT_GUIDE.md
+│   └── DOCUMENTATION_COMPLETION_REPORT.md
+│
+├── SOURCE_CODE_INVENTORY.md
+│
+└── [separate submission package]
+    └── ResumeIQ_Source_Code.zip
+
+Do not place the ZIP inside itself or recursively include generated submission artifacts in the source package.
+
+Keep the repository organized.
+
+---
+
+# 16. FINAL RESPONSE FORMAT
+
+When all work is complete, return a detailed report using this structure:
+
+## A. Executive Summary
+State whether the documentation package is complete.
+
+## B. Created Files
+For each file, report:
+- Exact path
+- Purpose
+- Status
+- Size, if available
+
+## C. Diagrams
+List every diagram created and where it appears.
+
+## D. Source Code Package
+Report:
+- ZIP path
+- ZIP size
+- Included folders
+- Excluded sensitive/generated files
+- ZIP integrity check
+- Secret scan result
+
+## E. Technical Verification
+
+Report results for:
+- Five mandatory modules
+- Resume Builder
+- Scoring methodology
+- ATS methodology
+- API routes
+- Database models and migrations
+- Security
+- Testing
+- Deployment
+
+## F. Quality Audit
+
+| Verification | Status | Evidence / Notes |
+|---|---|---|
+| Required documents | PASS/PARTIAL/FAIL | |
+| Academic report | PASS/PARTIAL/FAIL | |
+| Mermaid diagrams | PASS/PARTIAL/FAIL | |
+| API accuracy | PASS/PARTIAL/FAIL | |
+| Database accuracy | PASS/PARTIAL/FAIL | |
+| Scoring accuracy | PASS/PARTIAL/FAIL | |
+| ATS accuracy | PASS/PARTIAL/FAIL | |
+| Testing evidence | PASS/PARTIAL/FAIL | |
+| PDF integrity | PASS/PARTIAL/FAIL | |
+| Source ZIP integrity | PASS/PARTIAL/FAIL | |
+| Secret scan | PASS/PARTIAL/FAIL | |
+| Relative links | PASS/PARTIAL/FAIL | |
+| Application source unchanged | PASS/PARTIAL/FAIL | |
+| No Git commit/push | PASS/PARTIAL/FAIL | |
+
+## G. Unresolved Issues
+
+List anything that could not be verified.
+
+## H. Remaining SkillOrbit Submission Work
+
+Identify remaining items such as:
+- Actual screenshots
+- Student details
+- PPT presentation
+- Demo video
+- Certificate, when officially issued
+- Google Drive folder
+- Anyone-with-the-link viewing permission
+- Official Google Form submission
+
+Do not mark a deliverable complete just because a placeholder exists.
+
+## I. Final Verdict
+
+Choose one:
+
+- **PASS — Documentation and packaging complete**
+- **PARTIAL — Some deliverables or verification remain**
+- **FAIL — Mandatory deliverables are missing or inaccurate**
+
+Explain the verdict.
+
+---
+
+# 17. FINAL EXECUTION INSTRUCTIONS
+
+Work in a controlled sequence:
+
+1. Inspect the official SkillOrbit PDF.
+2. Inspect the complete canonical repository.
+3. Build an implementation fact sheet.
+4. Verify all five mandatory modules.
+5. Verify scoring, ATS and feedback logic.
+6. Verify API routes and database relationships.
+7. Verify security and testing evidence.
+8. Create the Mermaid diagrams.
+9. Write all five documentation files.
+10. Generate the academic PDF.
+11. Prepare the source code ZIP and inventory.
+12. Update README links only if appropriate.
+13. Run all available documentation and packaging checks.
+14. Produce the final completion report.
+
+Do not stop after merely writing a plan.
+
+Create the actual files and verify them wherever the environment allows.
+
+If an operation is unsupported, explain the limitation and continue with the remaining deliverables.
+
+**FINAL PRIORITY: Accuracy > Completeness > Professional presentation.**
+
+The final result must be suitable for a real academic capstone submission, not merely a generic AI-generated project report.
+
+Do not commit or push. Wait for explicit authorization.

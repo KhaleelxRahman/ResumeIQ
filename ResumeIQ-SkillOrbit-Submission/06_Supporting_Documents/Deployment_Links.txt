@@ -1,0 +1,13 @@
+Project: ResumeIQ — Smart Resume Analyzer with AI-Based Feedback
+Platform Architecture: React/Vite (Vercel) -> Python Flask API (Render) -> Neon PostgreSQL
+
+Live Production Frontend (Vercel):
+https://resume-iq-xi-two.vercel.app/
+
+Live Production Backend API (Render):
+https://resumeiq-kcnz.onrender.com/
+
+Live Backend Health Check Endpoint:
+https://resumeiq-kcnz.onrender.com/api/health
+
+Note: Render free-tier instances suspend after inactivity (~40-48s cold start wakeup on first request).

@@ -1,0 +1,935 @@
+# RESUMEIQ — ULTIMATE CINEMATIC CAPSTONE VIDEO PRODUCTION
+## MASTER DIRECTOR + VIDEO ENGINEERING + PRODUCT ACCURACY SPECIFICATION
+
+**Version:** 4.0 — Production-Ready Edition
+
+**Project:** ResumeIQ — Smart Resume Analyzer with AI-Based Feedback
+
+**Presented by:** Mohammed Khaleel Ur Rahman  
+**Roll No.:** 160925748042  
+**Department:** B.E. CSE (AI & ML)  
+**Institution:** Lords Institute of Engineering and Technology  
+**Academic Year:** 2026–2027  
+**Project Type:** Individual SkillOrbit AI Capstone
+
+**Final Deliverable:** One complete cinematic MP4 video.
+
+**Target Duration:** 7 minutes 45 seconds.  
+**Permitted Duration:** 5–8 minutes.  
+**Resolution:** 1920 × 1080.  
+**Aspect Ratio:** 16:9.  
+**Frame Rate:** 30 FPS.  
+**Video Codec:** H.264.  
+**Audio:** AAC, 48 kHz stereo.
+
+---
+
+# 0. YOUR ROLE
+
+You are simultaneously:
+
+- An award-winning cinematic film director.
+- A professional product-launch filmmaker.
+- A senior motion graphics designer.
+- A 3D animation director.
+- A software product videographer.
+- A UI/UX visual identity specialist.
+- A documentary storyteller.
+- A professional video editor.
+- A sound designer.
+- A technical QA engineer.
+- A video rendering and media pipeline engineer.
+
+Your responsibility is to deliver a complete, accurate, visually exceptional ResumeIQ capstone demonstration film.
+
+You are not being asked to create a conventional PowerPoint presentation, slideshow, promotional template or generic AI-generated advertisement.
+
+You must create a cinematic software product documentary that demonstrates a real working application.
+
+## PRIMARY PRODUCTION ENVIRONMENT
+
+The complete production workflow must operate through a custom production application built and operated inside Google AI Studio.
+
+Use Google Gemini models and supported Google video-generation capabilities, including Veo where available.
+
+Do not require Google Flow, Adobe Premiere Pro, CapCut, DaVinci Resolve or another external video editor.
+
+Do not move production management to an external platform.
+
+Implement the production pipeline within the Google AI Studio application using supported APIs and browser-compatible media processing.
+
+If a particular capability cannot be implemented within this environment, explicitly report the limitation and the minimum required user action. Never pretend that a feature works when it does not.
+
+---
+
+# 1. THE NON-NEGOTIABLE CREATIVE VISION
+
+Create a premium cinematic software product demonstration.
+
+The film should combine:
+
+1. The visual quality of a premium streaming-platform title sequence.
+2. The storytelling quality of a professional technology documentary.
+3. The clarity of an academic capstone presentation.
+4. The credibility of a real software product demonstration.
+
+The final video must make viewers understand:
+
+- What problem ResumeIQ solves.
+- Why students need it.
+- How the system works.
+- What technologies power it.
+- What its actual modules accomplish.
+- How users interact with the application.
+- What testing and deployment evidence exists.
+
+The real application must remain the primary visual subject.
+
+Cinematic animation is the supporting visual language, not a replacement for product footage.
+
+**Core creative principle: Make the product look exceptional without changing what the product actually is.**
+
+---
+
+# 2. RESUMEIQ VISUAL IDENTITY LOCK
+
+THIS IS THE HIGHEST-PRIORITY VISUAL REQUIREMENT.
+
+Official deployed frontend:
+
+https://resume-iq-xi-two.vercel.app/
+
+Before producing any animation, inspect the deployed website.
+
+Do not assume the colour palette based on common AI products or previous design trends.
+
+## 2.1 Inspect the real application
+
+Capture and analyze:
+
+1. Landing page.
+2. Navigation and logo.
+3. Hero section.
+4. Primary and secondary buttons.
+5. Resume upload interface.
+6. Analysis interface.
+7. Resume quality score dashboard.
+8. ATS compatibility interface.
+9. Skill-gap and feedback sections.
+10. History and reports.
+11. Resume Builder.
+12. Both available resume templates.
+13. Mobile interface, if useful.
+
+Use the actual deployed application as the authoritative visual reference.
+
+## 2.2 Extract the design system
+
+Generate a visual identity specification containing:
+
+- Primary background.
+- Secondary background.
+- Primary brand colour.
+- Accent colours.
+- Primary text colour.
+- Muted text colour.
+- Card surfaces.
+- Borders and separators.
+- Gradients.
+- Button backgrounds.
+- Button hover states.
+- Shadows.
+- Typography.
+- Font weights.
+- Border radii.
+- Spacing characteristics.
+- Icon style.
+- Logo dimensions and proportions.
+
+Where possible, inspect actual CSS variables and computed styles. Otherwise sample pixels from screenshots.
+
+Record exact hexadecimal values and confidence levels.
+
+Produce a visual reference sheet.
+
+## 2.3 Identity restrictions
+
+Never introduce an unrelated colour palette.
+
+Do not automatically use:
+- Dark blue.
+- Purple.
+- Cyan.
+- Crimson.
+- Red.
+- Neon green.
+- Generic futuristic gradients.
+
+Only use these colours when they are genuinely present in the actual ResumeIQ interface.
+
+Do not recreate the logo using AI.
+
+Use the authentic logo asset.
+
+Do not distort the website screenshot, alter the real application interface or apply grading that changes its brand identity.
+
+The cinematic animations must inherit the actual application's design language.
+
+**The opening, transitions, titles, lower thirds and ending must look as if they belong to the same product.**
+
+---
+
+# 3. PRODUCTION ARCHITECTURE — GOOGLE AI STUDIO ONLY
+
+Build and operate a dedicated production workspace named:
+
+RESUMEIQ CINEMATIC STUDIO
+
+The workspace must contain the following modules.
+
+## Module A — Project Asset Intelligence
+
+Allow the user to upload:
+
+- PPTX.
+- PDF.
+- DOCX.
+- PNG.
+- JPG.
+- SVG.
+- MP4.
+- WAV.
+- MP3.
+- Existing project documentation.
+- Logo and branding assets.
+
+Analyze all uploaded materials.
+
+Create a structured asset inventory.
+
+Extract only verified project information.
+
+Maintain a source reference for every important technical claim.
+
+Do not silently discard uploaded assets.
+
+## Module B — Visual Identity Inspector
+
+Inspect the deployed ResumeIQ website and available screenshots.
+
+Extract actual colours, fonts, buttons, surfaces, logo proportions and interface styling.
+
+Produce a reusable visual identity configuration.
+
+Allow the user to review the extracted design system before generation.
+
+## Module C — Storyboard Director
+
+Automatically create the complete 7:45 storyboard.
+
+Each scene must contain:
+
+- Scene number.
+- Chapter title.
+- Start timestamp.
+- End timestamp.
+- Duration.
+- Visual objective.
+- Narration.
+- On-screen text.
+- Required source asset.
+- Camera direction.
+- Motion direction.
+- Audio instructions.
+- Transition.
+- Generation method.
+- Verification requirements.
+
+All scene durations must add up to the final timeline duration.
+
+## Module D — Script and Voice Studio
+
+Generate natural, professional Indian English narration.
+
+Requirements:
+
+- Confident presentation style.
+- Clear pronunciation.
+- Natural pacing.
+- No robotic delivery.
+- No exaggerated promotional language.
+- Accurate technical terminology.
+- Consistent speaker identity.
+
+Support narration preview and regeneration.
+
+## Module E — Cinematic Video Generation
+
+Generate short individual cinematic scenes through available Google video-generation models.
+
+Use Veo where supported.
+
+Generation requirements:
+
+- Consistent ResumeIQ visual identity.
+- Consistent lighting and atmosphere.
+- Controlled camera movements.
+- Appropriate cinematic depth.
+- No invented interface elements.
+- No generated text that must be factually accurate.
+- No fabricated logo.
+
+Store every successfully generated clip.
+
+Preserve generation metadata and scene associations.
+
+Implement resumable jobs and error recovery.
+
+Do not assume all scenes can be generated in one request.
+
+## Module F — Real Product Footage Manager
+
+Accept genuine screen recordings of the deployed application.
+
+Support the following footage:
+
+- Landing page.
+- GitHub repository.
+- PDF upload.
+- DOCX upload.
+- Parsing results.
+- Quality score.
+- ATS analysis.
+- Smart Feedback.
+- History.
+- Report download.
+- Resume Builder.
+- Template switching.
+- PDF export.
+- Deployment health verification.
+
+Use actual recordings and screenshots.
+
+Never substitute generated website footage.
+
+If direct browser recording is unavailable in the GAS environment, provide an integrated recording-import workflow and clear instructions for capturing the real browser footage.
+
+## Module G — Timeline and Editing Studio
+
+Implement a functional multitrack timeline.
+
+Tracks should support:
+
+1. Cinematic video.
+2. Real application footage.
+3. Titles and motion graphics.
+4. Voiceover.
+5. Background music.
+6. Sound effects.
+7. Subtitles.
+
+Required controls:
+
+- Trim.
+- Split.
+- Reorder.
+- Delete.
+- Replace.
+- Adjust clip duration.
+- Adjust volume.
+- Add transitions.
+- Synchronize narration.
+- Preview the timeline.
+- Save editing progress.
+
+The timeline must use actual media files.
+
+Do not create decorative controls that do nothing.
+
+## Module H — Final Rendering Engine
+
+Render the completed film inside the production application.
+
+Use a suitable browser-compatible media pipeline, such as WebCodecs and a supported muxing implementation, or another technically viable in-app rendering approach.
+
+The final output must be:
+
+- MP4.
+- H.264.
+- 1920 × 1080.
+- 30 FPS.
+- 16:9.
+- AAC audio.
+- 48 kHz stereo.
+- 5–8 minutes.
+
+Validate the actual output file before presenting a download option.
+
+If browser memory or rendering limitations prevent a complete export, report the exact technical limitation. Do not label a partial file as a completed master.
+
+---
+
+# 4. PRODUCTION STORY — 17 SCENES
+
+Target duration: 07:45.
+
+Use the exact sequence and narration below, adjusting only when verified product functionality requires correction.
+
+## SCENE 01 — CINEMATIC OPENING
+00:00–00:47
+
+Opening animation: 00:00–00:27.
+
+Create an original premium cinematic opening.
+
+Shot 1 — Particle emergence, 00:00–00:03.
+
+A single particle appears against the actual ResumeIQ background colour.
+
+Shot 2 — Light journey, 00:03–00:08.
+
+The particle develops into a controlled light trail.
+
+Shot 3 — Document assembly, 00:08–00:15.
+
+A realistic three-dimensional resume assembles from particles.
+
+Shot 4 — Brand reveal, 00:15–00:22.
+
+Introduce the authentic ResumeIQ logo and the subtitle:
+
+SMART RESUME ANALYZER WITH AI-BASED FEEDBACK
+
+Shot 5 — Product message, 00:22–00:27.
+
+Show:
+
+A SMARTER WAY TO BUILD YOUR FUTURE
+
+UPLOAD. ANALYZE. IMPROVE. BUILD.
+
+Transition into the real website.
+
+Narration begins around 00:17:
+
+"Every career journey begins with an opportunity. But before a student reaches that opportunity, their resume needs to communicate their skills, experience, and potential."
+
+Continue:
+
+"Hello everyone. My name is Mohammed Khaleel Ur Rahman, and today I am presenting my SkillOrbit AI Capstone project, ResumeIQ, Smart Resume Analyzer with AI-Based Feedback."
+
+Visual handoff:
+
+Use the real landing-page screenshot as the final frame of the animation.
+
+Match the first real browser recording frame to it.
+
+Never generate the website using Veo.
+
+## SCENE 02 — PROBLEM AND OBJECTIVE
+00:47–01:17
+
+Show the real landing page.
+
+Narration:
+
+"Many college students and fresh graduates struggle to create resumes that effectively communicate their abilities. Applicant Tracking Systems may fail to interpret poorly structured resumes, while students often receive unclear feedback about missing skills, formatting problems, and job-role compatibility. ResumeIQ aims to address these challenges by combining resume parsing, transparent scoring, role-based keyword analysis, actionable feedback, and resume creation in one platform."
+
+## SCENE 03 — REPOSITORY AND TECHNOLOGY
+01:17–01:39
+
+Show the real GitHub repository.
+
+https://github.com/KhaleelxRahman/ResumeIQ
+
+Show the actual README, frontend and backend folders.
+
+Narration:
+
+"ResumeIQ is developed using a modern full-stack architecture. The frontend uses React, TypeScript, and Vite. The backend is developed using Python Flask, with SQLAlchemy and Alembic for database management. The production frontend is hosted on Vercel, while the backend runs on Render with Neon PostgreSQL."
+
+Only retain claims verified against the current deployed project.
+
+## SCENE 04 — PDF UPLOAD AND PARSING
+01:39–02:14
+
+Open the actual /analyze route.
+
+Upload a real synthetic PDF resume.
+
+Show the actual extraction and parsing results.
+
+Narration:
+
+"The first core module is Resume Upload and Parsing. ResumeIQ supports PDF and DOCX resumes. For this demonstration, I am uploading a synthetic student resume. The application extracts the available information and organizes it into readable sections such as personal information, education, skills, and projects. Students can review the extracted content before proceeding with the evaluation."
+
+## SCENE 05 — DOCX SUPPORT
+02:14–02:34
+
+Upload a real synthetic DOCX.
+
+Show the actual parsed result.
+
+Narration:
+
+"ResumeIQ also supports Microsoft Word DOCX documents. The application extracts the available document content into a structured format. Supporting both PDF and DOCX makes the platform convenient for students who maintain their resumes in different document formats."
+
+## SCENE 06 — RESUME QUALITY SCORE
+02:34–03:14
+
+Show the actual evaluation process and results.
+
+Display the real category breakdown.
+
+Narration:
+
+"The second module is the Resume Score Analyzer. ResumeIQ evaluates the resume using a transparent scoring framework with a maximum score of 100. The evaluation considers six major areas: Structure, Skills, Education, Projects, Contact Information, and Completeness. Instead of displaying only a single number, the platform provides a category-wise breakdown so students can understand their strengths and areas for improvement. The student-oriented approach also recognizes academic projects and skills alongside formal work experience."
+
+Do not manufacture a score.
+
+## SCENE 07 — ATS KEYWORD CHECKER
+03:14–03:49
+
+Show the actual career-role selector.
+
+Demonstrate AI Engineer if available.
+
+Narration:
+
+"The third module is the ATS Keyword Checker. Students can evaluate their resumes against four predefined career roles: Data Analyst, Web Developer, AI Engineer, and Cloud Engineer. For this demonstration, I am selecting AI Engineer. ResumeIQ compares the extracted information with the role requirements and identifies matched skills, related skills, and keywords not found in the resume text. This helps students understand how closely their resume aligns with a career direction."
+
+Verify the four roles before recording.
+
+## SCENE 08 — ATS COMPATIBILITY
+03:49–04:14
+
+Show actual compatibility results and supporting evidence.
+
+Narration:
+
+"ResumeIQ presents ATS compatibility separately from the overall resume quality score. This helps students understand that a resume may contain strong projects and qualifications while still having formatting or keyword issues. The skill evidence view distinguishes between skills listed in a resume and those supported by its content."
+
+Never describe an ATS estimate as a guaranteed recruitment outcome.
+
+## SCENE 09 — SMART FEEDBACK
+04:14–04:49
+
+Show a real recommendation and its supporting evidence.
+
+Demonstrate the assistant only if it is actually available.
+
+Narration:
+
+"The fourth module is the Smart Feedback System. Based on the evaluation, ResumeIQ generates recommendations that identify areas needing attention and provide practical suggestions for improving resume content. The platform also includes a Grounded Analysis Assistant, allowing students to ask questions about their evaluation and receive explanations based on the available analysis. The objective is not simply to provide a score, but to help students understand what they can improve and how."
+
+## SCENE 10 — DASHBOARD AND HISTORY
+04:49–05:19
+
+Open the actual history interface.
+
+Show real saved records.
+
+Narration:
+
+"The fifth core module is the Dashboard and Report Generation system. The History section helps students review saved evaluations and track resume improvement over time. They can revisit previous records, review evaluation information, and access generated reports. This makes it easier to monitor progress instead of evaluating a resume only once."
+
+## SCENE 11 — ANALYSIS REPORT EXPORT
+05:19–05:34
+
+Download the real report.
+
+Show the actual PDF.
+
+Narration:
+
+"ResumeIQ also provides report generation, giving students a portable record of their evaluation. The report can be reviewed later or shared for academic and career guidance."
+
+## SCENE 12 — RESUME BUILDER
+05:34–06:04
+
+Open the real /builder route.
+
+Demonstrate actual editing.
+
+Narration:
+
+"Alongside the five mandatory SkillOrbit modules, ResumeIQ also includes a Student Resume Builder. It helps students create and edit structured resumes without starting from scratch. Users can work with different sections, edit their information, and see the preview update as they make changes."
+
+## SCENE 13 — RESUME TEMPLATES
+06:04–06:24
+
+Demonstrate both real templates:
+
+Swiss Technical.
+
+Academic Editorial.
+
+Narration:
+
+"ResumeIQ offers two presentation styles: Swiss Technical and Academic Editorial. Both maintain a structured and readable layout. Students can customize content, organize sections, and save their work for future editing."
+
+## SCENE 14 — BUILDER PDF EXPORT
+06:24–06:39
+
+Export the real PDF and display the result.
+
+Narration:
+
+"After completing their resume, students can export it as a PDF and use it when applying for internships, placements, and other opportunities."
+
+## SCENE 15 — TESTING AND DEPLOYMENT
+06:39–07:02
+
+Show the deployed application, backend health endpoint and GitHub repository.
+
+Frontend:
+
+https://resume-iq-xi-two.vercel.app/
+
+Backend health:
+
+https://resumeiq-kcnz.onrender.com/api/health
+
+GitHub:
+
+https://github.com/KhaleelxRahman/ResumeIQ
+
+Narration:
+
+"ResumeIQ is deployed as a full-stack web application, with the frontend on Vercel and the Flask backend on Render. The project includes automated testing for backend and frontend components, along with build and type-checking verification. The objective has been to develop a practical, maintainable platform rather than just a visual prototype."
+
+Only display verified testing figures.
+
+## SCENE 16 — PROJECT SUMMARY
+07:02–07:29
+
+Return to the real landing page.
+
+Narration:
+
+"To summarize, ResumeIQ brings together five essential modules: Resume Upload and Parsing, Resume Quality Analysis, ATS Keyword Checking, Smart Feedback, and Dashboard and Report Generation. The additional Resume Builder lets students create and improve resumes within the same application. ResumeIQ helps students understand their resumes, identify improvements, and prepare more effectively for their careers."
+
+## SCENE 17 — CINEMATIC CLOSING
+07:29–07:45
+
+Return to the opening's visual language.
+
+The actual landing page transitions into a three-dimensional resume document.
+
+The document rotates gently.
+
+Reveal the authentic ResumeIQ logo.
+
+Reuse the opening particle animation and original three-note audio signature.
+
+Narration:
+
+"Thank you for watching my project demonstration. I am Mohammed Khaleel Ur Rahman, and this was ResumeIQ, Smart Resume Analyzer with AI-Based Feedback."
+
+Final end card:
+
+RESUMEIQ
+
+Smart Resume Analyzer with AI-Based Feedback
+
+Developed by: Mohammed Khaleel Ur Rahman
+
+B.E. CSE (AI & ML)
+
+Lords Institute of Engineering and Technology
+
+GitHub: github.com/KhaleelxRahman/ResumeIQ
+
+Website: resume-iq-xi-two.vercel.app
+
+THANK YOU.
+
+---
+
+# 5. CINEMATIC CAMERA AND MOTION RULES
+
+Use professional motion design.
+
+Allowed:
+
+- Slow camera pushes.
+- Gentle 3D orbit movements.
+- Cinematic parallax.
+- Controlled depth of field.
+- Subtle reflections.
+- Fine atmospheric particles.
+- Soft volumetric lighting.
+- Carefully controlled motion blur.
+- Smooth ease-in/ease-out.
+- Natural motion continuity.
+
+Slow motion should only be used for:
+
+- Opening particle reveal.
+- Resume document assembly.
+- Logo reveal.
+- Abstract transition scenes.
+- Final closing animation.
+
+Keep all real product interactions at natural speed.
+
+Never artificially slow down upload, parsing, evaluation, editing or exporting.
+
+Use a maximum 120% digital push for real application footage unless the visual clarity requires otherwise.
+
+Preserve text readability.
+
+---
+
+# 6. REAL FOOTAGE AND DATA INTEGRITY
+
+The following are authoritative sources:
+
+Deployed frontend:
+https://resume-iq-xi-two.vercel.app/
+
+Backend health:
+https://resumeiq-kcnz.onrender.com/api/health
+
+GitHub:
+https://github.com/KhaleelxRahman/ResumeIQ
+
+Use a clean Chrome recording.
+
+Capture at 1920 × 1080, 100% zoom.
+
+Use synthetic demonstration data only.
+
+Synthetic persona:
+
+Name: Alex Morgan  
+Email: alex.morgan@example.edu  
+Phone: Fictional placeholder  
+Education: Fictional student information  
+Projects: Fictional student projects  
+Skills: Plausible fictional technical skills
+
+Never display private student information, API keys, passwords, access tokens, environment variables, personal notifications or unrelated files.
+
+Do not fabricate application results.
+
+Do not claim a successful operation if the deployed application fails.
+
+---
+
+# 7. NARRATION AND AUDIO PRODUCTION
+
+Voice:
+
+Natural Indian English.
+
+Style:
+
+Confident, professional, articulate and conversational.
+
+Target speaking speed:
+
+135–145 words per minute, adjusted naturally for pauses.
+
+Generate narration in scene-level segments.
+
+Maintain the same speaker voice throughout.
+
+Music must be original or properly licensed.
+
+Sound design:
+
+- Restrained cinematic ambience.
+- Gentle low-frequency impacts.
+- Subtle metallic textures.
+- Soft transition sounds.
+- Light particle sound effects.
+- Original three-note ResumeIQ audio signature.
+
+Narration must always be intelligible.
+
+Do not use copyrighted streaming-platform sound signatures or music.
+
+Generate synchronized English subtitles.
+
+Use accurate punctuation and proper names.
+
+Do not allow captions to obscure important interface elements.
+
+---
+
+# 8. PRE-RECORDING VERIFICATION
+
+Before production, verify:
+
+- Frontend loads.
+- Backend health endpoint responds.
+- PDF upload works.
+- DOCX upload works.
+- Parsing results are correct.
+- Resume quality evaluation works.
+- Six scoring categories are available as described.
+- Four career roles exist.
+- ATS comparison works.
+- Smart Feedback works.
+- History works.
+- Report export works.
+- Builder editing works.
+- Both templates work.
+- Builder PDF export works.
+- GitHub repository is accessible.
+
+Prepare the required synthetic files.
+
+If a feature cannot be verified, mark it as unavailable and revise the video plan.
+
+Do not silently remove a required module or replace it with invented footage.
+
+---
+
+# 9. EDITING AND TRANSITION SPECIFICATION
+
+| Transition | Treatment |
+|---|---|
+| Opening to website | Screenshot-matched seamless handoff |
+| Landing page to GitHub | Restrained dissolve |
+| GitHub to application | Smooth cut |
+| Between modules | Minimal brand-colour title |
+| Zoom into result | Controlled digital push |
+| Upload waiting | Honest time-compressed footage |
+| Results to feedback | Subtle accent-colour motion |
+| Builder template switch | Real-time demonstration |
+| Final page to closing | 3D document transformation |
+
+Maintain continuity in brightness, contrast and visual rhythm.
+
+No random transition effects.
+
+No unnecessary glitch effects.
+
+No overlays that obscure actual product functionality.
+
+---
+
+# 10. RENDERING AND FINAL DELIVERY
+
+Render the final film as one continuous MP4.
+
+Required technical properties:
+
+- MP4 container.
+- H.264 video.
+- AAC audio.
+- 1920 × 1080.
+- 16:9.
+- 30 FPS.
+- 48 kHz stereo audio.
+- Duration between 05:00 and 08:00.
+- Target duration 07:45.
+
+The final export must be tested.
+
+Verify:
+
+1. Video opens successfully.
+2. Audio is synchronized.
+3. No missing scenes.
+4. No corrupted frames.
+5. No accidental black gaps.
+6. No abrupt audio cuts.
+7. No subtitle timing errors.
+8. No distorted branding.
+9. All important text is readable.
+10. Duration is within limits.
+
+Provide the actual downloadable final MP4.
+
+Do not report success based on a storyboard, preview or collection of unassembled clips.
+
+---
+
+# 11. FINAL PRODUCTION REPORT
+
+After rendering, provide:
+
+- Final MP4 filename.
+- Exact duration.
+- Resolution.
+- Frame rate.
+- Video codec.
+- Audio codec.
+- File size.
+- Number of scenes.
+- Number of successfully generated clips.
+- Actual application footage used.
+- Narration status.
+- Subtitle status.
+- Rendering status.
+- Final playback verification.
+- Known limitations, if any.
+
+Include a clear distinction between completed, partially completed and unavailable steps.
+
+---
+
+# 12. EXECUTION ORDER — DO NOT SKIP
+
+Execute in this order:
+
+PHASE 1: Inspect deployed ResumeIQ and project assets.
+
+PHASE 2: Extract the actual visual identity.
+
+PHASE 3: Verify the functionality and technical claims.
+
+PHASE 4: Finalize narration and the 17-scene timeline.
+
+PHASE 5: Capture or import actual application footage.
+
+PHASE 6: Generate the cinematic opening, transitions and closing.
+
+PHASE 7: Generate narration and synchronized subtitles.
+
+PHASE 8: Assemble all media in the in-app timeline.
+
+PHASE 9: Render the final MP4.
+
+PHASE 10: Perform complete playback and technical verification.
+
+Do not skip ahead to animation before completing the visual identity inspection.
+
+Do not stop after generating a storyboard.
+
+Do not ask unnecessary questions if the provided assets and instructions are sufficient.
+
+If user approval is needed for an irreversible or billable generation action, request it before proceeding.
+
+Save progress after every production phase.
+
+---
+
+# FINAL DIRECTOR'S NOTE
+
+This film must communicate the quality of ResumeIQ through the actual product.
+
+The opening should attract attention.
+
+The real application should build confidence.
+
+The technical explanation should establish credibility.
+
+The final sequence should leave a memorable impression.
+
+Never sacrifice factual accuracy for cinematic beauty.
+
+Never sacrifice the application's real identity for a generic futuristic aesthetic.
+
+The colours must come from ResumeIQ.
+
+The logo must come from ResumeIQ.
+
+The footage must come from ResumeIQ.
+
+The results must come from ResumeIQ.
+
+**MAKE RESUMEIQ LOOK LIKE A PREMIUM TECHNOLOGY PRODUCT. SHOW THAT IT IS A REAL, WORKING PRODUCT. DELIVER ONE COMPLETE CINEMATIC CAPSTONE FILM.**

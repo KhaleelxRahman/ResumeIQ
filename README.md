@@ -249,3 +249,18 @@ Activate the virtual environment and install/run:
 - Uploaded resume binaries are processed strictly in memory / ephemeral temp directories and deleted immediately after text extraction.
 - Workspace tokens are stored server-side only as `SHA-256` hashes; raw resume text is never written to logs.
 - ATS Compatibility Estimates and Role Skill Coverage metrics are deterministic analytical aids and never guarantee employer ATS passage or job placement.
+
+---
+
+## 11. Capstone Documentation & Submission Package
+
+| Document | Path | Purpose |
+|---|---|---|
+| **Final Academic Project Report (Markdown)** | [docs/FINAL_PROJECT_DOCUMENTATION.md](docs/FINAL_PROJECT_DOCUMENTATION.md) | Complete 25-chapter SkillOrbit technical report with 7 Mermaid diagrams and worked mathematical scoring verification |
+| **Final Academic Project Report (PDF)** | [docs/FINAL_PROJECT_DOCUMENTATION.pdf](docs/FINAL_PROJECT_DOCUMENTATION.pdf) | Formatted academic PDF with cover page, dynamic table of contents, headers/footers, and rendered figures |
+| **Student User Guide** | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Step-by-step student workflow across Upload Studio, Resume Builder, Analysis Results, History, and PDF Export |
+| **Testing & Verification Report** | [docs/TESTING_AND_VERIFICATION.md](docs/TESTING_AND_VERIFICATION.md) | Executed backend `pytest` (`61`), frontend `Vitest` (`25`), pure `node:test` (`5`), TypeScript, build, and live production checks |
+| **Deployment Guide** | [docs/DEPLOYMENT_GUIDE.md](docs/DEPLOYMENT_GUIDE.md) | Vercel + Render + Neon PostgreSQL setup, full 22-variable placeholder configuration table, and troubleshooting |
+| **Documentation Completion Report** | [docs/DOCUMENTATION_COMPLETION_REPORT.md](docs/DOCUMENTATION_COMPLETION_REPORT.md) | 18-point verification audit covering requirements, source fidelity, secrets, links, and remaining submission items |
+| **Source Code Inventory** | [SOURCE_CODE_INVENTORY.md](SOURCE_CODE_INVENTORY.md) | Canonical source-tree manifest, build instructions, and excluded sensitive/generated artifacts for `ResumeIQ_Source_Code.zip` |
+

@@ -8,6 +8,7 @@ const NAV_ITEMS = [
   { to: '/builder', label: 'Builder' },
   { to: '/history', label: 'History' },
   { to: '/about', label: 'Methodology' },
+  { to: '/studio', label: 'Cinematic Studio' },
 ];
 
 export function AppLayout({ children }: { children: ReactNode }) {
