@@ -111,7 +111,7 @@ export function LandingPage() {
       />
 
       <div className="relative mx-auto max-w-[1320px] px-4 py-10 sm:px-6 lg:py-16">
-        {/* Scene 1 — Cinematic Studio Hero */}
+        {/* Scene 1 — Editorial Hero */}
         <section
           aria-label="ResumeIQ Overview"
           className="grid items-center gap-10 border-b border-[var(--border-hairline)] pb-16 lg:grid-cols-12 lg:gap-12 lg:pb-20"

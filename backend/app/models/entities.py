@@ -297,3 +297,4 @@ class Recommendation(Base):
     example_rewrite: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     analysis: Mapped[Analysis] = relationship(back_populates="recommendations")
+

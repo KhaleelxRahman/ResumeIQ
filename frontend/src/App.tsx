@@ -6,7 +6,6 @@ import { BuilderPage } from './pages/BuilderPage';
 import { HistoryPage } from './pages/HistoryPage';
 import { LandingPage } from './pages/LandingPage';
 import { ResultsPage } from './pages/ResultsPage';
-import { CinematicStudioPage } from './pages/CinematicStudioPage';
 
 export function AppRoutes() {
   return (
@@ -19,7 +18,6 @@ export function AppRoutes() {
         <Route path="/results/:analysisId" element={<ResultsPage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="/about" element={<AboutPage />} />
-        <Route path="/studio" element={<CinematicStudioPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </AppLayout>

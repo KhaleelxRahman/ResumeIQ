@@ -103,7 +103,6 @@ class AppConfig:
     )
 
     def __post_init__(self) -> None:
-        # Leave explicit multipart header headroom so exact 5 MB resume files are accepted cleanly.
         self.MAX_CONTENT_LENGTH = self.MAX_UPLOAD_BYTES + self.MULTIPART_OVERHEAD_BYTES
 
         # Never silently fall back to SQLite or allow missing DATABASE_URL in production.

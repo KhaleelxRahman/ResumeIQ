@@ -24,6 +24,12 @@ import {
   type BuilderValidationErrors,
 } from '../features/builder/builderModel';
 import {
+  clearLocalBuilderDraft,
+  loadLocalBuilderDraft,
+  saveLocalBuilderDraft,
+  type StoredLocalDraft,
+} from '../features/builder/draftStorage';
+import {
   createBuilderResume,
   deleteResume,
   downloadResumePdf,
@@ -65,6 +71,7 @@ export function BuilderPage() {
   const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false);
   const [pendingNav, setPendingNav] = useState<PendingNavigation | null>(null);
+  const [recoverableDraft, setRecoverableDraft] = useState<StoredLocalDraft | null>(null);
 
   const isDirty = useMemo(() => {
     return documentSignature(doc) !== savedSignature;
@@ -132,10 +139,17 @@ export function BuilderPage() {
 
         const paramResumeId = searchParams.get('resumeId');
         const paramVersionId = searchParams.get('versionId') ?? undefined;
+        let baselineSig = documentSignature(initialBlank);
         if (paramResumeId) {
           const detail = await fetchResumeDetail(paramResumeId, paramVersionId);
           if (!active) return;
           syncFromDetail(detail, false);
+          baselineSig = documentSignature(resumeDetailToBuilderDocument(detail));
+        }
+
+        const localDraft = loadLocalBuilderDraft(paramResumeId);
+        if (localDraft && localDraft.signature !== baselineSig) {
+          setRecoverableDraft(localDraft);
         }
       } catch (err) {
         if (!active) return;
@@ -158,19 +172,27 @@ export function BuilderPage() {
 
   useEffect(() => {
     if (!isDirty) return;
+    const timer = window.setTimeout(() => {
+      saveLocalBuilderDraft(doc);
+    }, 500);
     const onBeforeUnload = (e: BeforeUnloadEvent) => {
       e.preventDefault();
       e.returnValue = '';
     };
     window.addEventListener('beforeunload', onBeforeUnload);
-    return () => window.removeEventListener('beforeunload', onBeforeUnload);
-  }, [isDirty]);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('beforeunload', onBeforeUnload);
+    };
+  }, [doc, isDirty]);
 
   const applyPendingNavigation = useCallback(
     async (nav: PendingNavigation) => {
       setBanner(null);
       setErrors(EMPTY_ERRORS);
       setSaveErrorText(null);
+      clearLocalBuilderDraft(doc.resumeId);
+      setRecoverableDraft(null);
 
       if (nav.kind === 'blank') {
         const blank = createBlankDocument(doc.templateSlug);
@@ -212,7 +234,7 @@ export function BuilderPage() {
         setBusyAction(null);
       }
     },
-    [doc.templateSlug, setSearchParams, syncFromDetail],
+    [doc.resumeId, doc.templateSlug, setSearchParams, syncFromDetail],
   );
 
   const requestNavigation = (nav: PendingNavigation) => {
@@ -249,6 +271,9 @@ export function BuilderPage() {
           : await createBuilderResume(buildCreateResumePayload(doc));
 
       syncFromDetail(detail, true);
+      clearLocalBuilderDraft(doc.resumeId);
+      clearLocalBuilderDraft(detail.id);
+      setRecoverableDraft(null);
       await refreshResumeList();
       setBanner({
         kind: 'ok',
@@ -292,6 +317,8 @@ export function BuilderPage() {
     try {
       const detail = await saveBuilderVersion(doc.resumeId, buildSaveVersionPayload(doc));
       syncFromDetail(detail, true);
+      clearLocalBuilderDraft(doc.resumeId);
+      setRecoverableDraft(null);
       await refreshResumeList();
       setBanner({
         kind: 'ok',
@@ -348,6 +375,8 @@ export function BuilderPage() {
     setBanner(null);
     try {
       await deleteResume(doc.resumeId);
+      clearLocalBuilderDraft(doc.resumeId);
+      setRecoverableDraft(null);
       setConfirmDeleteOpen(false);
       await refreshResumeList();
       const blank = createBlankDocument(doc.templateSlug);
@@ -440,6 +469,46 @@ export function BuilderPage() {
         onExportPdf={() => void handleExportPdf()}
         onRequestDelete={() => setConfirmDeleteOpen(true)}
       />
+
+      {recoverableDraft && (
+        <div
+          role="region"
+          aria-label="Unsaved local draft recovery"
+          className="no-print mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--accent-powder)]/40 bg-[var(--bg-surface)] px-4 py-3 text-xs text-[var(--text-primary)]"
+        >
+          <div className="flex items-center gap-2.5">
+            <Info size={15} className="shrink-0 text-[var(--accent-powder-ink)]" aria-hidden="true" />
+            <span>
+              An unsaved local draft from{' '}
+              {new Date(recoverableDraft.savedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}{' '}
+              was found in this browser.
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setDoc(recoverableDraft.doc);
+                setRecoverableDraft(null);
+                setBanner({ kind: 'info', text: 'Restored unsaved local edits. Click Save Draft to persist to workspace.' });
+              }}
+              className="min-h-[34px] rounded-lg bg-[var(--accent-primary)] px-3 text-xs font-semibold text-white hover:bg-[var(--accent-primary-hover)]"
+            >
+              Restore Draft
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                clearLocalBuilderDraft(recoverableDraft.resumeId);
+                setRecoverableDraft(null);
+              }}
+              className="min-h-[34px] rounded-lg border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
 
       {banner && (
         <div

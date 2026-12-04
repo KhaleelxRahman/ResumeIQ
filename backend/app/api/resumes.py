@@ -40,6 +40,14 @@ def upload_resume():
     cfg = current_app.config["APP_CONFIG"]
     enforce_rate_limit("resume_upload", cfg.RATE_LIMIT_UPLOAD_PER_MIN, window_seconds=60)
 
+    if request.content_length is not None and request.content_length > cfg.MAX_CONTENT_LENGTH:
+        raise ApiError(
+            413,
+            "FILE_TOO_LARGE",
+            f"Uploaded file exceeds the {cfg.MAX_UPLOAD_BYTES} byte maximum limit.",
+            {"max_bytes": cfg.MAX_UPLOAD_BYTES},
+        )
+
     if "file" not in request.files:
         raise ApiError(400, "MISSING_FILE", "Multipart form field 'file' is required.")
 

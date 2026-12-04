@@ -4,11 +4,10 @@ import { ArrowRight, Menu, ShieldCheck, X } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
 
 const NAV_ITEMS = [
-  { to: '/analyze', label: 'Studio' },
+  { to: '/analyze', label: 'Analyzer' },
   { to: '/builder', label: 'Builder' },
   { to: '/history', label: 'History' },
   { to: '/about', label: 'Methodology' },
-  { to: '/studio', label: 'Cinematic Studio' },
 ];
 
 export function AppLayout({ children }: { children: ReactNode }) {
@@ -131,7 +130,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
               </span>
             </div>
             <nav aria-label="Footer Navigation" className="flex flex-wrap items-center gap-5 font-medium text-[var(--text-secondary)]">
-              <Link to="/analyze" className="hover:text-[var(--text-primary)]">Studio</Link>
+              <Link to="/analyze" className="hover:text-[var(--text-primary)]">Analyzer</Link>
               <Link to="/builder" className="hover:text-[var(--text-primary)]">Builder</Link>
               <Link to="/history" className="hover:text-[var(--text-primary)]">History</Link>
               <Link to="/about" className="hover:text-[var(--text-primary)]">Methodology</Link>

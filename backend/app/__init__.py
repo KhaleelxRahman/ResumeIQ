@@ -51,7 +51,7 @@ def create_app(config_override: dict[str, Any] | None = None) -> Flask:
         resources={r"/api/*": {"origins": cfg.CORS_ORIGINS}},
         allow_headers=["Content-Type", "X-Workspace-Token", "X-Requested-With"],
         expose_headers=["Content-Disposition"],
-        methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        methods=["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
         supports_credentials=True,
     )
 

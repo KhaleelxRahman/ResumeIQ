@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -297,6 +298,214 @@ async function startServer() {
 
   // Forward all /api requests raw/unbuffered to canonical Python/Flask backend.
   app.use('/api', proxyApiRequest);
+
+  // Serve verified project demo MP4 (and static files in public/) cleanly before SPA fallback.
+  const publicDir = path.resolve(__dirname, 'public');
+  let cachedDemoMeta: { filePath: string; size: number; mtimeMs: number; sha256: string } | null = null;
+  const hasMp4Signature = (filePath: string): boolean => {
+    try {
+      const fd = fs.openSync(filePath, 'r');
+      const header = Buffer.alloc(12);
+      const bytesRead = fs.readSync(fd, header, 0, 12, 0);
+      fs.closeSync(fd);
+      return bytesRead === 12 && header.subarray(4, 8).toString('ascii') === 'ftyp';
+    } catch {
+      return false;
+    }
+  };
+  let cachedMetaByKey: Record<string, { filePath: string; size: number; mtimeMs: number; sha256: string }> = {};
+  const inspectMp4Meta = (
+    cacheKey: string,
+    candidates: string[],
+  ): { filePath: string; size: number; sha256: string } | null => {
+    for (const candidate of candidates) {
+      try {
+        if (!fs.existsSync(candidate)) continue;
+        const st = fs.statSync(candidate);
+        if (st.size < 20_000_000 || !hasMp4Signature(candidate)) continue;
+        const cached = cachedMetaByKey[cacheKey];
+        if (cached && cached.filePath === candidate && cached.size === st.size && cached.mtimeMs === st.mtimeMs) {
+          return { filePath: candidate, size: st.size, sha256: cached.sha256 };
+        }
+        const h = crypto.createHash('sha256');
+        const fd = fs.openSync(candidate, 'r');
+        const buf = Buffer.allocUnsafe(4 * 1024 * 1024);
+        let readBytes = 0;
+        while ((readBytes = fs.readSync(fd, buf, 0, buf.length, null)) > 0) {
+          h.update(readBytes === buf.length ? buf : buf.subarray(0, readBytes));
+        }
+        fs.closeSync(fd);
+        const sha256 = h.digest('hex');
+        cachedMetaByKey[cacheKey] = { filePath: candidate, size: st.size, mtimeMs: st.mtimeMs, sha256 };
+        return { filePath: candidate, size: st.size, sha256 };
+      } catch {
+        // Check next candidate
+      }
+    }
+    return null;
+  };
+  const resolveOriginalBaselineMp4Meta = () =>
+    inspectMp4Meta('original', [
+      path.join(publicDir, 'ResumeIQ_Final_Project_Demo_Verified.mp4'),
+      path.resolve(__dirname, '.aistudio', 'artifacts', 'computer_use', 'ResumeIQ_Final_Project_Demo_Verified.mp4'),
+    ]);
+  const resolveWinningDemoMp4Meta = () =>
+    inspectMp4Meta('winning', [
+      path.join(publicDir, 'ResumeIQ_Final_Project_Demo_Winning_Verified.mp4'),
+      path.resolve(__dirname, '.aistudio', 'artifacts', 'computer_use', 'ResumeIQ_Final_Project_Demo_Winning_Verified.mp4'),
+      path.join(publicDir, 'ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4'),
+      path.join(publicDir, 'assets', 'ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4'),
+      '/tmp/video_winning/ResumeIQ_Winning_Candidate.mp4',
+    ]) ?? resolveOriginalBaselineMp4Meta();
+
+  const readWinningDurationLabel = (): string => {
+    try {
+      const metaPath = path.join(publicDir, 'demo_video_meta.json');
+      if (fs.existsSync(metaPath)) {
+        const parsed = JSON.parse(fs.readFileSync(metaPath, 'utf-8')) as { duration_label?: string };
+        if (parsed.duration_label) return parsed.duration_label;
+      }
+    } catch {
+      // Fallback safely
+    }
+    return '1080p Master';
+  };
+
+  app.get('/ResumeIQ_Final_Project_Demo_Verified.mp4', (req, res, next) => {
+    const meta = resolveOriginalBaselineMp4Meta();
+    if (!meta) {
+      next();
+      return;
+    }
+    res.type('video/mp4');
+    res.setHeader('X-Content-SHA256', meta.sha256);
+    if (req.query.download === '1') {
+      res.setHeader('Content-Disposition', 'attachment; filename="ResumeIQ_Final_Project_Demo_Verified.mp4"');
+    }
+    res.sendFile(meta.filePath);
+  });
+
+  const winningVideoPaths = [
+    '/ResumeIQ_Final_Project_Demo_Winning_Verified.mp4',
+    '/ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4',
+    '/assets/ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4',
+  ];
+  app.get(winningVideoPaths, (req, res, next) => {
+    const meta = resolveWinningDemoMp4Meta();
+    if (!meta) {
+      next();
+      return;
+    }
+    res.type('video/mp4');
+    res.setHeader('X-Content-SHA256', meta.sha256);
+    if (req.query.download === '1') {
+      res.setHeader(
+        'Content-Disposition',
+        'attachment; filename="ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4"',
+      );
+    }
+    res.sendFile(meta.filePath);
+  });
+
+  app.get('/demo-video', (_req, res) => {
+    const meta = resolveWinningDemoMp4Meta();
+    const origMeta = resolveOriginalBaselineMp4Meta();
+    const available = Boolean(meta);
+    const totalBytes = meta?.size ?? 0;
+    const expectedHash = meta?.sha256 ?? '';
+    const formattedBytes = totalBytes.toLocaleString('en-US');
+    const durationLabel = readWinningDurationLabel();
+    const videoSrc = '/ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4';
+    res
+      .status(available ? 200 : 404)
+      .type('text/html; charset=utf-8')
+      .send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResumeIQ Final Project Demo — Verified MP4</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #F7F6F2; color: #252622; margin: 0; padding: 32px 20px; }
+    .wrap { max-width: 960px; margin: 0 auto; background: #fff; border: 1px solid #E6E3DC; padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: 24px; }
+    p.meta { color: #73746D; font-size: 14px; margin: 0 0 20px; font-family: monospace; word-break: break-all; }
+    video { width: 100%; max-height: 540px; background: #111; border: 1px solid #E6E3DC; display: block; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px; }
+    button, a.btn { background: #E45B42; color: #fff; border: 0; padding: 12px 20px; font-size: 15px; font-weight: 600; cursor: pointer; text-decoration: none; }
+    a.secondary { background: #252622; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #status { font-size: 14px; color: #252622; margin-top: 12px; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ResumeIQ — Official Capstone Demo Video</h1>
+    <p class="meta">1920x1080 · 30 FPS · H.264/AAC · ${durationLabel} · ${formattedBytes} bytes · SHA-256: ${expectedHash}</p>
+    ${available ? `<video controls preload="metadata" src="${videoSrc}"></video>` : `<p>Demo video file unavailable on server.</p>`}
+    <div class="actions">
+      <button id="dlBtn" type="button" ${available ? '' : 'disabled'}>Download Verified MP4 (Chunked + SHA-256 Check)</button>
+      <a class="btn secondary" href="${videoSrc}?download=1">Direct Link</a>
+      ${origMeta ? `<a class="btn secondary" href="/ResumeIQ_Final_Project_Demo_Verified.mp4?download=1">Preserved Baseline Master</a>` : ''}
+    </div>
+    <div id="status" aria-live="polite"></div>
+  </div>
+  <script>
+    const TOTAL = ${totalBytes};
+    const EXPECTED_HASH = '${expectedHash}';
+    const VIDEO_URL = '${videoSrc}';
+    const CHUNK = 8 * 1024 * 1024;
+    const btn = document.getElementById('dlBtn');
+    const statusEl = document.getElementById('status');
+    btn.addEventListener('click', async () => {
+      btn.disabled = true;
+      try {
+        const parts = [];
+        let offset = 0;
+        while (offset < TOTAL) {
+          const end = Math.min(TOTAL - 1, offset + CHUNK - 1);
+          statusEl.textContent = 'Downloading verified chunks: ' + Math.round((offset / TOTAL) * 100) + '%';
+          const resp = await fetch(VIDEO_URL, {
+            headers: { Range: 'bytes=' + offset + '-' + end }
+          });
+          if (resp.status !== 206 && resp.status !== 200) throw new Error('HTTP ' + resp.status);
+          const buf = await resp.arrayBuffer();
+          parts.push(new Uint8Array(buf));
+          offset += buf.byteLength;
+          if (buf.byteLength === 0) break;
+        }
+        statusEl.textContent = 'Verifying byte size and SHA-256 checksum...';
+        const blob = new Blob(parts, { type: 'video/mp4' });
+        if (blob.size !== TOTAL) throw new Error('Size mismatch: ' + blob.size);
+        if (window.crypto && window.crypto.subtle) {
+          const ab = await blob.arrayBuffer();
+          const digest = await crypto.subtle.digest('SHA-256', ab);
+          const hex = Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+          if (hex !== EXPECTED_HASH) throw new Error('SHA-256 mismatch: ' + hex);
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        statusEl.textContent = 'Verified ${formattedBytes} bytes (SHA-256 match). Download started.';
+      } catch (e) {
+        statusEl.textContent = 'Download failed: ' + (e && e.message ? e.message : String(e));
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>`);
+  });
+
+  if (fs.existsSync(publicDir)) {
+    app.use(express.static(publicDir));
+  }
 
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');

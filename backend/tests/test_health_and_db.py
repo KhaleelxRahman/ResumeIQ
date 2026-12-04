@@ -18,6 +18,12 @@ def test_health_endpoint_reports_ok_and_deterministic_core(client):
     assert body["hf_mode"] == "disabled"
 
 
+def test_studio_endpoints_are_removed(client):
+    assert client.get("/api/studio/capabilities").status_code == 404
+    assert client.get("/api/studio/projects").status_code == 404
+    assert client.post("/api/studio/projects", json={"title": "Removed"}).status_code == 404
+
+
 def test_all_expected_tables_created_and_postgres_ddl_valid(app):
     engine = app.config["DB_ENGINE"]
     table_names = set(inspect(engine).get_table_names())
@@ -34,6 +40,8 @@ def test_all_expected_tables_created_and_postgres_ddl_valid(app):
         "recommendations",
     }
     assert expected.issubset(table_names)
+    assert not any(name.startswith("studio_") for name in table_names)
+    assert not any(name.startswith("studio_") for name in Base.metadata.tables)
 
     # Compile full DDL against PostgreSQL dialect to verify Neon Postgres compatibility.
     pg_dialect = postgresql.dialect()

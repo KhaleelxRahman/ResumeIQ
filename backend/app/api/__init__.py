@@ -56,12 +56,12 @@ def register_api_blueprints(app: Flask) -> None:
 
     @app.errorhandler(RequestEntityTooLarge)
     def handle_file_too_large(_err: RequestEntityTooLarge):
-        max_bytes = app.config["APP_CONFIG"].MAX_UPLOAD_BYTES
+        cfg = app.config["APP_CONFIG"]
         envelope = ErrorEnvelope(
             error=ErrorBody(
                 code="FILE_TOO_LARGE",
-                message=f"Uploaded file exceeds the {max_bytes} byte maximum limit.",
-                details={"max_bytes": max_bytes},
+                message=f"Uploaded file exceeds the {cfg.MAX_UPLOAD_BYTES} byte maximum limit.",
+                details={"max_bytes": cfg.MAX_UPLOAD_BYTES},
             )
         )
         return jsonify(envelope.model_dump(mode="json")), 413

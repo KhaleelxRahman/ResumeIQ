@@ -3,12 +3,15 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { MemoryRouter } from 'react-router-dom';
 import { AppRoutes } from '../App';
 import { clearStoredWorkspaceToken, setWorkspaceTokenForTest } from '../services/apiClient';
+import { createBlankDocument } from '../features/builder/builderModel';
+import { saveLocalBuilderDraft } from '../features/builder/draftStorage';
 import type { ResumeDetail } from '../types/api';
 
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   clearStoredWorkspaceToken();
+  window.localStorage.clear();
 });
 
 function makeParsedResume(overrides: Partial<ResumeDetail> = {}): ResumeDetail {
@@ -372,5 +375,28 @@ describe('Phase 6 Student Resume Builder', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Confirm Delete Resume$/i }));
     expect(await screen.findByText(/Resume deleted from this workspace\./i)).toBeInTheDocument();
     expect(deleteCount).toBe(1);
+  });
+
+  it('offers local draft recovery when reopening the builder with unsaved browser edits', async () => {
+    const unsavedDoc = createBlankDocument('swiss-technical');
+    unsavedDoc.title = 'Recovered Capstone Draft';
+    unsavedDoc.contact.full_name = 'Meera Krishnan';
+    unsavedDoc.sections[0].summaryText = 'Recovered local summary text.';
+    saveLocalBuilderDraft(unsavedDoc);
+
+    stubBuilderFetch(() => null);
+
+    render(
+      <MemoryRouter initialEntries={['/builder']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    const restoreBtn = await screen.findByRole('button', { name: /^Restore Draft$/i });
+    fireEvent.click(restoreBtn);
+
+    expect(screen.getByLabelText(/Full Name/i)).toHaveValue('Meera Krishnan');
+    expect(screen.getByLabelText(/^Resume Title$/i)).toHaveValue('Recovered Capstone Draft');
+    expect(await screen.findByText(/Restored unsaved local edits/i)).toBeInTheDocument();
   });
 });

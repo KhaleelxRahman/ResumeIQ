@@ -171,6 +171,16 @@ describe('ResumeIQ Phase 4 Frontend Shell', () => {
       }
       cleanup();
     }
+
+    // Verify /studio route and Cinematic Studio navigation links are completely removed
+    render(
+      <MemoryRouter initialEntries={['/studio']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('heading', { name: /Your Resume\./i })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Cinematic Studio/i })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Cinematic Studio/i)).not.toBeInTheDocument();
   });
 
   it('renders StaticPrismFallback safely via WebGLErrorBoundary and context-loss handler', async () => {

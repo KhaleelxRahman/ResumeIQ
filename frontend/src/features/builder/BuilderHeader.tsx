@@ -142,7 +142,7 @@ export function BuilderHeader({
             className="inline-flex min-h-[40px] items-center gap-1.5 whitespace-nowrap shrink-0 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)]"
           >
             <FolderOpen size={14} aria-hidden="true" />
-            <span>Upload / Studio</span>
+            <span>Upload / Analyzer</span>
           </Link>
         </div>
       </div>

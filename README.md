@@ -105,11 +105,11 @@ Neon PostgreSQL (SSL / sslmode=require)
 | Layer | Technologies | Notes |
 |---|---|---|
 | **Frontend** | React `18.3`, TypeScript `5.7`, Vite `8`, Tailwind CSS `v4`, React Router `v7`, Framer Motion, Three.js / React Three Fiber, Lucide | Lazy-loaded 3D Hero Prism on desktop Landing with static SVG fallback on mobile and `prefers-reduced-motion`. |
-| **Backend** | Python (`3.13.2` target / `3.11+`), Flask `3.1+`, Flask-CORS, Pydantic `v2`, SQLAlchemy `2.0+`, Alembic, Gunicorn (`gthread`) | Thin API routes, service-layer business logic, strict input validation, security headers. |
-| **Database** | Neon PostgreSQL (`psycopg[binary]`), SQLite (local dev & tests) | Managed via Alembic migrations (`96cd3747957a` → `c3d4e5f6a7b8`). |
-| **Parsing, NLP & PDF** | `PyMuPDF`, `python-docx`, deterministic `skill_matcher`, `ReportLab` | 100% deterministic CPU execution; no mandatory paid AI APIs. |
+| **Backend** | Python (`3.13.2` target / `3.11+`), Flask `3.1+`, Flask-CORS, Pydantic `v2`, SQLAlchemy `2.0+`, Alembic, Gunicorn (`gthread`) | Thin API routes, service-layer business logic, strict input validation, security headers (`0.6.0-phase6`). |
+| **Database** | Neon PostgreSQL (`psycopg[binary]`), SQLite (local dev & tests) | Managed via Alembic migrations (`96cd3747957a` → `e5f6a7b8c9d0`). |
+| **Parsing, NLP & PDF** | `PyMuPDF`, `python-docx`, deterministic `skill_matcher`, `ReportLab` | 100% deterministic CPU execution; no mandatory paid AI APIs or runtime `spaCy`/`NLTK` packages required. |
 | **Hosting** | Vercel (Frontend), Render (Backend), Neon (PostgreSQL) | Configured via `frontend/vercel.json`, `render.yaml`, and `backend/build.sh`. |
-| **Testing** | `pytest`, Flask `test_client()`, `Vitest`, `@testing-library/react`, `jsdom` | Synthetic test fixtures only; zero real personal resumes in Git. |
+| **Testing** | `pytest`, Flask `test_client()`, `Vitest`, `@testing-library/react`, `node:test` | Synthetic test fixtures only; zero real personal resumes in Git. |
 
 ---
 
@@ -124,7 +124,7 @@ ResumeIQ/
 ├── backend/                   # Canonical Flask 3 API, Alembic, parsers, NLP, ReportLab, pytest
 │   ├── app/                   # Application factory, API blueprints, models, services, NLP
 │   ├── alembic/               # Database migration scripts
-│   ├── tests/                 # 61 backend pytest tests
+│   ├── tests/                 # 70 backend pytest tests
 │   ├── build.sh               # Render build script (pip install, migrate, seed)
 │   ├── requirements.txt       # Python dependencies
 │   └── .env.example           # Backend environment template
@@ -233,14 +233,14 @@ Activate the virtual environment and install/run:
 
 ## 9. Automated Testing & Build Verification
 
-### Verified Commands & Results (Executed `2026-12-01`)
+### Verified Commands & Results (Executed `2026-12-02`)
 
-| Check | Command (macOS/Linux & Windows PowerShell) | Scope | Verified Result (`2026-12-01`) |
+| Check | Command (macOS/Linux & Windows PowerShell) | Scope | Verified Result (`2026-12-02`) |
 |---|---|---|---|
-| **Backend Test Suite** | `./backend/.venv/bin/pytest backend/tests -v` *(macOS/Linux)*<br>`.\backend\.venv\Scripts\pytest backend\tests -v` *(PowerShell)* | API routes, Alembic/DB DDL, PDF/DOCX parsing, security/rate-limits, scoring, skill matcher, 18-resume benchmark, production config | **61 passed, 0 failed** (`10.47s`) |
-| **Frontend Test Suite** | `npm --prefix frontend test` *(runs `vitest run` cross-platform)* | Landing/3D fallback, Upload & Preview, Resume Builder, Results & History, Security & QA UI | **7 test files passed, 25 tests passed** (`16.29s`) |
+| **Backend Test Suite** | `./backend/.venv/bin/pytest backend/tests -q --tb=short` *(macOS/Linux)*<br>`.\backend\.venv\Scripts\pytest backend\tests -q --tb=short` *(PowerShell)* | API routes, Alembic/DB DDL, PDF/DOCX parsing, security/rate-limits, scoring, skill matcher, 18-resume benchmark, production config | **62 passed, 0 failed** |
+| **Frontend & Logic Test Suite** | `npm test` *(Vitest + `tsx --test`)* | Landing/3D fallback, Upload & Preview, Resume Builder & local draft recovery, Results & History, Security & QA UI, pure TS logic | **7 Vitest files / 26 passed + 11 `node:test` passed** |
 | **TypeScript Type Check** | `npm run lint` *(runs `tsc -p frontend/tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit`)* | Frontend & local server TypeScript strict checks | **Passed (0 errors)** |
-| **Frontend Standalone Build** | `npm --prefix frontend run build` *(runs `tsc -b && vite build`)* | Vercel production TypeScript + Vite bundle check | **Passed (`975ms`)** |
+| **Frontend Production Build** | `npm run build` *(runs `tsc -p frontend/tsconfig.json --noEmit && vite build`)* | Production TypeScript + Vite bundle check (`dist/`) | **Passed** |
 
 ---
 
