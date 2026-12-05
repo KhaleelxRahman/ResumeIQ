@@ -13,9 +13,9 @@ OUTPUT_FILENAME = "ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4"
 PUBLIC_OUTPUT = os.path.join("public", OUTPUT_FILENAME)
 ROOT_OUTPUT = OUTPUT_FILENAME
 
-DURATION_SECONDS = 465  # 07:45 total duration
+DURATION_SECONDS = 458.74  # 07:38 total duration
 
-print(f"Starting master video render: {DURATION_SECONDS}s (07:45) at 1920x1080 @ 30 FPS...")
+print(f"Starting master video render: {DURATION_SECONDS}s (07:38) at 1920x1080 @ 30 FPS...")
 
 ffmpeg_cmd = [
     "ffmpeg", "-y",

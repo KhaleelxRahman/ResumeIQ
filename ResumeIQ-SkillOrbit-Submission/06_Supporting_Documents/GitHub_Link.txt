@@ -1,8 +1,0 @@
-Project: ResumeIQ — Smart Resume Analyzer with AI-Based Feedback
-Program: SkillOrbit AI Capstone (Individual Project)
-Submission Deadline: 28 December 2026
-
-Canonical GitHub Repository:
-https://github.com/KhaleelxRahman/ResumeIQ
-
-Default Branch: main
