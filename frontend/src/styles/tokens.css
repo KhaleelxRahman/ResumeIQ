@@ -1,54 +1,85 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Core Light Studio Neutrals (Powder White, Soft Slate Graphite) */
-  --bg-canvas: #F7FAFD;
-  --bg-surface: #FFFFFF;
-  --bg-elevated: #EEF4FB;
-  --bg-paper: #FFFFFF;
+  /* =========================================================================
+     RESUMEIQ — GATE 1 EDITORIAL OBSIDIAN DESIGN TOKENS
+     ========================================================================= */
 
-  /* Atmospheric Brand Surfaces */
-  --surface-powder: #DCEBFA;
-  --surface-powder-soft: #EBF4FD;
-  --surface-lavender: #E9E1FA;
-  --surface-lavender-soft: #F3EEFC;
-  --surface-peach: #FAD9C8;
-  --surface-peach-soft: #FDF1EA;
+  /* Core Canvas & Structural Surfaces */
+  --bg-canvas: #090B0D;          /* Preserved App Shell Obsidian Canvas */
+  --bg-hero: #0A0A0B;            /* Pure Gate 1 Hero Obsidian Studio Backdrop */
+  --bg-surface: #121519;         /* Structural Surface */
+  --bg-elevated: #181D23;        /* Elevated Card & Popover Layer */
+  --bg-glass: rgba(10, 10, 11, 0.84);
+  --bg-paper: #FFFFFF;           /* Print-clean Sheet Token */
+  --bg-paper-ivory: #F4F0E8;     /* Matte Warm-White Archival Cotton Paper */
+  --text-paper: #191B1F;         /* Ink on physical resume paper */
 
-  /* Structural Borders */
-  --border-hairline: #E2E9F2;
-  --border-strong: #C5D2E3;
+  /* Thematic Dark Surfaces */
+  --surface-powder: #131B24;
+  --surface-powder-soft: #0D131A;
+  --surface-lavender: #1C1924;
+  --surface-lavender-soft: #14121A;
+  --surface-peach: #261610;
+  --surface-peach-soft: #1A0F0A;
 
-  /* WCAG AA Ink Hierarchy (Deep Graphite & Accessible Accents) */
-  --text-primary: #30384A;
-  --text-secondary: #4D576E;
-  --text-muted: #647089;
-  --text-on-dark: #FFFFFF;
+  /* Structural Hairlines & Borders */
+  --border-hairline: rgba(245, 243, 239, 0.08);
+  --border-subtle: rgba(245, 243, 239, 0.14);
+  --border-strong: rgba(245, 243, 239, 0.22);
+  --border-accent: rgba(240, 163, 90, 0.45);
+  --border-champagne: rgba(240, 163, 90, 0.32);
 
-  /* Primary & Secondary Action Tokens */
-  --accent-primary: #30384A;
-  --accent-primary-hover: #212735;
-  --accent-primary-ink: #30384A;
+  /* High-Contrast WCAG AAA / AA Ink Hierarchy */
+  --text-primary: #F4F1E9;
+  --text-headline: #F5F3EF;      /* Hero Display Headline Ivory */
+  --text-secondary: #B8BEC5;
+  --text-hero-secondary: #A5A3A5;/* Quiet Studio Secondary Prose */
+  --text-muted: #7E8691;
+  --text-on-dark: #F5F3EF;
+  --text-on-accent: #0A0A0B;
 
-  --accent-secondary: #6C5CE7;
-  --accent-secondary-ink: #5342C7;
-  --accent-powder-ink: #275A8C;
-  --accent-peach-ink: #9E4322;
+  /* Single Primary Accent System (+ Darker Ink Variant on Ivory Paper) */
+  --accent-primary: #FF7138;
+  --accent-primary-hover: #E55C24;
+  --accent-primary-ink: #FF7138;
+  --accent-hero: #F0A35A;        /* Gate 1 Hero Accent Warm Amber */
+  --accent-hero-hover: #DF9148;
+  --accent-paper: #B8641E;       /* WCAG AA Darker Accent Ink on #F4F0E8 Paper */
+  --accent-secondary: #D7BD91;
+  --accent-secondary-hover: #C2A87C;
+  --accent-secondary-ink: #D7BD91;
+  --accent-powder-ink: #79B4F0;
+  --accent-peach-ink: #F0A35A;
 
-  /* Semantic Status Tokens (Light Studio Accessible) */
-  --status-success: #166534;
-  --status-success-bg: #ECFDF3;
-  --status-warning: #9A3412;
-  --status-warning-bg: #FFF7ED;
-  --status-danger: #B91C1C;
-  --status-danger-hover: #991B1B;
-  --status-danger-bg: #FEF2F2;
-  --status-info: #1D4ED8;
-  --status-info-bg: #EFF6FF;
+  /* Semantic Status Tokens */
+  --status-success: #34D399;
+  --status-success-bg: rgba(52, 211, 153, 0.12);
+  --status-warning: #FBBF24;
+  --status-warning-bg: rgba(251, 191, 36, 0.12);
+  --status-danger: #F87171;
+  --status-danger-hover: #EF4444;
+  --status-danger-bg: rgba(248, 113, 113, 0.12);
+  --status-info: #60A5FA;
+  --status-info-bg: rgba(96, 165, 250, 0.12);
 
-  /* Deliberate Editorial Typography */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Strictly Two Font Families: Plus Jakarta Sans + JetBrains Mono */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spatial Scales & Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+  --shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.85);
+  --shadow-accent-glow: 0 0 28px -4px rgba(240, 163, 90, 0.28);
+  --shadow-champagne-glow: 0 0 28px -4px rgba(240, 163, 90, 0.2);
 }

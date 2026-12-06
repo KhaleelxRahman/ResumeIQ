@@ -236,4 +236,45 @@ describe('ResumeIQ Phase 4 Frontend Shell', () => {
 
     vi.doUnmock('@react-three/fiber');
   });
+
+  it('switches Document, ATS Scan, and Layers inspection modes cleanly via click and arrow keys', async () => {
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 390 });
+    window.matchMedia = vi.fn().mockImplementation(() => ({
+      matches: false,
+      media: '',
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+
+    const { HeroVisualStage } = await import('../three/HeroVisualStage');
+    render(<HeroVisualStage />);
+
+    const docTab = screen.getByRole('tab', { name: 'Document' });
+    const scanTab = screen.getByRole('tab', { name: 'ATS Scan' });
+    const layersTab = screen.getByRole('tab', { name: 'Layers' });
+
+    expect(docTab).toHaveAttribute('aria-selected', 'true');
+    expect(docTab).toHaveAttribute('tabindex', '0');
+    expect(scanTab).toHaveAttribute('aria-selected', 'false');
+    expect(scanTab).toHaveAttribute('tabindex', '-1');
+
+    // Keyboard ArrowRight advances from Document -> ATS Scan
+    fireEvent.keyDown(docTab, { key: 'ArrowRight' });
+    expect(scanTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByTestId('fallback-ats-scan-overlay')).toBeInTheDocument();
+
+    // Keyboard ArrowRight advances from ATS Scan -> Layers
+    fireEvent.keyDown(scanTab, { key: 'ArrowRight' });
+    expect(layersTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByTestId('fallback-layers-overlay')).toBeInTheDocument();
+
+    // Click returns cleanly to Document mode
+    fireEvent.click(docTab);
+    expect(docTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.queryByTestId('fallback-layers-overlay')).not.toBeInTheDocument();
+  });
 });

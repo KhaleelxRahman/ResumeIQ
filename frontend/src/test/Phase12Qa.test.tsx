@@ -238,13 +238,11 @@ describe('Phase 12 Frontend QA & Regression Suite', () => {
     expect(screen.getByRole('navigation', { name: /Mobile Navigation/i })).toBeInTheDocument();
 
     const tokensCss = fs.readFileSync(path.resolve(__dirname, '../styles/tokens.css'), 'utf-8');
-    expect(tokensCss).toContain('--bg-canvas: #F7FAFD;');
-    expect(tokensCss).toContain('--text-primary: #30384A;');
-    expect(tokensCss).toContain('--text-secondary: #4D576E;');
-    expect(tokensCss).toContain('--accent-primary: #30384A;');
-    expect(tokensCss).toContain('--surface-powder: #DCEBFA;');
-    expect(tokensCss).toContain('--surface-lavender: #E9E1FA;');
-    expect(tokensCss).toContain('--surface-peach: #FAD9C8;');
+    expect(tokensCss).toContain('--bg-canvas: #090B0D;');
+    expect(tokensCss).toContain('--text-primary: #F4F1E9;');
+    expect(tokensCss).toContain('--text-secondary: #B8BEC5;');
+    expect(tokensCss).toContain('--accent-primary: #FF7138;');
+    expect(tokensCss).toContain('--accent-secondary: #D7BD91;');
     expect(tokensCss).toContain('--bg-paper: #FFFFFF;');
     expect(tokensCss).not.toContain('#73746D');
   });

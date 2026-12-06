@@ -8,7 +8,7 @@
     "build": "tsc -p frontend/tsconfig.json --noEmit && vite build",
     "start": "NODE_ENV=production tsx server.ts",
     "lint": "tsc -p frontend/tsconfig.json --noEmit && tsc -p tsconfig.server.json --noEmit",
-    "test": "vitest run && tsx --test frontend/src/features/builder/builderModel.test.ts frontend/src/features/builder/draftStorage.test.ts frontend/src/components/motionUtils.test.ts"
+    "test": "vitest run && tsx --test frontend/src/features/builder/builderModel.test.ts frontend/src/features/builder/draftStorage.test.ts frontend/src/components/motionUtils.test.ts frontend/src/three/resumeSheetGeometry.test.ts frontend/src/three/scrollChoreography.test.ts"
   },
   "dependencies": {
     "@react-three/fiber": "^8.17.10",
