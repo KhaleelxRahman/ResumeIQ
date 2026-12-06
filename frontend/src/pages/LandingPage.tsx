@@ -101,6 +101,9 @@ export function LandingPage() {
   const [explicitMode, setExplicitMode] = useState<StageMode | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isDesktopViewport, setIsDesktopViewport] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true,
+  );
   const [annotation, setAnnotation] = useState<BeatAnnotation>(() =>
     getBeatAnnotation(0, null),
   );
@@ -118,11 +121,18 @@ export function LandingPage() {
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setPrefersReducedMotion(mq.matches);
-    sync();
-    mq.addEventListener?.('change', sync);
-    return () => mq.removeEventListener?.('change', sync);
+    const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const desktopMq = window.matchMedia('(min-width: 768px)');
+    const syncPrefs = () => setPrefersReducedMotion(reducedMq.matches);
+    const syncViewport = () => setIsDesktopViewport(desktopMq.matches || window.innerWidth >= 768);
+    syncPrefs();
+    syncViewport();
+    reducedMq.addEventListener?.('change', syncPrefs);
+    desktopMq.addEventListener?.('change', syncViewport);
+    return () => {
+      reducedMq.removeEventListener?.('change', syncPrefs);
+      desktopMq.removeEventListener?.('change', syncViewport);
+    };
   }, []);
 
   const registerInvalidate = useCallback((fn: () => void) => {
@@ -189,7 +199,7 @@ export function LandingPage() {
   );
 
   const handleSceneJump = useCallback(
-    (sceneId: StorySceneId) => {
+    (sceneId: StorySceneId, focusTarget = false) => {
       explicitModeRef.current = null;
       setExplicitMode(null);
 
@@ -199,10 +209,13 @@ export function LandingPage() {
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
           block: 'start',
         });
+        if (focusTarget) {
+          targetEl.focus({ preventScroll: true });
+        }
       }
 
       const sceneSpec = STORY_SCENES.find((s) => s.id === sceneId);
-      if (prefersReducedMotion && sceneSpec) {
+      if ((!scrollTriggerRef.current || prefersReducedMotion) && sceneSpec) {
         const midpoint = (sceneSpec.start + sceneSpec.end) / 2;
         scrollProgressRef.current = midpoint;
         setScrollProgress(midpoint);
@@ -242,8 +255,8 @@ export function LandingPage() {
       return;
     }
 
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || window.innerWidth < 768) {
+    if (prefersReducedMotion || !isDesktopViewport) {
+      scrollTriggerRef.current = null;
       return;
     }
 
@@ -266,11 +279,20 @@ export function LandingPage() {
       applyScrollProgress(trigger.progress);
     }, trackEl);
 
+    let resizeObserver: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => {
+        scrollTriggerRef.current?.refresh();
+      });
+      resizeObserver.observe(trackEl);
+    }
+
     return () => {
+      resizeObserver?.disconnect();
       scrollTriggerRef.current = null;
       ctx.revert();
     };
-  }, [applyScrollProgress]);
+  }, [applyScrollProgress, isDesktopViewport, prefersReducedMotion]);
 
   const displayedRoles = roles.length > 0 ? roles : FALLBACK_ROLES;
   const activeSceneId = annotation.sceneId;
@@ -282,7 +304,7 @@ export function LandingPage() {
     return `border-l-2 pl-5 transition-opacity duration-200 ${
       isActive
         ? 'border-[#F0A35A] opacity-100'
-        : 'border-[rgba(245,243,239,0.14)] lg:opacity-75'
+        : 'border-[rgba(245,243,239,0.16)] lg:opacity-85'
     }`;
   };
 
@@ -327,7 +349,7 @@ export function LandingPage() {
                 href="#scene-action"
                 onClick={(e) => {
                   e.preventDefault();
-                  handleSceneJump('action');
+                  handleSceneJump('action', true);
                 }}
                 className="inline-flex min-h-[44px] items-center text-xs font-medium tracking-wide text-[#A5A3A5] underline decoration-[rgba(245,243,239,0.28)] underline-offset-4 transition-colors hover:text-[#F5F3EF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F0A35A]"
               >
@@ -499,9 +521,10 @@ export function LandingPage() {
             {/* Scene 06 — Action (85-100%) */}
             <section
               id="scene-action"
+              tabIndex={-1}
               aria-label="Scene 6: Analyze your resume"
               data-story-scene="action"
-              className="lg:flex lg:min-h-[88vh] lg:flex-col lg:justify-center lg:pt-16 lg:pb-28"
+              className="focus:outline-none lg:flex lg:min-h-[88vh] lg:flex-col lg:justify-center lg:pt-16 lg:pb-28"
             >
               <div className={sceneClassName('action')}>
                 <p className="font-mono-tabular text-xs font-medium text-[#F0A35A]">

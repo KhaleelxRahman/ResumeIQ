@@ -29,47 +29,67 @@ function getReducedMotionPreference(): boolean {
  */
 export function useSmoothScroll(enabled = true) {
   useEffect(() => {
-    if (!enabled || typeof window === 'undefined') return;
-    const prefersReduced = getReducedMotionPreference();
-    if (
-      !shouldEnableSmoothMotion({
-        prefersReducedMotion: prefersReduced,
-        viewportWidth: window.innerWidth,
-      }) ||
-      window.innerWidth < 768
-    ) {
+    if (!enabled || typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
       return;
     }
 
-    ensureScrollTrigger();
+    const desktopMq = window.matchMedia('(min-width: 768px)');
+    const reducedMq = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
+    let lenis: Lenis | null = null;
+    let tick: ((time: number) => void) | null = null;
 
-    lenis.on('scroll', ScrollTrigger.update);
-
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-
-    const handleResize = () => {
-      if (window.innerWidth < 768) {
+    const teardown = () => {
+      if (tick) {
         gsap.ticker.remove(tick);
+        tick = null;
+      }
+      if (lenis) {
         lenis.destroy();
+        lenis = null;
       }
     };
-    window.addEventListener('resize', handleResize);
+
+    const sync = () => {
+      const shouldRun =
+        desktopMq.matches &&
+        shouldEnableSmoothMotion({
+          prefersReducedMotion: reducedMq.matches,
+          viewportWidth: window.innerWidth,
+        });
+
+      if (!shouldRun) {
+        teardown();
+        return;
+      }
+
+      if (lenis) return;
+
+      ensureScrollTrigger();
+      lenis = new Lenis({
+        duration: 1.05,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+
+      lenis.on('scroll', ScrollTrigger.update);
+
+      tick = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    };
+
+    sync();
+    desktopMq.addEventListener?.('change', sync);
+    reducedMq.addEventListener?.('change', sync);
 
     return () => {
-      window.removeEventListener('resize', handleResize);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      desktopMq.removeEventListener?.('change', sync);
+      reducedMq.removeEventListener?.('change', sync);
+      teardown();
     };
   }, [enabled]);
 }

@@ -85,6 +85,14 @@ export function AppLayout({ children }: { children: ReactNode }) {
 
             {/* Zone 3: Primary CTA & Mobile Toggle */}
             <div className="flex shrink-0 items-center gap-3">
+              <a
+                href="/download-demo"
+                download="ResumeIQ_Final_Demo.mp4"
+                className="hidden min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 text-xs font-medium text-[var(--text-primary)] transition-all hover:border-[var(--accent-primary)] md:inline-flex"
+                title="Download 8-minute Full HD Demo Video (MP4)"
+              >
+                <span>Demo Video (8m)</span>
+              </a>
               <Link
                 to="/analyze"
                 className="hidden min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--radius-md)] bg-[var(--accent-primary)] px-4 text-xs font-semibold text-[var(--text-on-accent)] shadow-sm transition-all duration-150 hover:bg-[var(--accent-primary-hover)] active:scale-[0.98] md:inline-flex"
@@ -159,6 +167,8 @@ export function AppLayout({ children }: { children: ReactNode }) {
               <Link to="/builder" className="hover:text-[var(--text-primary)] transition-colors">Builder</Link>
               <Link to="/history" className="hover:text-[var(--text-primary)] transition-colors">History</Link>
               <Link to="/about" className="hover:text-[var(--text-primary)] transition-colors">Methodology</Link>
+              <a href="/download-demo" download="ResumeIQ_Final_Demo.mp4" className="text-[var(--accent-primary)] hover:underline font-semibold transition-colors">Download Demo (8m MP4)</a>
+              <a href="/demo-video" className="hover:text-[var(--text-primary)] transition-colors">Watch Demo</a>
             </nav>
           </div>
         </footer>

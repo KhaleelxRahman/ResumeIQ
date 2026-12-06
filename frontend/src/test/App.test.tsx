@@ -277,4 +277,43 @@ describe('ResumeIQ Phase 4 Frontend Shell', () => {
     expect(docTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.queryByTestId('fallback-layers-overlay')).not.toBeInTheDocument();
   });
+
+  it('moves keyboard focus to Scene 06 on Skip to analyze and syncs mobile story rail jumps', async () => {
+    Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 390 });
+    window.matchMedia = vi.fn().mockImplementation(() => ({
+      matches: false,
+      media: '',
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+    Element.prototype.scrollIntoView = vi.fn();
+
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockImplementation(() => Promise.resolve(new Response(JSON.stringify({ roles: [] }), { status: 200 }))),
+    );
+
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    const skipAnalyze = screen.getByRole('link', { name: /Skip to analyze/i });
+    fireEvent.click(skipAnalyze);
+
+    const actionSection = document.getElementById('scene-action');
+    expect(actionSection).not.toBeNull();
+    expect(document.activeElement).toBe(actionSection);
+
+    const scanSceneBtn = screen.getByRole('button', { name: /03\s*Scan/i });
+    fireEvent.click(scanSceneBtn);
+
+    expect(screen.getByTestId('static-prism-fallback')).toHaveAttribute('data-stage-mode', 'ats-scan');
+    expect(screen.getByTestId('static-prism-fallback')).toHaveAttribute('data-story-scene', 'scan');
+  });
 });

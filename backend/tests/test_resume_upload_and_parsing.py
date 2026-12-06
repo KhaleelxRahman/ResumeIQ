@@ -660,7 +660,6 @@ def test_small_ratio_zip_bomb_xxe_disguised_mime_and_vector_pdf(client):
     assert r_xxe.get_json()["error"]["code"] == "CORRUPTED_OR_UNSAFE_DOCUMENT"
 
     # 4. Disguised DOCX renamed to .pdf even with client Content-Type: application/pdf
-    from werkzeug.datastructures import FileStorage
     real_docx = _make_docx_bytes(with_table=False, header_contact=False)
     r_docx_as_pdf = client.post(
         "/api/resumes/upload",

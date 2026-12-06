@@ -301,7 +301,6 @@ async function startServer() {
 
   // Serve verified project demo MP4 (and static files in public/) cleanly before SPA fallback.
   const publicDir = path.resolve(__dirname, 'public');
-  let cachedDemoMeta: { filePath: string; size: number; mtimeMs: number; sha256: string } | null = null;
   const hasMp4Signature = (filePath: string): boolean => {
     try {
       const fd = fs.openSync(filePath, 'r');
@@ -351,6 +350,8 @@ async function startServer() {
     ]);
   const resolveWinningDemoMp4Meta = () =>
     inspectMp4Meta('winning', [
+      path.resolve(__dirname, 'ResumeIQ_Final_Demo.mp4'),
+      path.join(publicDir, 'ResumeIQ_Final_Demo.mp4'),
       path.join(publicDir, 'ResumeIQ_Final_Project_Demo_Winning_Verified.mp4'),
       path.resolve(__dirname, '.aistudio', 'artifacts', 'computer_use', 'ResumeIQ_Final_Project_Demo_Winning_Verified.mp4'),
       path.join(publicDir, 'ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4'),
@@ -371,6 +372,16 @@ async function startServer() {
     return '1080p Master';
   };
 
+  app.get(['/download-demo', '/download/demo', '/download-video'], (req, res, next) => {
+    const meta = resolveWinningDemoMp4Meta();
+    if (!meta) {
+      next();
+      return;
+    }
+    res.setHeader('X-Content-SHA256', meta.sha256);
+    res.download(meta.filePath, 'ResumeIQ_Final_Demo.mp4');
+  });
+
   app.get('/ResumeIQ_Final_Project_Demo_Verified.mp4', (req, res, next) => {
     const meta = resolveOriginalBaselineMp4Meta();
     if (!meta) {
@@ -379,13 +390,14 @@ async function startServer() {
     }
     res.type('video/mp4');
     res.setHeader('X-Content-SHA256', meta.sha256);
-    if (req.query.download === '1') {
+    if (req.query.download === '1' || req.query.dl === '1') {
       res.setHeader('Content-Disposition', 'attachment; filename="ResumeIQ_Final_Project_Demo_Verified.mp4"');
     }
     res.sendFile(meta.filePath);
   });
 
   const winningVideoPaths = [
+    '/ResumeIQ_Final_Demo.mp4',
     '/ResumeIQ_Final_Project_Demo_Winning_Verified.mp4',
     '/ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4',
     '/assets/ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4',
@@ -398,10 +410,10 @@ async function startServer() {
     }
     res.type('video/mp4');
     res.setHeader('X-Content-SHA256', meta.sha256);
-    if (req.query.download === '1') {
+    if (req.query.download === '1' || req.query.dl === '1') {
       res.setHeader(
         'Content-Disposition',
-        'attachment; filename="ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4"',
+        'attachment; filename="ResumeIQ_Final_Demo.mp4"',
       );
     }
     res.sendFile(meta.filePath);
@@ -415,7 +427,7 @@ async function startServer() {
     const expectedHash = meta?.sha256 ?? '';
     const formattedBytes = totalBytes.toLocaleString('en-US');
     const durationLabel = readWinningDurationLabel();
-    const videoSrc = '/ResumeIQ_Final_Project_Demo_Mohammed_Khaleel_Ur_Rahman.mp4';
+    const videoSrc = '/ResumeIQ_Final_Demo.mp4';
     res
       .status(available ? 200 : 404)
       .type('text/html; charset=utf-8')

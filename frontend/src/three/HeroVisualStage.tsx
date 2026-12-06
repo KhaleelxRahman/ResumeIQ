@@ -182,7 +182,7 @@ export function HeroVisualStage({
                     : 'text-[#A5A3A5] hover:text-[#F5F3EF]'
                 }`}
               >
-                <span className="opacity-70">{scene.code}</span>
+                <span className="opacity-90">{scene.code}</span>
                 <span>{scene.label}</span>
               </button>
             );
