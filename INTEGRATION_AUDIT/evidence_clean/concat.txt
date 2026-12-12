@@ -23,5 +23,3 @@ duration 40.0
 file '/app/applet/INTEGRATION_AUDIT/evidence_clean/frame_11.png'
 duration 40.0
 file '/app/applet/INTEGRATION_AUDIT/evidence_clean/frame_11.png'
-duration 40.0
-file '/app/applet/INTEGRATION_AUDIT/evidence_clean/frame_11.png'
