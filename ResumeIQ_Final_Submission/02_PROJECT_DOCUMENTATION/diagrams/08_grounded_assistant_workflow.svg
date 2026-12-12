@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-label="Grounded Analysis Assistant Workflow">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="820" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-08</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">Deterministic Evidence-Cited Q&amp;A Over Persisted Analysis &amp; ATS Knowledge Base</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">Grounded Analysis Assistant Workflow</text>
+
+<g filter="url(#shadow)">
+<rect x="45" y="130" width="290" height="155" rx="8" fill="#EEF4FA" stroke="#245580" stroke-width="1.6" />
+<rect x="45" y="130" width="290" height="34" rx="8" fill="#245580" />
+<rect x="45" y="150" width="290" height="14" fill="#245580" />
+<text x="59" y="152" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">1. User Question Input</text>
+<text x="59" y="184" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">ResultsPage.tsx Assistant Panel</text>
+<text x="59" y="201" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Quick suggested prompts OR</text>
+<text x="59" y="218" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  custom question (2–1000 chars)</text>
+<text x="59" y="235" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• POST /api/analyses/&lt;id&gt;/assistant</text>
+<text x="59" y="252" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Rate limited (15/min) + CSRF check</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="390" y="130" width="330" height="155" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<rect x="390" y="130" width="330" height="34" rx="8" fill="#252622" />
+<rect x="390" y="150" width="330" height="14" fill="#252622" />
+<text x="404" y="152" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">2. Ownership &amp; Context Load</text>
+<text x="404" y="184" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Verifies workspace owns Analysis</text>
+<text x="404" y="201" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Loads persisted Analysis snapshot,</text>
+<text x="404" y="218" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  ResumeVersion, SkillMatches,</text>
+<text x="404" y="235" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  Recommendations, &amp; Findings JSON</text>
+<text x="404" y="252" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Loads ResumeIQ-ATS-KB-2026.1</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="775" y="130" width="580" height="155" rx="8" fill="#FDF0ED" stroke="#E45B42" stroke-width="1.6" />
+<rect x="775" y="130" width="580" height="34" rx="8" fill="#E45B42" />
+<rect x="775" y="150" width="580" height="14" fill="#E45B42" />
+<text x="789" y="152" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">3. Deterministic Intent Routing (assistant_service.py)</text>
+<text x="789" y="184" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Classifies normalized query keywords into grounded evaluation topics:</text>
+<text x="789" y="201" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Critical/Priority Fixes -&gt; top findings &amp; high-priority recommendations</text>
+<text x="789" y="218" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Unlisted / Skill Proof  -&gt; demonstrated_not_listed &amp; listed_only_skills</text>
+<text x="789" y="235" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Scores &amp; Deductions     -&gt; quality/ats/structure score breakdowns</text>
+<text x="789" y="252" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Missing Role Skills     -&gt; mandatory_skill_gaps &amp; learning priorities</text>
+<text x="789" y="269" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Bullet Rewrites / Rules -&gt; action-verb patterns &amp; KB citations</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="45" y="355" width="420" height="215" rx="8" fill="#FCEFEE" stroke="#B9382F" stroke-width="1.6" />
+<rect x="45" y="355" width="420" height="34" rx="8" fill="#B9382F" />
+<rect x="45" y="375" width="420" height="14" fill="#B9382F" />
+<text x="59" y="377" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Strict Grounding &amp; Anti-Hallucination Rules</text>
+<text x="451" y="377" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">ZERO LLM</text>
+<text x="59" y="409" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Zero external LLM / OpenAI / Gemini API calls</text>
+<text x="59" y="426" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Never invents skills, degrees, internships, or metrics</text>
+<text x="59" y="443" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Every claim references concrete stored values</text>
+<text x="59" y="460" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  (e.g., exact Quality 0–100, ATS 0–100, finding IDs)</text>
+<text x="59" y="477" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Citations use verified rules from</text>
+<text x="59" y="494" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  resumeiq_ats_rules.json (21 categories, 22 rules)</text>
+<text x="59" y="511" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  e.g., ATS-FMT-001, ATS-SKL-001, ATS-SCR-001</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="515" y="355" width="410" height="215" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="515" y="355" width="410" height="34" rx="8" fill="#2E6F4E" />
+<rect x="515" y="375" width="410" height="14" fill="#2E6F4E" />
+<text x="529" y="377" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Structured AssistantResponseDTO</text>
+<text x="911" y="377" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">DTO OUTPUT</text>
+<text x="529" y="409" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">1. analysis_id (UUID)</text>
+<text x="529" y="426" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">2. answer (factual multiline explanation)</text>
+<text x="529" y="443" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">3. evidence_used[] (exact bullets from resume/DB)</text>
+<text x="529" y="460" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">4. cited_rules[] (rule_id, title, category, tier)</text>
+<text x="529" y="477" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">5. suggested_prompts[] (3 context follow-ups)</text>
+<text x="529" y="494" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">6. grounding_notice (explicit scope &amp; honesty</text>
+<text x="529" y="511" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   disclosure rendered below every answer)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="975" y="355" width="380" height="215" rx="8" fill="#F3F0E7" stroke="#245580" stroke-width="1.6" />
+<rect x="975" y="355" width="380" height="34" rx="8" fill="#245580" />
+<rect x="975" y="375" width="380" height="14" fill="#245580" />
+<text x="989" y="377" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">UI Transparency Rendering</text>
+<text x="1341" y="377" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">UI PANEL</text>
+<text x="989" y="409" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">ResultsPage.tsx renders 4 distinct blocks:</text>
+<text x="989" y="426" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Grounded Answer prose</text>
+<text x="989" y="443" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• &#x27;Evidence Used From This Analysis&#x27; list</text>
+<text x="989" y="460" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• &#x27;Cited Knowledge Base Rules&#x27; chips</text>
+<text x="989" y="477" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  with confidence tier labels</text>
+<text x="989" y="494" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Persistent grounding_notice footer</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="45" y="625" width="1310" height="110" rx="8" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.6" />
+<rect x="45" y="625" width="1310" height="34" rx="8" fill="#B8641E" />
+<rect x="45" y="645" width="1310" height="14" fill="#B8641E" />
+<text x="59" y="647" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Knowledge Base Foundation: ResumeIQ-ATS-KB-2026.1 (backend/app/data/resumeiq_ats_rules.json)</text>
+<text x="59" y="679" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">21 curated categories · 22 verified rules sourced from Lever, Greenhouse, Workday, Oracle Taleo, SAP SuccessFactors, Harvard OCS, MIT CAPD,</text>
+<text x="59" y="696" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">U.S. EEOC, India DPDP Act 2023 (Rules Nov 2025), and EU GDPR Art. 22. Provides deterministic explainability with zero unverified claims.</text>
+</g>
+<line x1="335" y1="207" x2="390" y2="207" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<line x1="720" y1="207" x2="775" y2="207" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<line x1="1065" y1="285" x2="720" y2="355" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="842.6" y="306.0" width="154.7" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="920.0" y="319.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">Queries Evidence + KB</text>
+<line x1="465" y1="462" x2="515" y2="462" stroke="#B9382F" stroke-width="1.8"  marker-end="url(#arrow-red)" />
+<rect x="456.2" y="434.0" width="67.6" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="490.0" y="447.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#B9382F">Enforces</text>
+<line x1="925" y1="462" x2="975" y2="462" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<rect x="916.2" y="434.0" width="67.6" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="950.0" y="447.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#245580">HTTP 200</text>
+<line x1="700" y1="625" x2="700" y2="570" stroke="#B8641E" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="656.1" y="586.0" width="87.7" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="700.0" y="599.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#B8641E">Cites Rules</text>
+  <line x1="36" y1="778" x2="1364" y2="778" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="801" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Verified against backend/app/services/assistant_service.py, nlp/ats_rules_kb.py, and frontend/src/pages/ResultsPage.tsx.</text>
+  <text x="1364" y="801" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>

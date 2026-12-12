@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780">
+  <rect width="1400" height="780" fill="#090B0D"/>
+  <rect x="40" y="36" width="80" height="5" fill="#FF7138"/>
+  <text x="136" y="44" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#D7BD91">RESUMEIQ · 10-TABLE ENTITY-RELATIONSHIP MODEL · OBSIDIAN EDITION</text>
+  <text x="40" y="88" font-family="'Liberation Sans', Arial, sans-serif" font-size="30" font-weight="700" fill="#F4F1E9">Normalized SQLAlchemy Schema &amp; Cascade Integrity</text>
+  <line x1="40" y1="112" x2="1360" y2="112" stroke="#282E37" stroke-width="1.5"/>
+
+  <rect x="40" y="145" width="300" height="165" rx="10" fill="#121519" stroke="#60A5FA" stroke-width="1.5"/>
+  <text x="60" y="176" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#60A5FA">workspaces</text>
+  <text x="60" y="206" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">PK id (UUID) · UQ token_hash</text>
+  <text x="60" y="230" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">created_at, last_seen, expires_at</text>
+  <text x="60" y="264" font-family="'Liberation Sans', Arial, sans-serif" font-size="12.5" fill="#F4F1E9">Zero PII; 30-day TTL session</text>
+
+  <rect x="40" y="360" width="300" height="175" rx="10" fill="#121519" stroke="#282E37" stroke-width="1.5"/>
+  <text x="60" y="391" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#F4F1E9">resumes</text>
+  <text x="60" y="421" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">PK id · FK workspace_id (CASCADE)</text>
+  <text x="60" y="445" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">source_type · is_sample · title</text>
+  <text x="60" y="469" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">active_version_id</text>
+
+  <rect x="40" y="575" width="300" height="135" rx="10" fill="#121519" stroke="#282E37" stroke-width="1.5"/>
+  <text x="60" y="606" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#F4F1E9">job_descriptions</text>
+  <text x="60" y="636" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">PK id · FK workspace_id (CASCADE)</text>
+  <text x="60" y="660" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">title · raw_text · extracted_json</text>
+
+  <rect x="410" y="250" width="350" height="215" rx="10" fill="#121519" stroke="#D7BD91" stroke-width="1.5"/>
+  <text x="430" y="281" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#D7BD91">resume_versions</text>
+  <text x="430" y="311" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">PK id · FK resume_id (CASCADE)</text>
+  <text x="430" y="335" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">version_number · template_slug</text>
+  <text x="430" y="359" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">masked_contact_json · contact_flags</text>
+  <text x="430" y="383" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">raw_text · extraction_confidence</text>
+  <text x="430" y="407" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">parse_warnings_json</text>
+
+  <rect x="410" y="520" width="350" height="175" rx="10" fill="#121519" stroke="#282E37" stroke-width="1.5"/>
+  <text x="430" y="551" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#F4F1E9">resume_sections</text>
+  <text x="430" y="581" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">PK id · FK resume_version_id</text>
+  <text x="430" y="605" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">section_type (12 types) · order_index</text>
+  <text x="430" y="629" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">raw_heading · content_text · conf</text>
+
+  <rect x="830" y="145" width="245" height="145" rx="10" fill="#121519" stroke="#D7BD91" stroke-width="1.5"/>
+  <text x="850" y="176" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#D7BD91">job_roles (4)</text>
+  <text x="850" y="206" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">PK id · UQ slug · title</text>
+  <text x="850" y="230" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">is_core_mandatory (True)</text>
+
+  <rect x="1115" y="145" width="245" height="145" rx="10" fill="#121519" stroke="#D7BD91" stroke-width="1.5"/>
+  <text x="1135" y="176" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#D7BD91">role_skills (56)</text>
+  <text x="1135" y="206" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">PK id · FK job_role_id</text>
+  <text x="1135" y="230" font-family="'JetBrains Mono', monospace" font-size="12" fill="#B8BEC5">mandatory(2.0) | preferred(1.0)</text>
+
+  <rect x="830" y="340" width="530" height="185" rx="10" fill="#261610" stroke="#FF7138" stroke-width="1.8"/>
+  <text x="852" y="372" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" fill="#FF7138">analyses (Immutable Evaluation Snapshot)</text>
+  <text x="852" y="398" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#F4F1E9">FK workspace_id, resume_version_id (CASCADE)</text>
+  <text x="852" y="420" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#F4F1E9">FK job_role_id, job_description_id (SET NULL)</text>
+  <text x="852" y="446" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#B8BEC5">6 tracks · quality_score · ats_estimate · structure_score</text>
+  <text x="852" y="470" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#B8BEC5">extraction_confidence · skill_match_pct · JSONs · KB</text>
+
+  <rect x="830" y="560" width="255" height="150" rx="10" fill="#121519" stroke="#34D399" stroke-width="1.5"/>
+  <text x="850" y="591" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#34D399">analysis_skill_matches</text>
+  <text x="850" y="621" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#B8BEC5">FK analysis_id (CASCADE)</text>
+  <text x="850" y="645" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#B8BEC5">matched | synonym | missing</text>
+  <text x="850" y="669" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#B8BEC5">evidence_snippet + status_note</text>
+
+  <rect x="1105" y="560" width="255" height="150" rx="10" fill="#121519" stroke="#34D399" stroke-width="1.5"/>
+  <text x="1125" y="591" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#34D399">recommendations</text>
+  <text x="1125" y="621" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#B8BEC5">FK analysis_id (CASCADE)</text>
+  <text x="1125" y="645" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#B8BEC5">priority (high|med|low)</text>
+  <text x="1125" y="669" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#B8BEC5">issue · evidence · rewrite</text>
+
+  <line x1="190" y1="310" x2="190" y2="355" stroke="#60A5FA" stroke-width="2"/>
+  <line x1="340" y1="440" x2="405" y2="365" stroke="#D7BD91" stroke-width="2"/>
+  <line x1="585" y1="465" x2="585" y2="515" stroke="#B8BEC5" stroke-width="2"/>
+  <line x1="760" y1="365" x2="825" y2="415" stroke="#FF7138" stroke-width="2.2"/>
+  <line x1="1075" y1="218" x2="1110" y2="218" stroke="#D7BD91" stroke-width="2"/>
+  <line x1="955" y1="290" x2="955" y2="335" stroke="#D7BD91" stroke-width="2"/>
+  <line x1="955" y1="525" x2="955" y2="555" stroke="#34D399" stroke-width="2"/>
+  <line x1="1230" y1="525" x2="1230" y2="555" stroke="#34D399" stroke-width="2"/>
+
+  <text x="40" y="746" font-family="'JetBrains Mono', monospace" font-size="12" fill="#88909B">Verified against backend/app/models/entities.py (10 tables) &amp; 6 Alembic migrations (head e5f6a7b8c9d0)</text>
+</svg>

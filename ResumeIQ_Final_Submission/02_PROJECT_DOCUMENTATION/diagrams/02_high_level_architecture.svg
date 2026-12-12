@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-label="High-Level System Architecture (Multi-Tier)">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="900" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-02</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">Presentation, Gateway, Service, Deterministic Engine &amp; Data Layers</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">High-Level System Architecture (Multi-Tier)</text>
+
+<rect x="36" y="98" width="1328" height="150" rx="12" fill="#EEF4FA" stroke="#245580" stroke-width="1.5" stroke-dasharray="6,5" />
+<text x="52" y="122" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#245580" letter-spacing="0.8">TIER 1 — PRESENTATION &amp; CLIENT APPLICATION (REACT 18 + VITE 8 + TYPESCRIPT 5.7 + TAILWIND 4)</text>
+<g filter="url(#shadow)">
+<rect x="58" y="136" width="290" height="94" rx="8" fill="#FFFFFF" stroke="#245580" stroke-width="1.6" />
+<text x="72" y="162" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Editorial Landing &amp; 3D Stage</text>
+<text x="72" y="182" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">LandingPage.tsx, HeroPrismCanvas</text>
+<text x="72" y="199" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Three.js / R3F + StaticPrismFallback</text>
+<text x="72" y="216" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">GSAP + Lenis + Reduced Motion</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="370" y="136" width="305" height="94" rx="8" fill="#FFFFFF" stroke="#245580" stroke-width="1.6" />
+<text x="384" y="162" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Guided A4 Resume Builder</text>
+<text x="384" y="182" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">BuilderPage.tsx, builderModel.ts</text>
+<text x="384" y="199" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">11 Sections, Swiss &amp; Academic Templates</text>
+<text x="384" y="216" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">localStorage draft + live A4 sheet</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="697" y="136" width="315" height="94" rx="8" fill="#FFFFFF" stroke="#245580" stroke-width="1.6" />
+<text x="711" y="162" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Analysis, Dashboard &amp; History</text>
+<text x="711" y="182" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">AnalyzePage, ResultsPage, HistoryPage</text>
+<text x="711" y="199" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Scorecards, Audit Tabs, Skill Gaps</text>
+<text x="711" y="216" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Grounded Assistant + AboutPage</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1034" y="136" width="308" height="94" rx="8" fill="#FFFFFF" stroke="#245580" stroke-width="1.6" />
+<text x="1048" y="162" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Centralized API Client Layer</text>
+<text x="1048" y="182" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">frontend/src/lib/apiClient.ts</text>
+<text x="1048" y="199" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">types/api.ts strict TypeScript DTOs</text>
+<text x="1048" y="216" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Credentials + X-Requested-With CSRF</text>
+</g>
+<rect x="36" y="272" width="1328" height="132" rx="12" fill="#F3F0E7" stroke="#252622" stroke-width="1.5" stroke-dasharray="6,5" />
+<text x="52" y="296" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#252622" letter-spacing="0.8">TIER 2 — HTTP EDGE, PROXY, AUTHENTICATION &amp; REQUEST VALIDATION</text>
+<g filter="url(#shadow)">
+<rect x="58" y="308" width="300" height="80" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<text x="72" y="334" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Express / Vercel / Gunicorn Edge</text>
+<text x="72" y="354" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">server.ts (:3000 -&gt; :5000 proxy)</text>
+<text x="72" y="371" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">CORS allowlist + ProxyFix + HSTS/CSP</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="384" y="308" width="320" height="80" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<text x="398" y="334" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Workspace Auth &amp; CSRF Guard</text>
+<text x="398" y="354" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">auth_workspace.py (SHA-256 hash)</text>
+<text x="398" y="371" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">HttpOnly cookie + Bearer header</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="730" y="308" width="290" height="80" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<text x="744" y="334" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Sliding-Window Rate Limiter</text>
+<text x="744" y="354" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">rate_limit.py (15-20 req/min/scope)</text>
+<text x="744" y="371" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">429 Retry-After + XFF spoof guard</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1046" y="308" width="296" height="80" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<text x="1060" y="334" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Flask Blueprints &amp; Pydantic v2</text>
+<text x="1060" y="354" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">6 blueprints, 24 HTTP endpoints</text>
+<text x="1060" y="371" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">contracts.py strict DTOs + ErrorEnvelope</text>
+</g>
+<rect x="36" y="428" width="1328" height="240" rx="12" fill="#FDF0ED" stroke="#E45B42" stroke-width="1.5" stroke-dasharray="6,5" />
+<text x="52" y="452" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#E45B42" letter-spacing="0.8">TIER 3 — DOMAIN SERVICES, PARSERS, DETERMINISTIC NLP &amp; REPORT GENERATION</text>
+<g filter="url(#shadow)">
+<rect x="58" y="466" width="305" height="182" rx="8" fill="#FFFFFF" stroke="#E45B42" stroke-width="1.6" />
+<text x="72" y="492" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Document Ingestion &amp; Parsers</text>
+<text x="72" y="512" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">detector.py: 5 MB cap, magic bytes,</text>
+<text x="72" y="529" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  25 MB ZIP-bomb/XXE &amp; macro guard</text>
+<text x="72" y="546" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">pdf_parser.py: PyMuPDF block sort</text>
+<text x="72" y="563" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">docx_parser.py: python-docx XML</text>
+<text x="72" y="580" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">sectioner.py &amp; entities.py (PII mask)</text>
+<text x="72" y="597" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">storage.py: TemporaryDirectory clean</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="384" y="466" width="330" height="182" rx="8" fill="#FFFFFF" stroke="#E45B42" stroke-width="1.6" />
+<text x="398" y="492" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Deterministic Scoring &amp; Audit</text>
+<text x="398" y="512" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">scoring_service.py (Hybrid-2.1):</text>
+<text x="398" y="529" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Quality (0-100): 6 weighted facets</text>
+<text x="398" y="546" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• ATS Estimate (0-100): 30/20/35/15%</text>
+<text x="398" y="563" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Structure Score (0-100) + Confidence</text>
+<text x="398" y="580" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• 6 Candidate Tracks calibration</text>
+<text x="398" y="597" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">resume_auditor.py: 6 severity tiers</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="735" y="466" width="305" height="182" rx="8" fill="#FFFFFF" stroke="#E45B42" stroke-width="1.6" />
+<text x="749" y="492" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Skill, JD &amp; Semantic NLP</text>
+<text x="749" y="512" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">skill_matcher.py: 73 canonical skills</text>
+<text x="749" y="529" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  C++, C#, .NET, Go, R, DSA disambig.</text>
+<text x="749" y="546" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  Demonstrated vs Listed-Only proof</text>
+<text x="749" y="563" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">jd_analyzer.py: Mandatory vs Preferred</text>
+<text x="749" y="580" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">hybrid_semantic.py: TF-IDF Cosine v1</text>
+<text x="749" y="597" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  (HF BGE-small disabled by default)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1061" y="466" width="281" height="182" rx="8" fill="#FFFFFF" stroke="#E45B42" stroke-width="1.6" />
+<text x="1075" y="492" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Assistant &amp; PDF Reports</text>
+<text x="1075" y="512" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">assistant_service.py:</text>
+<text x="1075" y="529" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Intent routing over persisted DB</text>
+<text x="1075" y="546" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Cites ResumeIQ-ATS-KB-2026.1</text>
+<text x="1075" y="563" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">analysis_pdf_exporter.py:</text>
+<text x="1075" y="580" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• ReportLab multi-section PDF</text>
+<text x="1075" y="597" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">resume_pdf_exporter.py: 2 templates</text>
+</g>
+<rect x="36" y="692" width="1328" height="146" rx="12" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.5" stroke-dasharray="6,5" />
+<text x="52" y="716" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#2E6F4E" letter-spacing="0.8">TIER 4 — PERSISTENCE, SEED TAXONOMY &amp; SCHEMA MIGRATION LAYER</text>
+<g filter="url(#shadow)">
+<rect x="58" y="728" width="430" height="94" rx="8" fill="#FFFFFF" stroke="#2E6F4E" stroke-width="1.6" />
+<text x="72" y="754" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">SQLAlchemy 2.0 ORM &amp; 10-Table Schema</text>
+<text x="72" y="774" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">workspaces, resumes, resume_versions, resume_sections,</text>
+<text x="72" y="791" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">job_roles, role_skills, job_descriptions, analyses,</text>
+<text x="72" y="808" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">analysis_skill_matches, recommendations (UUID PK + CASCADE)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="512" y="728" width="405" height="94" rx="8" fill="#FFFFFF" stroke="#2E6F4E" stroke-width="1.6" />
+<text x="526" y="754" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Database Engines &amp; Alembic (6 Revisions)</text>
+<text x="526" y="774" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Dev/Test: SQLite (WAL &amp; FK PRAGMA enabled)</text>
+<text x="526" y="791" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Production: Neon PostgreSQL (psycopg 3.2 + pool_pre_ping)</text>
+<text x="526" y="808" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Head Revision: e5f6a7b8c9d0 (reversible migrations)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="941" y="728" width="401" height="94" rx="8" fill="#FFFFFF" stroke="#2E6F4E" stroke-width="1.6" />
+<text x="955" y="754" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Curated Static Data &amp; Benchmark Corpus</text>
+<text x="955" y="774" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">roles_seed.json (4 mandatory roles × 14 skills = 56)</text>
+<text x="955" y="791" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">skill_aliases.json (73 skills) &amp; ATS KB (21 cat, 22 rules)</text>
+<text x="955" y="808" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">corpus_18.json (18 anonymized QA benchmark resumes)</text>
+</g>
+<line x1="210" y1="248" x2="210" y2="308" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<line x1="210" y1="404" x2="210" y2="466" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<line x1="210" y1="668" x2="210" y2="728" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<line x1="544" y1="248" x2="544" y2="308" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<line x1="544" y1="404" x2="544" y2="466" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<line x1="544" y1="668" x2="544" y2="728" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<line x1="880" y1="248" x2="880" y2="308" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<line x1="880" y1="404" x2="880" y2="466" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<line x1="880" y1="668" x2="880" y2="728" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<line x1="1188" y1="248" x2="1188" y2="308" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<line x1="1188" y1="404" x2="1188" y2="466" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<line x1="1188" y1="668" x2="1188" y2="728" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+  <line x1="36" y1="858" x2="1364" y2="858" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="881" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Layered monolithic-backend + SPA architecture verified across frontend/src/, backend/app/, server.ts, and alembic/versions/.</text>
+  <text x="1364" y="881" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>

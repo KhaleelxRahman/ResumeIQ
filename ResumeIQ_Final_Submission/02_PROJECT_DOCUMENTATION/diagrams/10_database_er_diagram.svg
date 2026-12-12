@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="960" viewBox="0 0 1400 960" role="img" aria-label="Database Entity-Relationship Diagram (10 Normalized Tables)">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="960" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-10</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">SQLAlchemy 2.0 ORM Models &amp; Alembic Head e5f6a7b8c9d0 (SQLite Dev / Neon PostgreSQL Prod)</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">Database Entity-Relationship Diagram (10 Normalized Tables)</text>
+
+<g filter="url(#shadow)">
+<rect x="40" y="115" width="360" height="145" rx="8" fill="#EEF4FA" stroke="#245580" stroke-width="1.6" />
+<rect x="40" y="115" width="360" height="34" rx="8" fill="#245580" />
+<rect x="40" y="135" width="360" height="14" fill="#245580" />
+<text x="54" y="137" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">workspaces</text>
+<text x="386" y="137" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">SESSION</text>
+<text x="54" y="169" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="54" y="186" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">UQ  token_hash : String(64) [IDX]</text>
+<text x="54" y="203" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    created_at : DateTime(TZ)</text>
+<text x="54" y="220" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    last_seen_at : DateTime(TZ)</text>
+<text x="54" y="237" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    expires_at : DateTime(TZ)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="520" y="115" width="360" height="145" rx="8" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.6" />
+<rect x="520" y="115" width="360" height="34" rx="8" fill="#B8641E" />
+<rect x="520" y="135" width="360" height="14" fill="#B8641E" />
+<text x="534" y="137" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">job_roles</text>
+<text x="866" y="137" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">4 ROLES</text>
+<text x="534" y="169" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="534" y="186" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">UQ  slug : String(64) [IDX]</text>
+<text x="534" y="203" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    title : String(120)</text>
+<text x="534" y="220" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    category : String(64)</text>
+<text x="534" y="237" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    is_core_mandatory : Boolean</text>
+<text x="534" y="254" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    description : Text</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="970" y="115" width="390" height="165" rx="8" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.6" />
+<rect x="970" y="115" width="390" height="34" rx="8" fill="#B8641E" />
+<rect x="970" y="135" width="390" height="14" fill="#B8641E" />
+<text x="984" y="137" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">role_skills</text>
+<text x="1346" y="137" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">56 SKILLS</text>
+<text x="984" y="169" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="984" y="186" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  job_role_id -&gt; job_roles.id [CASCADE]</text>
+<text x="984" y="203" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    skill_name : String(100)</text>
+<text x="984" y="220" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    canonical_key : String(100) [IDX]</text>
+<text x="984" y="237" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    category : String(64)</text>
+<text x="984" y="254" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    requirement_level : Enum(mandatory|preferred)</text>
+<text x="984" y="271" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    weight : Float | learning_priority : Int</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="40" y="340" width="390" height="185" rx="8" fill="#FFFFFF" stroke="#090B0D" stroke-width="1.6" />
+<rect x="40" y="340" width="390" height="34" rx="8" fill="#090B0D" />
+<rect x="40" y="360" width="390" height="14" fill="#090B0D" />
+<text x="54" y="362" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">resumes</text>
+<text x="416" y="362" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">CONTAINER</text>
+<text x="54" y="394" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="54" y="411" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  workspace_id -&gt; workspaces.id [CASCADE, NULL]</text>
+<text x="54" y="428" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    source_type : Enum(upload_pdf|docx|builder|sample)</text>
+<text x="54" y="445" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    is_sample : Boolean [IDX]</text>
+<text x="54" y="462" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    title : String(160)</text>
+<text x="54" y="479" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    active_version_id : UUID (nullable)</text>
+<text x="54" y="496" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    created_at, updated_at : DateTime(TZ)</text>
+<text x="54" y="513" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">IDX ix_resumes_workspace_created</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="495" y="325" width="430" height="235" rx="8" fill="#FFFFFF" stroke="#090B0D" stroke-width="1.6" />
+<rect x="495" y="325" width="430" height="34" rx="8" fill="#090B0D" />
+<rect x="495" y="345" width="430" height="14" fill="#090B0D" />
+<text x="509" y="347" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">resume_versions</text>
+<text x="911" y="347" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">VERSIONS</text>
+<text x="509" y="379" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="509" y="396" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  resume_id -&gt; resumes.id [CASCADE, IDX]</text>
+<text x="509" y="413" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    version_number : Int | template_slug : Str(64)</text>
+<text x="509" y="430" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    file_name : Str(255) | file_size_bytes : Int</text>
+<text x="509" y="447" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    candidate_label : Str(120)</text>
+<text x="509" y="464" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    contact_flags_json : JSON</text>
+<text x="509" y="481" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    masked_contact_json : JSON</text>
+<text x="509" y="498" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    structured_payload_json : JSON</text>
+<text x="509" y="515" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    raw_text : Text | word_count : Int</text>
+<text x="509" y="532" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    extraction_confidence : Float</text>
+<text x="509" y="549" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    parse_warnings_json : JSON | created_at</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="985" y="355" width="375" height="165" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<rect x="985" y="355" width="375" height="34" rx="8" fill="#252622" />
+<rect x="985" y="375" width="375" height="14" fill="#252622" />
+<text x="999" y="377" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">resume_sections</text>
+<text x="1346" y="377" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">SECTIONS</text>
+<text x="999" y="409" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="999" y="426" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  resume_version_id -&gt; resume_versions.id</text>
+<text x="999" y="443" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    section_type : String(48) [CASCADE, IDX]</text>
+<text x="999" y="460" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    raw_heading : String(120)</text>
+<text x="999" y="477" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    content_text : Text</text>
+<text x="999" y="494" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    confidence : Float</text>
+<text x="999" y="511" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    order_index : Integer</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="40" y="625" width="360" height="165" rx="8" fill="#F3F0E7" stroke="#252622" stroke-width="1.6" />
+<rect x="40" y="625" width="360" height="34" rx="8" fill="#252622" />
+<rect x="40" y="645" width="360" height="14" fill="#252622" />
+<text x="54" y="647" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">job_descriptions</text>
+<text x="386" y="647" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">CUSTOM JD</text>
+<text x="54" y="679" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="54" y="696" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  workspace_id -&gt; workspaces.id [CASCADE]</text>
+<text x="54" y="713" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    title : String(160)</text>
+<text x="54" y="730" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    raw_text : Text</text>
+<text x="54" y="747" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    extracted_requirements_json : JSON</text>
+<text x="54" y="764" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    created_at : DateTime(TZ)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="450" y="600" width="485" height="290" rx="8" fill="#FDF0ED" stroke="#E45B42" stroke-width="1.6" />
+<rect x="450" y="600" width="485" height="34" rx="8" fill="#E45B42" />
+<rect x="450" y="620" width="485" height="14" fill="#E45B42" />
+<text x="464" y="622" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">analyses</text>
+<text x="921" y="622" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">SNAPSHOT</text>
+<text x="464" y="654" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="464" y="671" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  workspace_id -&gt; workspaces.id [CASCADE, IDX]</text>
+<text x="464" y="688" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  resume_version_id -&gt; resume_versions.id [CASCADE]</text>
+<text x="464" y="705" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  job_role_id -&gt; job_roles.id [SET NULL]</text>
+<text x="464" y="722" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  job_description_id -&gt; job_descriptions.id [SET NULL]</text>
+<text x="464" y="739" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    experience_track : Enum(6 tracks)</text>
+<text x="464" y="756" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    quality_score, ats_estimate, structure_score : Int</text>
+<text x="464" y="773" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    extraction_confidence : Float | status : Str(32)</text>
+<text x="464" y="790" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    skill_match_pct : Float | target_label : Str(160)</text>
+<text x="464" y="807" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    quality_breakdown_json, ats_breakdown_json : JSON</text>
+<text x="464" y="824" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    findings_json, skill_evidence_summary_json : JSON</text>
+<text x="464" y="841" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    job_match_breakdown_json : JSON</text>
+<text x="464" y="858" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    rule_set_version, engine_version | created_at</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="985" y="565" width="375" height="168" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="985" y="565" width="375" height="34" rx="8" fill="#2E6F4E" />
+<rect x="985" y="585" width="375" height="14" fill="#2E6F4E" />
+<text x="999" y="587" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">analysis_skill_matches</text>
+<text x="1346" y="587" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">SKILL GAPS</text>
+<text x="999" y="619" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="999" y="636" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  analysis_id -&gt; analyses.id [CASCADE]</text>
+<text x="999" y="653" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    skill_name, canonical_key : Str(100)</text>
+<text x="999" y="670" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    category : Str(64) | requirement_level : Enum</text>
+<text x="999" y="687" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    match_status : Enum(matched|syn|uncertain|missing)</text>
+<text x="999" y="704" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    evidence_section, evidence_snippet, status_note</text>
+<text x="999" y="721" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    learning_priority : Int | IDX analysis_status</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="985" y="750" width="375" height="150" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="985" y="750" width="375" height="34" rx="8" fill="#2E6F4E" />
+<rect x="985" y="770" width="375" height="14" fill="#2E6F4E" />
+<text x="999" y="772" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">recommendations</text>
+<text x="1346" y="772" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">FEEDBACK</text>
+<text x="999" y="804" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">PK  id : UUID</text>
+<text x="999" y="821" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">FK  analysis_id -&gt; analyses.id [CASCADE]</text>
+<text x="999" y="838" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    priority : Enum(high|medium|low)</text>
+<text x="999" y="855" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    category : Str(64) | issue : Str(220)</text>
+<text x="999" y="872" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    evidence, why_it_matters, suggested_impr : Text</text>
+<text x="999" y="889" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">    example_rewrite : Text (nullable)</text>
+</g>
+<line x1="880" y1="188" x2="970" y2="188" stroke="#B8641E" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="897.0" y="160.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="925.0" y="173.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#B8641E">1 : N</text>
+<line x1="220" y1="260" x2="220" y2="340" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<rect x="162.8" y="288.0" width="114.5" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="220.0" y="301.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#245580">1 : N (CASCADE)</text>
+<line x1="430" y1="430" x2="495" y2="430" stroke="#090B0D" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="434.0" y="400.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="462.0" y="413.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#090B0D">1 : N</text>
+<line x1="925" y1="435" x2="985" y2="435" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="927.0" y="406.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="955.0" y="419.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#252622">1 : N</text>
+<path d="M 110 260 L 110 300 L 20 300 L 20 705 L 40 705" fill="none" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<rect x="37.0" y="563.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="65.0" y="576.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#245580">1 : N</text>
+<line x1="400" y1="710" x2="450" y2="710" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="397.0" y="680.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="425.0" y="693.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#252622">0..N</text>
+<line x1="692" y1="560" x2="692" y2="600" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<rect x="664.0" y="568.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="692.0" y="581.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#E45B42">1 : N</text>
+<path d="M 700 260 L 700 298 L 952 298 L 952 630 L 935 630" fill="none" stroke="#B8641E" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="811.2" y="274.0" width="67.6" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="845.0" y="287.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#B8641E">SET NULL</text>
+<line x1="935" y1="675" x2="985" y2="665" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="932.0" y="638.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="960.0" y="651.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">1 : N</text>
+<line x1="935" y1="805" x2="985" y2="825" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="932.0" y="783.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="960.0" y="796.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">1 : N</text>
+  <line x1="36" y1="918" x2="1364" y2="918" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="941" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Verified against backend/app/models/entities.py &amp; 6 Alembic migrations (head e5f6a7b8c9d0; studio_* tables cleanly dropped).</text>
+  <text x="1364" y="941" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>

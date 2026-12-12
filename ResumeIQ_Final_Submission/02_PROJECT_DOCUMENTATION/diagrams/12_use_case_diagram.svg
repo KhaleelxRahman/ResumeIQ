@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img" aria-label="UML Use Case Diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="860" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-12</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">Student &amp; Academic Reviewer Capabilities Within the ResumeIQ System Boundary</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">UML Use Case Diagram</text>
+
+<rect x="265" y="105" width="870" height="690" rx="12" fill="#F3F0E7" stroke="#090B0D" stroke-width="1.5"  />
+<text x="281" y="129" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#090B0D" letter-spacing="0.8">RESUMEIQ SYSTEM BOUNDARY</text>
+<circle cx="125" cy="290" r="22" fill="#FDF0ED" stroke="#090B0D" stroke-width="2" />
+<line x1="125" y1="312" x2="125" y2="370" stroke="#090B0D" stroke-width="2.2" />
+<line x1="97" y1="334" x2="153" y2="334" stroke="#090B0D" stroke-width="2.2" />
+<line x1="125" y1="370" x2="103" y2="408" stroke="#090B0D" stroke-width="2.2" />
+<line x1="125" y1="370" x2="147" y2="408" stroke="#090B0D" stroke-width="2.2" />
+<text x="125" y="432" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Student / Candidate</text>
+<text x="125" y="450" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Primary User</text>
+<circle cx="1275" cy="340" r="22" fill="#FDF0ED" stroke="#090B0D" stroke-width="2" />
+<line x1="1275" y1="362" x2="1275" y2="420" stroke="#090B0D" stroke-width="2.2" />
+<line x1="1247" y1="384" x2="1303" y2="384" stroke="#090B0D" stroke-width="2.2" />
+<line x1="1275" y1="420" x2="1253" y2="458" stroke="#090B0D" stroke-width="2.2" />
+<line x1="1275" y1="420" x2="1297" y2="458" stroke="#090B0D" stroke-width="2.2" />
+<text x="1275" y="482" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="14" font-weight="700" fill="#090B0D">Academic Reviewer</text>
+<text x="1275" y="500" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Evaluator / Auditor</text>
+<ellipse cx="465" cy="165" rx="165" ry="34" fill="#EEF4FA" stroke="#245580" stroke-width="1.7" filter="url(#shadow)" />
+<text x="465" y="161" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-01 Manage Workspace Session</text>
+<text x="465" y="178" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">Auto-init / Clear All Data</text>
+<line x1="158" y1="340" x2="300" y2="165" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="465" cy="245" rx="165" ry="34" fill="#FDF0ED" stroke="#E45B42" stroke-width="1.7" filter="url(#shadow)" />
+<text x="465" y="241" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-02 Upload PDF / DOCX Resume</text>
+<text x="465" y="258" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">Max 5 MB + Parse Preview Edit</text>
+<line x1="158" y1="340" x2="300" y2="245" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="465" cy="325" rx="165" ry="34" fill="#FDF0ED" stroke="#E45B42" stroke-width="1.7" filter="url(#shadow)" />
+<text x="465" y="321" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-03 Build &amp; Version Resume</text>
+<text x="465" y="338" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">Swiss / Academic A4 + PDF Export</text>
+<line x1="158" y1="340" x2="300" y2="325" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="465" cy="405" rx="165" ry="34" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.7" filter="url(#shadow)" />
+<text x="465" y="401" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-04 Run General Resume Audit</text>
+<text x="465" y="418" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">Quality 0-100 + Structure + Audit</text>
+<line x1="158" y1="340" x2="300" y2="405" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="465" cy="485" rx="165" ry="34" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.7" filter="url(#shadow)" />
+<text x="465" y="481" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-05 Target Role / JD ATS Match</text>
+<text x="465" y="498" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">4 Roles, Custom JD, 6 Tracks</text>
+<line x1="158" y1="340" x2="300" y2="485" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="465" cy="565" rx="165" ry="34" fill="#FFFFFF" stroke="#090B0D" stroke-width="1.7" filter="url(#shadow)" />
+<text x="465" y="561" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-06 Review Skill Proof &amp; Gaps</text>
+<text x="465" y="578" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">Matched / Synonym / Not in Text</text>
+<line x1="158" y1="340" x2="300" y2="565" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="465" cy="645" rx="165" ry="34" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.7" filter="url(#shadow)" />
+<text x="465" y="641" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-07 Ask Grounded Assistant</text>
+<text x="465" y="658" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">Evidence + ATS-KB-2026.1 Citations</text>
+<line x1="158" y1="340" x2="300" y2="645" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="465" cy="725" rx="165" ry="34" fill="#FFFFFF" stroke="#245580" stroke-width="1.7" filter="url(#shadow)" />
+<text x="465" y="721" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-08 Export PDF Report &amp; History</text>
+<text x="465" y="738" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">Compare Versions + ReportLab PDF</text>
+<line x1="158" y1="340" x2="300" y2="725" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="930" cy="225" rx="165" ry="34" fill="#FFFFFF" stroke="#252622" stroke-width="1.7" filter="url(#shadow)" />
+<text x="930" y="221" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-09 Inspect Synthetic Samples</text>
+<text x="930" y="238" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">Read-only Web &amp; Data Track Demos</text>
+<line x1="1240" y1="390" x2="1095" y2="225" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="930" cy="355" rx="165" ry="34" fill="#FFFFFF" stroke="#252622" stroke-width="1.7" filter="url(#shadow)" />
+<text x="930" y="351" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-10 Inspect Scoring Rubric</text>
+<text x="930" y="368" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">Transparent Category Deductions</text>
+<line x1="1240" y1="390" x2="1095" y2="355" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="930" cy="485" rx="165" ry="34" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.7" filter="url(#shadow)" />
+<text x="930" y="481" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-11 Verify Cited ATS Rules</text>
+<text x="930" y="498" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">21 Categories / 22 Rules Source</text>
+<line x1="1240" y1="390" x2="1095" y2="485" stroke="#252622" stroke-width="1.3" />
+<ellipse cx="930" cy="615" rx="165" ry="34" fill="#FFFFFF" stroke="#252622" stroke-width="1.7" filter="url(#shadow)" />
+<text x="930" y="611" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#090B0D">UC-12 Audit Health &amp; Endpoints</text>
+<text x="930" y="628" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.2" fill="#5A5C56">GET /api/health &amp; Documentation</text>
+<line x1="1240" y1="390" x2="1095" y2="615" stroke="#252622" stroke-width="1.3" />
+<line x1="465" y1="519" x2="465" y2="531" stroke="#E45B42" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-accent)" />
+<rect x="491.1" y="513.0" width="87.7" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="535.0" y="526.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#E45B42">&lt;&lt;include&gt;&gt;</text>
+<line x1="630" y1="405" x2="765" y2="355" stroke="#2E6F4E" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-sage)" />
+<rect x="661.1" y="353.0" width="87.7" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="705.0" y="366.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">&lt;&lt;include&gt;&gt;</text>
+<line x1="630" y1="645" x2="765" y2="485" stroke="#B8641E" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+<rect x="674.1" y="553.0" width="87.7" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="718.0" y="566.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#B8641E">&lt;&lt;include&gt;&gt;</text>
+  <line x1="36" y1="818" x2="1364" y2="818" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="841" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">All 12 use cases map directly to live routes and backend services verified in frontend/src/pages/ and backend/app/api/.</text>
+  <text x="1364" y="841" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>

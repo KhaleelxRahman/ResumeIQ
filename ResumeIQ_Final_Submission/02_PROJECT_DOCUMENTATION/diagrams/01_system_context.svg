@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-label="System Context Diagram (Level 0)">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="820" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-01</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">External Actors, Core Platform &amp; Persistence Boundaries</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">System Context Diagram (Level 0)</text>
+
+<rect x="325" y="115" width="705" height="620" rx="12" fill="#F3F0E7" stroke="#E45B42" stroke-width="1.5" stroke-dasharray="6,5" />
+<text x="341" y="139" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#5A5C56" letter-spacing="0.8">RESUMEIQ SYSTEM BOUNDARY (VERCEL SPA + FLASK 3 / EXPRESS RUNTIME)</text>
+<g filter="url(#shadow)">
+<rect x="45" y="190" width="235" height="155" rx="8" fill="#EEF4FA" stroke="#245580" stroke-width="1.6" />
+<rect x="45" y="190" width="235" height="34" rx="8" fill="#245580" />
+<rect x="45" y="210" width="235" height="14" fill="#245580" />
+<text x="59" y="212" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Student / Candidate</text>
+<text x="266" y="212" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">ACTOR</text>
+<text x="59" y="244" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Uploads PDF or DOCX resume</text>
+<text x="59" y="261" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Builds A4 resumes &amp; versions</text>
+<text x="59" y="278" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Evaluates Quality, ATS &amp; Gaps</text>
+<text x="59" y="295" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Queries Grounded Assistant</text>
+<text x="59" y="312" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Downloads PDF reports</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="45" y="440" width="235" height="145" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<rect x="45" y="440" width="235" height="34" rx="8" fill="#252622" />
+<rect x="45" y="460" width="235" height="14" fill="#252622" />
+<text x="59" y="462" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Academic Reviewer</text>
+<text x="266" y="462" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">ACTOR</text>
+<text x="59" y="494" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Evaluates SkillOrbit 5 modules</text>
+<text x="59" y="511" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Inspects sample resumes</text>
+<text x="59" y="528" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Audits deterministic scoring</text>
+<text x="59" y="545" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Reviews rubric &amp; citations</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="375" y="175" width="610" height="140" rx="8" fill="#FFFFFF" stroke="#090B0D" stroke-width="1.6" />
+<rect x="375" y="175" width="610" height="34" rx="8" fill="#090B0D" />
+<rect x="375" y="195" width="610" height="14" fill="#090B0D" />
+<text x="389" y="197" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">ResumeIQ Web Application (React 18 + Vite + Three.js / R3F)</text>
+<text x="971" y="197" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">FRONTEND</text>
+<text x="389" y="229" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Routes: / (3D Stage), /builder, /analyze, /results, /history, /about</text>
+<text x="389" y="246" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Central apiClient.ts with credentials + X-Requested-With CSRF header</text>
+<text x="389" y="263" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Accessible WCAG 2.1 AA dark/paper surfaces, reduced-motion fallback</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="375" y="355" width="610" height="170" rx="8" fill="#FDF0ED" stroke="#E45B42" stroke-width="1.6" />
+<rect x="375" y="355" width="610" height="34" rx="8" fill="#E45B42" />
+<rect x="375" y="375" width="610" height="14" fill="#E45B42" />
+<text x="389" y="377" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">ResumeIQ Evaluation &amp; Builder Core (Flask 3 + Gunicorn)</text>
+<text x="971" y="377" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">BACKEND CORE</text>
+<text x="389" y="409" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• 24 REST API endpoints under /api/* with Pydantic v2 strict validation</text>
+<text x="389" y="426" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Module 1: PyMuPDF &amp; python-docx safe extraction + sectioner + PII masking</text>
+<text x="389" y="443" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Module 2–4: Quality (0–100), ATS Estimate (0–100), Auditor, 4-Role &amp; JD Match</text>
+<text x="389" y="460" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Module 5 &amp; Builder: Grounded Assistant (ATS KB 2026.1) + ReportLab PDF Export</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="375" y="565" width="610" height="130" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="375" y="565" width="610" height="34" rx="8" fill="#2E6F4E" />
+<rect x="375" y="585" width="610" height="14" fill="#2E6F4E" />
+<text x="389" y="587" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Workspace Privacy &amp; Security Guardrails</text>
+<text x="971" y="587" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">SECURITY</text>
+<text x="389" y="619" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Anonymous workspace session cookie (HttpOnly) + SHA-256 token hash only</text>
+<text x="389" y="636" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Zero permanent raw file storage (TemporaryDirectory deleted in finally block)</text>
+<text x="389" y="653" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Per-scope sliding-window rate limiter &amp; 5 MB / 25 MB ZIP-bomb upload caps</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1090" y="185" width="270" height="165" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="1090" y="185" width="270" height="34" rx="8" fill="#2E6F4E" />
+<rect x="1090" y="205" width="270" height="14" fill="#2E6F4E" />
+<text x="1104" y="207" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">SQLite / Neon PG</text>
+<text x="1346" y="207" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">PERSISTENCE</text>
+<text x="1104" y="239" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Dev/Test: SQLite 3</text>
+<text x="1104" y="256" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Production: Neon PostgreSQL</text>
+<text x="1104" y="273" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• SQLAlchemy 2 + Alembic (6 rev)</text>
+<text x="1104" y="290" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• 10 normalized tables + cascade</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1090" y="395" width="270" height="135" rx="8" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.6" />
+<rect x="1090" y="395" width="270" height="34" rx="8" fill="#B8641E" />
+<rect x="1090" y="415" width="270" height="14" fill="#B8641E" />
+<text x="1104" y="417" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Deterministic NLP</text>
+<text x="1346" y="417" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">KNOWLEDGE BASE</text>
+<text x="1104" y="449" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• roles_seed.json (4 roles, 56 skills)</text>
+<text x="1104" y="466" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• skill_aliases.json (73 canonical)</text>
+<text x="1104" y="483" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• resumeiq_ats_rules.json (22 rules)</text>
+<text x="1104" y="500" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• HF Embeddings: OFF by default</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1090" y="565" width="270" height="130" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<rect x="1090" y="565" width="270" height="34" rx="8" fill="#252622" />
+<rect x="1090" y="585" width="270" height="14" fill="#252622" />
+<text x="1104" y="587" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Cloud &amp; Local Host</text>
+<text x="1346" y="587" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">DEPLOYMENT</text>
+<text x="1104" y="619" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Frontend: Vercel Static/SPA</text>
+<text x="1104" y="636" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Backend: Render Python Web</text>
+<text x="1104" y="653" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Dev Proxy: Node Express :3000</text>
+<text x="1104" y="670" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• External LLMs: None (0 calls)</text>
+</g>
+<line x1="280" y1="265" x2="375" y2="245" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<rect x="282.8" y="220.0" width="114.5" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="340.0" y="233.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#245580">HTTPS / Browser</text>
+<line x1="280" y1="505" x2="375" y2="285" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="287.8" y="383.0" width="94.4" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="335.0" y="396.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#252622">Demo &amp; Audit</text>
+<line x1="680" y1="315" x2="680" y2="355" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<rect x="616.0" y="323.0" width="168.1" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="700.0" y="336.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#E45B42">/api/* JSON &amp; Multipart</text>
+<line x1="680" y1="525" x2="680" y2="565" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="639.4" y="533.0" width="121.2" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="700.0" y="546.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">Auth &amp; Ownership</text>
+<line x1="985" y1="405" x2="1090" y2="270" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="994.8" y="310.0" width="94.4" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="1042.0" y="323.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">SQLAlchemy 2</text>
+<line x1="985" y1="455" x2="1090" y2="460" stroke="#B8641E" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="994.1" y="428.0" width="87.7" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="1038.0" y="441.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#B8641E">Static JSON</text>
+<line x1="985" y1="620" x2="1090" y2="625" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="990.8" y="594.0" width="94.4" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="1038.0" y="607.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#252622">WSGI / Proxy</text>
+  <line x1="36" y1="778" x2="1364" y2="778" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="801" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Verified against backend/app/__init__.py, server.ts, backend/app/data/, and render.yaml. Zero external LLM APIs used.</text>
+  <text x="1364" y="801" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>

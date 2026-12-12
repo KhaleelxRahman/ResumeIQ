@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920" role="img" aria-label="Resume Upload &amp; Safe Parsing Flowchart">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="920" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-04</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">Module 1 — Upload Validation, Security Guards, Extraction, Sectioning &amp; Cleanup</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">Resume Upload &amp; Safe Parsing Flowchart</text>
+
+<g filter="url(#shadow)">
+<rect x="50" y="120" width="260" height="100" rx="8" fill="#EEF4FA" stroke="#245580" stroke-width="1.6" />
+<rect x="50" y="120" width="260" height="34" rx="8" fill="#245580" />
+<rect x="50" y="140" width="260" height="14" fill="#245580" />
+<text x="64" y="142" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">1. Client File Selection</text>
+<text x="64" y="174" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">PDF or DOCX file &lt;= 5 MB</text>
+<text x="64" y="191" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Multipart POST /api/resumes/upload</text>
+<text x="64" y="208" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Session + CSRF + Rate Limit (15/m)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="370" y="120" width="310" height="100" rx="8" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.6" />
+<rect x="370" y="120" width="310" height="34" rx="8" fill="#B8641E" />
+<rect x="370" y="140" width="310" height="14" fill="#B8641E" />
+<text x="384" y="142" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">2. Security &amp; Quota Pre-Checks</text>
+<text x="384" y="174" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Workspace quota check (max 25)</text>
+<text x="384" y="191" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Sanitize filename, strip paths</text>
+<text x="384" y="208" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Streamed size check (5,242,880 B)</text>
+</g>
+<polygon points="840,116 955,170 840,224 725,170" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.8" filter="url(#shadow)" />
+<text x="840" y="167" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#090B0D">Magic Bytes &amp;</text>
+<text x="840" y="184" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#252622">Archive Safe?</text>
+<g filter="url(#shadow)">
+<rect x="1030" y="120" width="325" height="100" rx="8" fill="#FCEFEE" stroke="#B9382F" stroke-width="1.6" />
+<rect x="1030" y="120" width="325" height="34" rx="8" fill="#B9382F" />
+<rect x="1030" y="140" width="325" height="14" fill="#B9382F" />
+<text x="1044" y="142" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Reject Safely (400 / 413)</text>
+<text x="1044" y="174" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Spoofed MIME, ZIP &gt;25 MB / ratio</text>
+<text x="1044" y="191" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">XXE entity check or VBA macro bin</text>
+<text x="1044" y="208" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Generic user error (no internals)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="50" y="290" width="310" height="115" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="50" y="290" width="310" height="34" rx="8" fill="#2E6F4E" />
+<rect x="50" y="310" width="310" height="14" fill="#2E6F4E" />
+<text x="64" y="312" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">3. Ephemeral Temp Storage</text>
+<text x="64" y="344" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">storage.py TemporaryDirectory()</text>
+<text x="64" y="361" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Random UUID filename on disk</text>
+<text x="64" y="378" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Wrapped in try ... finally:</text>
+<text x="64" y="395" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Raw file NEVER stored permanently</text>
+</g>
+<polygon points="520,295 635,347 520,399 405,347" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.8" filter="url(#shadow)" />
+<text x="520" y="344" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#090B0D">Format Branch</text>
+<text x="520" y="361" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#252622">PDF vs DOCX</text>
+<g filter="url(#shadow)">
+<rect x="710" y="278" width="300" height="130" rx="8" fill="#FFFFFF" stroke="#090B0D" stroke-width="1.6" />
+<rect x="710" y="278" width="300" height="34" rx="8" fill="#090B0D" />
+<rect x="710" y="298" width="300" height="14" fill="#090B0D" />
+<text x="724" y="300" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">4A. PyMuPDF PDF Parser</text>
+<text x="724" y="332" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Max 15 pages; ToUnicode check</text>
+<text x="724" y="349" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Block coordinate sort + column detect</text>
+<text x="724" y="366" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Hidden text check (&lt;=3pt / white)</text>
+<text x="724" y="383" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Extract embedded URI annotations</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1045" y="278" width="310" height="130" rx="8" fill="#FFFFFF" stroke="#090B0D" stroke-width="1.6" />
+<rect x="1045" y="278" width="310" height="34" rx="8" fill="#090B0D" />
+<rect x="1045" y="298" width="310" height="14" fill="#090B0D" />
+<text x="1059" y="300" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">4B. python-docx Parser</text>
+<text x="1059" y="332" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Safe XML paragraphs &amp; table rows</text>
+<text x="1059" y="349" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Header/Footer text check + warn</text>
+<text x="1059" y="366" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Hyperlink relationship extraction</text>
+<text x="1059" y="383" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Flags layout tables for ATS risk</text>
+</g>
+<polygon points="865,441 995,495 865,549 735,495" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.8" filter="url(#shadow)" />
+<text x="865" y="492" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" font-weight="700" fill="#090B0D">Selectable Text</text>
+<text x="865" y="509" text-anchor="middle" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" font-weight="600" fill="#252622">&gt;= 60 Alnum Chars?</text>
+<g filter="url(#shadow)">
+<rect x="1055" y="445" width="300" height="100" rx="8" fill="#FCEFEE" stroke="#B9382F" stroke-width="1.6" />
+<rect x="1055" y="445" width="300" height="34" rx="8" fill="#B9382F" />
+<rect x="1055" y="465" width="300" height="14" fill="#B9382F" />
+<text x="1069" y="467" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Reject Scanned / Encrypted PDF</text>
+<text x="1069" y="499" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">HTTP 422 SCANNED_PDF_UNSUPPORTED</text>
+<text x="1069" y="516" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Or ENCRYPTED_PDF_UNSUPPORTED</text>
+<text x="1069" y="533" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Zero OCR fabrication; clear guidance</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="450" y="445" width="270" height="110" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<rect x="450" y="445" width="270" height="34" rx="8" fill="#252622" />
+<rect x="450" y="465" width="270" height="14" fill="#252622" />
+<text x="464" y="467" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">5. Text Normalization</text>
+<text x="464" y="499" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">normalizer.py: UTF-8 NFKC</text>
+<text x="464" y="516" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Collapse noisy spacing &amp; bullets</text>
+<text x="464" y="533" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Preserve line structure for headings</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="50" y="445" width="320" height="110" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<rect x="50" y="445" width="320" height="34" rx="8" fill="#252622" />
+<rect x="50" y="465" width="320" height="14" fill="#252622" />
+<text x="64" y="467" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">6. Deterministic Sectioner</text>
+<text x="64" y="499" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">sectioner.py: 12 section types</text>
+<text x="64" y="516" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">summary, education, skills, projects,</text>
+<text x="64" y="533" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">research, internships, experience...</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="50" y="625" width="385" height="135" rx="8" fill="#FDF0ED" stroke="#E45B42" stroke-width="1.6" />
+<rect x="50" y="625" width="385" height="34" rx="8" fill="#E45B42" />
+<rect x="50" y="645" width="385" height="14" fill="#E45B42" />
+<text x="64" y="647" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">7. Structured Entity &amp; Confidence Bundle</text>
+<text x="64" y="679" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">entities.py: Contact flags (email/phone/LinkedIn/GitHub)</text>
+<text x="64" y="696" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Generates masked_contact_json (PII protection)</text>
+<text x="64" y="713" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Computes 4-signal extraction_confidence (0.0–0.98)</text>
+<text x="64" y="730" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Flags MULTI_COLUMN_LAYOUT, HEADER_CONTACT, etc.</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="495" y="625" width="405" height="135" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="495" y="625" width="405" height="34" rx="8" fill="#2E6F4E" />
+<rect x="495" y="645" width="405" height="14" fill="#2E6F4E" />
+<text x="509" y="647" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">8. Persist Parsed Snapshot (SQLAlchemy)</text>
+<text x="509" y="679" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Creates Resume (source_type=&#x27;upload_pdf&#x27;|&#x27;upload_docx&#x27;)</text>
+<text x="509" y="696" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Creates ResumeVersion v1 (raw_text, word_count, JSONs)</text>
+<text x="509" y="713" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Creates ordered ResumeSection rows for preview &amp; editing</text>
+<text x="509" y="730" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Returns HTTP 201 ResumeDetailDTO</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="960" y="625" width="395" height="135" rx="8" fill="#F3F0E7" stroke="#090B0D" stroke-width="1.6" />
+<rect x="960" y="625" width="395" height="34" rx="8" fill="#090B0D" />
+<rect x="960" y="645" width="395" height="14" fill="#090B0D" />
+<text x="974" y="647" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">9. Guaranteed Temp Cleanup (finally)</text>
+<text x="974" y="679" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">TemporaryDirectory deleted immediately after parse</text>
+<text x="974" y="696" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Verified on BOTH success and validation-error paths</text>
+<text x="974" y="713" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Logs omit filename PII, raw resume text, and tokens</text>
+</g>
+<line x1="310" y1="170" x2="370" y2="170" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<line x1="680" y1="170" x2="725" y2="170" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<line x1="955" y1="170" x2="1030" y2="170" stroke="#B9382F" stroke-width="1.8"  marker-end="url(#arrow-red)" />
+<rect x="964.0" y="142.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="992.0" y="155.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#B9382F">FAIL</text>
+<path d="M 840 224 L 840 252 L 205 252 L 205 290" fill="none" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="492.0" y="228.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="520.0" y="241.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">PASS</text>
+<line x1="360" y1="347" x2="405" y2="347" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<line x1="635" y1="347" x2="710" y2="340" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="644.0" y="314.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="672.0" y="327.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#252622">PDF</text>
+<path d="M 520 295 L 520 264 L 1200 264 L 1200 278" fill="none" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="852.0" y="242.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="880.0" y="255.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#252622">DOCX</text>
+<line x1="860" y1="408" x2="865" y2="441" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<path d="M 1200 408 L 1200 426 L 910 426 L 910 458" fill="none" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<line x1="995" y1="495" x2="1055" y2="495" stroke="#B9382F" stroke-width="1.8"  marker-end="url(#arrow-red)" />
+<rect x="997.0" y="466.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="1025.0" y="479.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#B9382F">NO</text>
+<line x1="735" y1="495" x2="720" y2="495" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="698.0" y="466.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="726.0" y="479.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">YES</text>
+<line x1="450" y1="500" x2="370" y2="500" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<line x1="210" y1="555" x2="210" y2="625" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<line x1="435" y1="692" x2="495" y2="692" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<line x1="900" y1="692" x2="960" y2="692" stroke="#090B0D" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="899.5" y="663.0" width="60.9" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="930.0" y="676.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#090B0D">finally</text>
+  <line x1="36" y1="878" x2="1364" y2="878" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="901" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Verified against backend/app/parsers/{detector,storage,pdf_parser,docx_parser,normalizer,sectioner,entities}.py.</text>
+  <text x="1364" y="901" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>

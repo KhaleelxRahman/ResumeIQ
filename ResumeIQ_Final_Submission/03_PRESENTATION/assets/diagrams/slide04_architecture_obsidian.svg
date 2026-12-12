@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780">
+  <rect width="1400" height="780" fill="#090B0D"/>
+  <rect x="40" y="36" width="80" height="5" fill="#FF7138"/>
+  <text x="136" y="44" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#D7BD91">RESUMEIQ · SYSTEM ARCHITECTURE · OBSIDIAN EDITION</text>
+  <text x="40" y="88" font-family="'Liberation Sans', Arial, sans-serif" font-size="30" font-weight="700" fill="#F4F1E9">Multi-Tier Client, Security Proxy, Deterministic NLP &amp; Persistence</text>
+  <line x1="40" y1="112" x2="1360" y2="112" stroke="#282E37" stroke-width="1.5"/>
+
+  <rect x="40" y="145" width="290" height="555" rx="12" fill="#121519" stroke="#282E37" stroke-width="1.5"/>
+  <rect x="40" y="145" width="290" height="44" rx="12" fill="#181D23"/>
+  <text x="62" y="173" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#FF7138">01 · PRESENTATION TIER</text>
+  <text x="62" y="220" font-family="'Liberation Sans', Arial, sans-serif" font-size="17" font-weight="700" fill="#F4F1E9">React 18 + Vite + TS</text>
+  <text x="62" y="252" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• 6 Routes (/, /analyze, /builder,</text>
+  <text x="74" y="274" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">/results, /history, /about)</text>
+  <text x="62" y="310" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• Lazy Three.js / R3F A4 Stage</text>
+  <text x="74" y="332" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">+ Static mobile fallback</text>
+  <text x="62" y="368" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• Centralized apiClient.ts DTOs</text>
+  <text x="62" y="404" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• Dual A4 Live Preview Sheets</text>
+
+  <rect x="380" y="145" width="290" height="555" rx="12" fill="#121519" stroke="#282E37" stroke-width="1.5"/>
+  <rect x="380" y="145" width="290" height="44" rx="12" fill="#181D23"/>
+  <text x="402" y="173" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#D7BD91">02 · EDGE &amp; API TIER</text>
+  <text x="402" y="220" font-family="'Liberation Sans', Arial, sans-serif" font-size="17" font-weight="700" fill="#F4F1E9">Express :3000 / Flask 3</text>
+  <text x="402" y="252" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• Vercel Static CDN / Express</text>
+  <text x="402" y="288" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• 24 Live REST Endpoints</text>
+  <text x="414" y="310" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">across 6 Flask Blueprints</text>
+  <text x="402" y="346" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• SHA-256 HttpOnly Session</text>
+  <text x="402" y="382" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• CSRF Guard + Rate Limiter</text>
+  <text x="402" y="418" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• Pydantic v2 extra='forbid'</text>
+
+  <rect x="720" y="145" width="310" height="555" rx="12" fill="#121519" stroke="#FF7138" stroke-width="1.5"/>
+  <rect x="720" y="145" width="310" height="44" rx="12" fill="#261610"/>
+  <text x="742" y="173" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#FF7138">03 · PROCESSING &amp; NLP CORE</text>
+  <text x="742" y="220" font-family="'Liberation Sans', Arial, sans-serif" font-size="17" font-weight="700" fill="#F4F1E9">Parsers, Scoring &amp; PDF</text>
+  <text x="742" y="252" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• PyMuPDF + python-docx</text>
+  <text x="754" y="274" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">(ZIP-bomb/XXE + temp cleanup)</text>
+  <text x="742" y="310" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• 12-Type Sectioner + PII Mask</text>
+  <text x="742" y="346" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• Quality (0-100) + ATS (0-100)</text>
+  <text x="742" y="382" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• 73 Skills + TF-IDF Cosine v1</text>
+  <text x="742" y="418" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• 22-Rule KB + ReportLab PDF</text>
+
+  <rect x="1080" y="145" width="280" height="555" rx="12" fill="#121519" stroke="#34D399" stroke-width="1.5"/>
+  <rect x="1080" y="145" width="280" height="44" rx="12" fill="#0F241D"/>
+  <text x="1102" y="173" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#34D399">04 · PERSISTENCE TIER</text>
+  <text x="1102" y="220" font-family="'Liberation Sans', Arial, sans-serif" font-size="17" font-weight="700" fill="#F4F1E9">SQLAlchemy 2 + Alembic</text>
+  <text x="1102" y="252" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• 10 Normalized Tables</text>
+  <text x="1102" y="288" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• 6 Migrations (e5f6a7b8c9d0)</text>
+  <text x="1102" y="324" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• Dev/Test: SQLite 3 (WAL)</text>
+  <text x="1102" y="360" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• Prod: Neon PostgreSQL</text>
+  <text x="1102" y="396" font-family="'Liberation Sans', Arial, sans-serif" font-size="14" fill="#B8BEC5">• Cascade Workspace Purge</text>
+
+  <line x1="330" y1="420" x2="372" y2="420" stroke="#FF7138" stroke-width="3"/>
+  <polygon points="380,420 368,413 368,427" fill="#FF7138"/>
+  <line x1="670" y1="420" x2="712" y2="420" stroke="#D7BD91" stroke-width="3"/>
+  <polygon points="720,420 708,413 708,427" fill="#D7BD91"/>
+  <line x1="1030" y1="420" x2="1072" y2="420" stroke="#34D399" stroke-width="3"/>
+  <polygon points="1080,420 1068,413 1068,427" fill="#34D399"/>
+
+  <text x="40" y="746" font-family="'JetBrains Mono', monospace" font-size="12" fill="#88909B">Verified against backend/app/__init__.py, server.ts, frontend/src/lib/apiClient.ts, and entities.py</text>
+</svg>

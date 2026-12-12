@@ -1,0 +1,6 @@
+# ResumeIQ — Verification Evidence SHA-256 Manifest (Prompt 7)
+# Program: SkillOrbit AI Capstone | Academic Year: 2026–2027
+# Student: Mohammed / Md. Khaleel Ur Rahman (Roll: 160925748042)
+
+b904403ec3d27ea954b0a5dbad2ad9307442e99556f9db39844d0a3c38b9087c  DEPLOYMENT_HEALTH_VERIFICATION.md  (751 bytes)
+2df4c7042b59861bb16b5c32c5c8a3e7a35a2e0182cd89a2a7370c3531b109b6  TEST_EXECUTION_REPORT.md  (6,862 bytes)

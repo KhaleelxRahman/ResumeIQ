@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="920" viewBox="0 0 1400 920" role="img" aria-label="UML Sequence Diagram — Upload, Deterministic Analysis, Assistant &amp; PDF Export">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="920" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-14</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">Synchronous Request/Response Lifecycle Across Browser, API Security, NLP Core, DB &amp; ReportLab</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">UML Sequence Diagram — Upload, Deterministic Analysis, Assistant &amp; PDF Export</text>
+
+<g filter="url(#shadow)">
+<rect x="23" y="102" width="184" height="58" rx="8" fill="#FFFFFF" stroke="#245580" stroke-width="1.6" />
+<rect x="23" y="102" width="184" height="34" rx="8" fill="#245580" />
+<rect x="23" y="122" width="184" height="14" fill="#245580" />
+<text x="37" y="124" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Student Browser</text>
+<text x="37" y="156" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">React 18 SPA</text>
+</g>
+<line x1="115" y1="160" x2="115" y2="858" stroke="#CFCAC0" stroke-width="1.8" stroke-dasharray="6,5" />
+<g filter="url(#shadow)">
+<rect x="243" y="102" width="184" height="58" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<rect x="243" y="102" width="184" height="34" rx="8" fill="#252622" />
+<rect x="243" y="122" width="184" height="14" fill="#252622" />
+<text x="257" y="124" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">API &amp; Security</text>
+<text x="257" y="156" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Flask + Auth + Limit</text>
+</g>
+<line x1="335" y1="160" x2="335" y2="858" stroke="#CFCAC0" stroke-width="1.8" stroke-dasharray="6,5" />
+<g filter="url(#shadow)">
+<rect x="473" y="102" width="184" height="58" rx="8" fill="#FFFFFF" stroke="#B8641E" stroke-width="1.6" />
+<rect x="473" y="102" width="184" height="34" rx="8" fill="#B8641E" />
+<rect x="473" y="122" width="184" height="14" fill="#B8641E" />
+<text x="487" y="124" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Upload &amp; Parser</text>
+<text x="487" y="156" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">PyMuPDF / python-docx</text>
+</g>
+<line x1="565" y1="160" x2="565" y2="858" stroke="#CFCAC0" stroke-width="1.8" stroke-dasharray="6,5" />
+<g filter="url(#shadow)">
+<rect x="713" y="102" width="184" height="58" rx="8" fill="#FFFFFF" stroke="#E45B42" stroke-width="1.6" />
+<rect x="713" y="102" width="184" height="34" rx="8" fill="#E45B42" />
+<rect x="713" y="122" width="184" height="14" fill="#E45B42" />
+<text x="727" y="124" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Scoring &amp; NLP</text>
+<text x="727" y="156" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Hybrid-2.1 + Auditor</text>
+</g>
+<line x1="805" y1="160" x2="805" y2="858" stroke="#CFCAC0" stroke-width="1.8" stroke-dasharray="6,5" />
+<g filter="url(#shadow)">
+<rect x="953" y="102" width="184" height="58" rx="8" fill="#FFFFFF" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="953" y="102" width="184" height="34" rx="8" fill="#2E6F4E" />
+<rect x="953" y="122" width="184" height="14" fill="#2E6F4E" />
+<text x="967" y="124" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">SQLAlchemy DB</text>
+<text x="967" y="156" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">SQLite / Neon PG</text>
+</g>
+<line x1="1045" y1="160" x2="1045" y2="858" stroke="#CFCAC0" stroke-width="1.8" stroke-dasharray="6,5" />
+<g filter="url(#shadow)">
+<rect x="1183" y="102" width="184" height="58" rx="8" fill="#FFFFFF" stroke="#090B0D" stroke-width="1.6" />
+<rect x="1183" y="102" width="184" height="34" rx="8" fill="#090B0D" />
+<rect x="1183" y="122" width="184" height="14" fill="#090B0D" />
+<text x="1197" y="124" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Assistant &amp; PDF</text>
+<text x="1197" y="156" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">KB 2026.1 / ReportLab</text>
+</g>
+<line x1="1275" y1="160" x2="1275" y2="858" stroke="#CFCAC0" stroke-width="1.8" stroke-dasharray="6,5" />
+<line x1="115" y1="195" x2="335" y2="195" stroke="#245580" stroke-width="1.7"  marker-end="url(#arrow-blue)" />
+<rect x="117.8" y="179.0" width="214.4" height="15" rx="3" fill="#FAF9F5" />
+<text x="225.0" y="190.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#245580">1. POST /api/workspaces/session</text>
+<line x1="335" y1="230" x2="1045" y2="230" stroke="#2E6F4E" stroke-width="1.7"  marker-end="url(#arrow-sage)" />
+<rect x="573.2" y="214.0" width="233.6" height="15" rx="3" fill="#FAF9F5" />
+<text x="690.0" y="225.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#2E6F4E">2. INSERT workspaces (sha256_hash)</text>
+<line x1="335" y1="262" x2="115" y2="262" stroke="#245580" stroke-width="1.7" stroke-dasharray="5,4" marker-end="url(#arrow-blue)" />
+<rect x="60.2" y="246.0" width="329.6" height="15" rx="3" fill="#FAF9F5" />
+<text x="225.0" y="257.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#245580">3. 201 Set-Cookie: resumeiq_ws_session (HttpOnly)</text>
+<line x1="115" y1="308" x2="335" y2="308" stroke="#252622" stroke-width="1.7"  marker-end="url(#arrow)" />
+<rect x="53.8" y="292.0" width="342.4" height="15" rx="3" fill="#FAF9F5" />
+<text x="225.0" y="303.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#252622">4. POST /api/resumes/upload (PDF/DOCX &lt;=5MB + CSRF)</text>
+<line x1="335" y1="344" x2="565" y2="344" stroke="#B8641E" stroke-width="1.7"  marker-end="url(#arrow)" />
+<rect x="272.4" y="328.0" width="355.2" height="15" rx="3" fill="#FAF9F5" />
+<text x="450.0" y="339.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#B8641E">5. Validate magic/ZIP-bomb + TemporaryDirectory parse</text>
+<line x1="565" y1="380" x2="335" y2="380" stroke="#B8641E" stroke-width="1.7" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+<rect x="262.8" y="364.0" width="374.4" height="15" rx="3" fill="#FAF9F5" />
+<text x="450.0" y="375.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#B8641E">6. Sections + masked_contact + confidence (temp deleted)</text>
+<line x1="335" y1="416" x2="1045" y2="416" stroke="#2E6F4E" stroke-width="1.7"  marker-end="url(#arrow-sage)" />
+<rect x="509.2" y="400.0" width="361.6" height="15" rx="3" fill="#FAF9F5" />
+<text x="690.0" y="411.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#2E6F4E">7. INSERT resume, resume_versions(v1), resume_sections</text>
+<line x1="335" y1="450" x2="115" y2="450" stroke="#252622" stroke-width="1.7" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+<rect x="66.6" y="434.0" width="316.8" height="15" rx="3" fill="#FAF9F5" />
+<text x="225.0" y="445.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#252622">8. 201 ResumeDetailDTO (editable parse preview)</text>
+<line x1="115" y1="498" x2="335" y2="498" stroke="#E45B42" stroke-width="1.7"  marker-end="url(#arrow-accent)" />
+<rect x="47.4" y="482.0" width="355.2" height="15" rx="3" fill="#FAF9F5" />
+<text x="225.0" y="493.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#E45B42">9. POST .../versions/&lt;vid&gt;/analyze (role_slug, track)</text>
+<line x1="335" y1="534" x2="1045" y2="534" stroke="#2E6F4E" stroke-width="1.7"  marker-end="url(#arrow-sage)" />
+<rect x="515.6" y="518.0" width="348.8" height="15" rx="3" fill="#FAF9F5" />
+<text x="690.0" y="529.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#2E6F4E">10. Verify ownership + fetch ResumeVersion &amp; JobRole</text>
+<line x1="335" y1="570" x2="805" y2="570" stroke="#E45B42" stroke-width="1.7"  marker-end="url(#arrow-accent)" />
+<rect x="376.4" y="554.0" width="387.2" height="15" rx="3" fill="#FAF9F5" />
+<text x="570.0" y="565.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#E45B42">11. Run Quality(100), ATS(100), Auditor, 73-Skill &amp; TF-IDF</text>
+<line x1="805" y1="606" x2="335" y2="606" stroke="#E45B42" stroke-width="1.7" stroke-dasharray="5,4" marker-end="url(#arrow-accent)" />
+<rect x="398.8" y="590.0" width="342.4" height="15" rx="3" fill="#FAF9F5" />
+<text x="570.0" y="601.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#E45B42">12. 8 Scores + Findings + Matches + Recommendations</text>
+<line x1="335" y1="642" x2="1045" y2="642" stroke="#2E6F4E" stroke-width="1.7"  marker-end="url(#arrow-sage)" />
+<rect x="496.4" y="626.0" width="387.2" height="15" rx="3" fill="#FAF9F5" />
+<text x="690.0" y="637.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#2E6F4E">13. Atomic INSERT analyses, skill_matches, recommendations</text>
+<line x1="335" y1="676" x2="115" y2="676" stroke="#E45B42" stroke-width="1.7" stroke-dasharray="5,4" marker-end="url(#arrow-accent)" />
+<rect x="60.2" y="660.0" width="329.6" height="15" rx="3" fill="#FAF9F5" />
+<text x="225.0" y="671.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#E45B42">14. 201 AnalysisDetailDTO -&gt; Dashboard (/results)</text>
+<line x1="115" y1="724" x2="335" y2="724" stroke="#090B0D" stroke-width="1.7"  marker-end="url(#arrow)" />
+<rect x="60.2" y="708.0" width="329.6" height="15" rx="3" fill="#FAF9F5" />
+<text x="225.0" y="719.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#090B0D">15. POST /api/analyses/&lt;aid&gt;/assistant (question)</text>
+<line x1="335" y1="760" x2="1275" y2="760" stroke="#090B0D" stroke-width="1.7"  marker-end="url(#arrow)" />
+<rect x="627.4" y="744.0" width="355.2" height="15" rx="3" fill="#FAF9F5" />
+<text x="805.0" y="755.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#090B0D">16. Query persisted Analysis + ResumeIQ-ATS-KB-2026.1</text>
+<line x1="1275" y1="794" x2="115" y2="794" stroke="#090B0D" stroke-width="1.7" stroke-dasharray="5,4" marker-end="url(#arrow)" />
+<rect x="530.2" y="778.0" width="329.6" height="15" rx="3" fill="#FAF9F5" />
+<text x="695.0" y="789.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#090B0D">17. 200 AssistantResponseDTO (answer + citations)</text>
+<line x1="115" y1="834" x2="1275" y2="834" stroke="#2E6F4E" stroke-width="1.7"  marker-end="url(#arrow-sage)" />
+<rect x="488.6" y="818.0" width="412.8" height="15" rx="3" fill="#FAF9F5" />
+<text x="695.0" y="829.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.4" font-weight="600" fill="#2E6F4E">18. GET /api/analyses/&lt;aid&gt;/export?format=pdf -&gt; ReportLab PDF</text>
+  <line x1="36" y1="878" x2="1364" y2="878" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="901" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Verified against backend/app/api/{workspaces,resumes,analyses}.py and services/{resume,scoring,assistant}_service.py.</text>
+  <text x="1364" y="901" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>

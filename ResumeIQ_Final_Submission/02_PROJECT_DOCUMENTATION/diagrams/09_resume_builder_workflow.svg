@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-label="Guided Resume Builder &amp; Versioning Workflow">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="820" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-09</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">Templates, Structured Editing, Local Drafts, Immutable Versions &amp; PDF Export</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">Guided Resume Builder &amp; Versioning Workflow</text>
+
+<g filter="url(#shadow)">
+<rect x="45" y="130" width="300" height="175" rx="8" fill="#EEF4FA" stroke="#245580" stroke-width="1.6" />
+<rect x="45" y="130" width="300" height="34" rx="8" fill="#245580" />
+<rect x="45" y="150" width="300" height="14" fill="#245580" />
+<text x="59" y="152" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">1. Initialization Choice</text>
+<text x="59" y="184" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">BuilderPage.tsx (/builder):</text>
+<text x="59" y="201" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Start Blank (empty scaffold)</text>
+<text x="59" y="218" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Starter Template (pre-structured)</text>
+<text x="59" y="235" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Load Existing Saved Resume /</text>
+<text x="59" y="252" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  Clone Sample (read-only protected)</text>
+<text x="59" y="269" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Restores localStorage draft cleanly</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="395" y="130" width="325" height="175" rx="8" fill="#FFFFFF" stroke="#090B0D" stroke-width="1.6" />
+<rect x="395" y="130" width="325" height="34" rx="8" fill="#090B0D" />
+<rect x="395" y="150" width="325" height="14" fill="#090B0D" />
+<text x="409" y="152" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">2. Structured Section Authoring</text>
+<text x="409" y="184" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Personal &amp; Contact (full_name, headline,</text>
+<text x="409" y="201" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  email, phone, location, GitHub/LinkedIn)</text>
+<text x="409" y="218" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• 11 Section Types: summary, education,</text>
+<text x="409" y="235" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  skills, projects, research, internships,</text>
+<text x="409" y="252" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  experience, certs, achievements, lang, other</text>
+<text x="409" y="269" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Add, remove, reorder sections via keyboard</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="770" y="130" width="305" height="175" rx="8" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.6" />
+<rect x="770" y="130" width="305" height="34" rx="8" fill="#B8641E" />
+<rect x="770" y="150" width="305" height="14" fill="#B8641E" />
+<text x="784" y="152" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">3. Live A4 Paper Preview</text>
+<text x="784" y="184" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Select ATS-Friendly Template:</text>
+<text x="784" y="201" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   - swiss-technical (clean grid)</text>
+<text x="784" y="218" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   - academic-editorial (classic)</text>
+<text x="784" y="235" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Real-time A4 sheet preview on</text>
+<text x="784" y="252" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  warm ivory paper (#FFFFFF/#F4F0E8)</text>
+<text x="784" y="269" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Print stylesheet &amp; zero-clutter layout</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1125" y="130" width="230" height="175" rx="8" fill="#F3F0E7" stroke="#252622" stroke-width="1.6" />
+<rect x="1125" y="130" width="230" height="34" rx="8" fill="#252622" />
+<rect x="1125" y="150" width="230" height="14" fill="#252622" />
+<text x="1139" y="152" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">4. Client Draft Guard</text>
+<text x="1139" y="184" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">draftStorage.ts:</text>
+<text x="1139" y="201" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Auto-saves unsaved</text>
+<text x="1139" y="218" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  edits in localStorage</text>
+<text x="1139" y="235" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Strict URL scheme &amp;</text>
+<text x="1139" y="252" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  length validation</text>
+<text x="1139" y="269" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Never invents fields</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="45" y="395" width="410" height="180" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="45" y="395" width="410" height="34" rx="8" fill="#2E6F4E" />
+<rect x="45" y="415" width="410" height="14" fill="#2E6F4E" />
+<text x="59" y="417" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">5A. Save New Resume (v1)</text>
+<text x="59" y="449" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">POST /api/resumes/builder</text>
+<text x="59" y="466" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Validates BuilderDocumentPayloadDTO (extra=&#x27;forbid&#x27;)</text>
+<text x="59" y="483" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Strips unsafe URLs (javascript:/data:) &amp; control chars</text>
+<text x="59" y="500" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Generates raw_text, word_count, masked_contact_json</text>
+<text x="59" y="517" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Creates Resume (source_type=&#x27;builder&#x27;) + v1</text>
+<text x="59" y="534" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Enforces max 25 resumes per workspace</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="495" y="395" width="410" height="180" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="495" y="395" width="410" height="34" rx="8" fill="#2E6F4E" />
+<rect x="495" y="415" width="410" height="14" fill="#2E6F4E" />
+<text x="509" y="417" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">5B. Create New Version (v2, v3...)</text>
+<text x="509" y="449" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">POST /api/resumes/&lt;id&gt;/versions</text>
+<text x="509" y="466" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Increments version_number atomically</text>
+<text x="509" y="483" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Updates Resume.active_version_id pointer</text>
+<text x="509" y="500" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Preserves prior versions for score comparison</text>
+<text x="509" y="517" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Also supports PATCH /&lt;id&gt;/versions/&lt;vid&gt; in-place</text>
+<text x="509" y="534" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  (blocks structural override, recomputes derived fields)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="945" y="395" width="410" height="180" rx="8" fill="#FDF0ED" stroke="#E45B42" stroke-width="1.6" />
+<rect x="945" y="395" width="410" height="34" rx="8" fill="#E45B42" />
+<rect x="945" y="415" width="410" height="14" fill="#E45B42" />
+<text x="959" y="417" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">6. Export PDF &amp; Direct Analysis Handoff</text>
+<text x="959" y="449" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Export A4 PDF: GET .../versions/&lt;vid&gt;/export?format=pdf</text>
+<text x="959" y="466" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  Uses resume_pdf_exporter.py (ReportLab); exported PDFs</text>
+<text x="959" y="483" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  verified to self-parse cleanly in PyMuPDF!</text>
+<text x="959" y="500" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  (DOCX builder export deferred: returns 400 FORMAT_DEFERRED)</text>
+<text x="959" y="517" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Analyze Created Resume: passes resumeId + versionId</text>
+<text x="959" y="534" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  directly to /analyze for Module 2–5 evaluation</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="45" y="625" width="1310" height="105" rx="8" fill="#FFFFFF" stroke="#245580" stroke-width="1.6" />
+<rect x="45" y="625" width="1310" height="34" rx="8" fill="#245580" />
+<rect x="45" y="645" width="1310" height="14" fill="#245580" />
+<text x="59" y="647" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Academic Feedback Loop: Build -&gt; Analyze -&gt; Compare Versions -&gt; Export</text>
+<text x="59" y="679" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Students iterate on bullet specificity, missing role keywords, and section structure across v1 -&gt; v2 -&gt; v3 without losing earlier snapshots.</text>
+<text x="59" y="696" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">HistoryPage (/history) surfaces side-by-side score progression across versions, closing the loop between authoring and ATS readiness.</text>
+</g>
+<line x1="345" y1="217" x2="395" y2="217" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<line x1="720" y1="217" x2="770" y2="217" stroke="#B8641E" stroke-width="1.8"  marker-end="url(#arrow)" />
+<line x1="1075" y1="217" x2="1125" y2="217" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<line x1="250" y1="305" x2="250" y2="395" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="222.0" y="338.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="250.0" y="351.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">Create</text>
+<line x1="560" y1="305" x2="690" y2="395" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="594.5" y="338.0" width="60.9" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="625.0" y="351.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">Iterate</text>
+<line x1="905" y1="485" x2="945" y2="485" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<line x1="1150" y1="575" x2="1150" y2="625" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+  <line x1="36" y1="778" x2="1364" y2="778" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="801" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Verified against frontend/src/pages/BuilderPage.tsx, features/builder/*, backend/app/api/resumes.py, and reports/resume_pdf_exporter.py.</text>
+  <text x="1364" y="801" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>

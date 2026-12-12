@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-label="Frontend &amp; Backend Communication Flow">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="820" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-03</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">API Contract, Session Cookies, CSRF Guard, Proxy Routing &amp; Error Handling</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">Frontend &amp; Backend Communication Flow</text>
+
+<g filter="url(#shadow)">
+<rect x="45" y="130" width="320" height="595" rx="8" fill="#EEF4FA" stroke="#245580" stroke-width="1.6" />
+<rect x="45" y="130" width="320" height="34" rx="8" fill="#245580" />
+<rect x="45" y="150" width="320" height="14" fill="#245580" />
+<text x="59" y="152" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">React 18 SPA (Browser)</text>
+<text x="351" y="152" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">CLIENT</text>
+<text x="59" y="184" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Central Client: frontend/src/lib/apiClient.ts</text>
+<text x="59" y="201" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Base URL: VITE_API_BASE_URL or same-origin</text>
+<text x="59" y="218" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622"></text>
+<text x="59" y="235" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">1. Bootstrap Session:</text>
+<text x="59" y="252" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   GET /api/workspaces/session (check)</text>
+<text x="59" y="269" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   POST /api/workspaces/session (create)</text>
+<text x="59" y="286" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622"></text>
+<text x="59" y="303" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">2. Transport Settings:</text>
+<text x="59" y="320" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   credentials: &#x27;include&#x27; (HttpOnly cookie)</text>
+<text x="59" y="337" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   Header: X-Requested-With: XMLHttpRequest</text>
+<text x="59" y="354" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   Header: X-Workspace-Token (optional fallback)</text>
+<text x="59" y="371" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622"></text>
+<text x="59" y="388" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">3. Request Types:</text>
+<text x="59" y="405" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   • JSON (Builder, Analyze, Assistant, PATCH)</text>
+<text x="59" y="422" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   • multipart/form-data (PDF/DOCX upload)</text>
+<text x="59" y="439" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   • Binary Blob download (PDF exports)</text>
+<text x="59" y="456" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622"></text>
+<text x="59" y="473" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">4. Error Handling:</text>
+<text x="59" y="490" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   Parses ErrorEnvelope {error:{code,message}}</text>
+<text x="59" y="507" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   Hides raw tracebacks from UI</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="445" y="150" width="345" height="240" rx="8" fill="#F3F0E7" stroke="#252622" stroke-width="1.6" />
+<rect x="445" y="150" width="345" height="34" rx="8" fill="#252622" />
+<rect x="445" y="170" width="345" height="14" fill="#252622" />
+<text x="459" y="172" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Edge Proxy / CDN Layer</text>
+<text x="776" y="172" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">PROXY / CORS</text>
+<text x="459" y="204" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Local Dev / Fullstack (server.ts :3000):</text>
+<text x="459" y="221" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Proxies /api/* raw stream -&gt; 127.0.0.1:5000</text>
+<text x="459" y="238" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Injects X-Forwarded-Host &amp; X-Forwarded-Proto</text>
+<text x="459" y="255" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Adds nosniff, Referrer-Policy, CSP, Cache-Control</text>
+<text x="459" y="272" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622"></text>
+<text x="459" y="289" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Production Topology:</text>
+<text x="459" y="306" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Vercel SPA -&gt; Render Gunicorn HTTPS</text>
+<text x="459" y="323" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• CORS allowlist (never &#x27;*&#x27; in production)</text>
+<text x="459" y="340" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• SameSite=None; Secure; HttpOnly cookie</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="445" y="435" width="345" height="290" rx="8" fill="#FCF5EB" stroke="#B8641E" stroke-width="1.6" />
+<rect x="445" y="435" width="345" height="34" rx="8" fill="#B8641E" />
+<rect x="445" y="455" width="345" height="14" fill="#B8641E" />
+<text x="459" y="457" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Flask Security &amp; Validation</text>
+<text x="776" y="457" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">MIDDLEWARE</text>
+<text x="459" y="489" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">1. ProxyFix (1 hop x_for, x_proto, x_host)</text>
+<text x="459" y="506" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">2. MAX_CONTENT_LENGTH: 5.25 MiB cap (413)</text>
+<text x="459" y="523" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">3. SlidingWindowRateLimiter (429 + Retry-After):</text>
+<text x="459" y="540" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   session=20/m, upload/analyze=15/m, export=20/m</text>
+<text x="459" y="557" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">4. Auth Resolution (auth_workspace.py):</text>
+<text x="459" y="574" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   Cookie &#x27;resumeiq_ws_session&#x27; OR Header</text>
+<text x="459" y="591" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   SHA-256(token) lookup + expiry check</text>
+<text x="459" y="608" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">5. CSRF Check on Cookie Mutations:</text>
+<text x="459" y="625" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">   Requires X-Requested-With OR trusted Origin</text>
+<text x="459" y="642" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">6. Pydantic v2 DTOs (extra=&#x27;forbid&#x27;) -&gt; 400</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="880" y="130" width="478" height="595" rx="8" fill="#FFFFFF" stroke="#E45B42" stroke-width="1.6" />
+<rect x="880" y="130" width="478" height="34" rx="8" fill="#E45B42" />
+<rect x="880" y="150" width="478" height="14" fill="#E45B42" />
+<text x="894" y="152" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Flask 3 REST API (6 Blueprints)</text>
+<text x="1344" y="152" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">24 ROUTES</text>
+<text x="894" y="184" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">HEALTH (/api)</text>
+<text x="894" y="201" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  GET  /api/health/live   |  GET /api/health</text>
+<text x="894" y="218" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622"></text>
+<text x="894" y="235" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">WORKSPACES (/api/workspaces)</text>
+<text x="894" y="252" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  POST /session  |  GET /session  |  GET /current  |  DELETE /current</text>
+<text x="894" y="269" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622"></text>
+<text x="894" y="286" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">ROLES &amp; SAMPLES (/api/job-roles, /api/samples)</text>
+<text x="894" y="303" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  GET /job-roles | GET /job-roles/&lt;slug&gt;</text>
+<text x="894" y="320" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  GET /samples   | GET /samples/&lt;id&gt;</text>
+<text x="894" y="337" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622"></text>
+<text x="894" y="354" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">RESUMES &amp; BUILDER (/api/resumes)</text>
+<text x="894" y="371" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  POST /upload  |  GET /  |  GET /&lt;id&gt;  |  DELETE /&lt;id&gt;</text>
+<text x="894" y="388" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  POST /builder |  POST /&lt;id&gt;/versions  |  PATCH /&lt;id&gt;/versions/&lt;vid&gt;</text>
+<text x="894" y="405" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  GET  /&lt;id&gt;/versions/&lt;vid&gt;/export?format=pdf</text>
+<text x="894" y="422" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622"></text>
+<text x="894" y="439" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">ANALYSES, ASSISTANT &amp; REPORTS (/api)</text>
+<text x="894" y="456" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  POST /resumes/&lt;id&gt;/versions/&lt;vid&gt;/analyze</text>
+<text x="894" y="473" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  GET  /analyses  |  GET /analyses/&lt;aid&gt;  |  DELETE /analyses/&lt;aid&gt;</text>
+<text x="894" y="490" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  POST /analyses/&lt;aid&gt;/assistant</text>
+<text x="894" y="507" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.2" fill="#252622">  GET  /analyses/&lt;aid&gt;/export?format=pdf</text>
+</g>
+<line x1="365" y1="255" x2="445" y2="255" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<rect x="356.1" y="224.0" width="107.8" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="410.0" y="237.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#245580">HTTPS + Cookie</text>
+<line x1="622" y1="390" x2="622" y2="435" stroke="#252622" stroke-width="1.8"  marker-end="url(#arrow)" />
+<rect x="571.5" y="400.0" width="101.1" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="622.0" y="413.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#252622">X-Forwarded-*</text>
+<line x1="790" y1="535" x2="880" y2="430" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<rect x="787.8" y="450.0" width="94.4" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="835.0" y="463.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#E45B42">Auth Context</text>
+<path d="M 880 650 L 820 650 L 820 752 L 205 752 L 205 725" fill="none" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="372.3" y="730.0" width="295.4" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="520.0" y="743.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">JSON DTO / application/pdf / ErrorEnvelope</text>
+  <line x1="36" y1="778" x2="1364" y2="778" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="801" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Verified against frontend/src/lib/apiClient.ts, server.ts, backend/app/api/*.py, and backend/app/schemas/contracts.py.</text>
+  <text x="1364" y="801" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>

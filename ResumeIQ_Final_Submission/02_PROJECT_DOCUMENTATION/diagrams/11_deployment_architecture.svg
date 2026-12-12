@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img" aria-label="Deployment Architecture Topology (Local Dev vs Production Cloud)">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252622" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#E45B42" />
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F4E" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#245580" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B9382F" />
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#090B0D" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+  <rect width="1400" height="820" fill="#FAF9F5" />
+  <rect x="0" y="0" width="1400" height="74" fill="#090B0D" />
+  <rect x="0" y="74" width="1400" height="4" fill="#E45B42" />
+  <text x="36" y="30" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="600" fill="#D7BD91" letter-spacing="1.4">RESUMEIQ · ARCHITECTURE &amp; WORKFLOW · DIAGRAM D-11</text>
+  <text x="1364" y="30" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#B8BEC5">Vercel SPA + Render Gunicorn/Flask 3 + Neon PostgreSQL + Local Fullstack Node Proxy</text>
+  <text x="36" y="60" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="21.5" font-weight="700" fill="#F4F1E9">Deployment Architecture Topology (Local Dev vs Production Cloud)</text>
+
+<rect x="36" y="108" width="1328" height="355" rx="12" fill="#F3F0E7" stroke="#E45B42" stroke-width="1.5" stroke-dasharray="6,5" />
+<text x="52" y="132" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#E45B42" letter-spacing="0.8">PRODUCTION CLOUD TOPOLOGY (VERCEL + RENDER + NEON POSTGRESQL)</text>
+<g filter="url(#shadow)">
+<rect x="62" y="165" width="236" height="220" rx="8" fill="#EEF4FA" stroke="#245580" stroke-width="1.6" />
+<rect x="62" y="165" width="236" height="34" rx="8" fill="#245580" />
+<rect x="62" y="185" width="236" height="14" fill="#245580" />
+<text x="76" y="187" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Student Browser</text>
+<text x="284" y="187" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">USER</text>
+<text x="76" y="219" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">HTTPS Client (TLS 1.3)</text>
+<text x="76" y="236" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Renders React 18 SPA</text>
+<text x="76" y="253" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• WebGL 3D or SVG Fallback</text>
+<text x="76" y="270" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Stores HttpOnly session</text>
+<text x="76" y="287" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  cookie (SameSite=None;</text>
+<text x="76" y="304" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  Secure)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="350" y="155" width="310" height="240" rx="8" fill="#FFFFFF" stroke="#090B0D" stroke-width="1.6" />
+<rect x="350" y="155" width="310" height="34" rx="8" fill="#090B0D" />
+<rect x="350" y="175" width="310" height="14" fill="#090B0D" />
+<text x="364" y="177" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Vercel Global Edge CDN</text>
+<text x="646" y="177" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">FRONTEND</text>
+<text x="364" y="209" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">https://resume-iq-xi-two.vercel.app/</text>
+<text x="364" y="226" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Verified HTTP/2 200 live probe</text>
+<text x="364" y="243" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Serves static Vite bundle + SPA</text>
+<text x="364" y="260" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  rewrite /(.*) -&gt; /index.html</text>
+<text x="364" y="277" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Enforces vercel.json headers:</text>
+<text x="364" y="294" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  HSTS, X-Content-Type-Options,</text>
+<text x="364" y="311" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  Referrer-Policy, Permissions</text>
+<text x="364" y="328" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Cache-Control immutable /assets</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="720" y="155" width="325" height="240" rx="8" fill="#FDF0ED" stroke="#E45B42" stroke-width="1.6" />
+<rect x="720" y="155" width="325" height="34" rx="8" fill="#E45B42" />
+<rect x="720" y="175" width="325" height="14" fill="#E45B42" />
+<text x="734" y="177" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Render Python Web Service</text>
+<text x="1031" y="177" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">BACKEND API</text>
+<text x="734" y="209" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">https://resumeiq-kcnz.onrender.com/</text>
+<text x="734" y="226" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• render.yaml -&gt; backend/build.sh:</text>
+<text x="734" y="243" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  alembic upgrade head + seed-db</text>
+<text x="734" y="260" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Gunicorn 1 worker, 4 gthreads,</text>
+<text x="734" y="277" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  --preload, timeout 120s</text>
+<text x="734" y="294" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• ENABLE_HF_EMBEDDINGS=false</text>
+<text x="734" y="311" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• ProxyFix + strict CORS allowlist</text>
+<text x="734" y="328" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Healthcheck: /api/health/live</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1105" y="165" width="235" height="220" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="1105" y="165" width="235" height="34" rx="8" fill="#2E6F4E" />
+<rect x="1105" y="185" width="235" height="14" fill="#2E6F4E" />
+<text x="1119" y="187" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Neon PostgreSQL</text>
+<text x="1326" y="187" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">DATABASE</text>
+<text x="1119" y="219" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">Managed Serverless Postgres</text>
+<text x="1119" y="236" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• psycopg[binary] &gt;= 3.2</text>
+<text x="1119" y="253" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• SSL + pool_pre_ping=True</text>
+<text x="1119" y="270" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Startup fails fast if</text>
+<text x="1119" y="287" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  DATABASE_URL missing or</text>
+<text x="1119" y="304" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">  points to SQLite in prod</text>
+<text x="1119" y="321" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• 10 tables @ rev e5f6a7b8c9d0</text>
+</g>
+<line x1="298" y1="235" x2="350" y2="235" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<rect x="293.0" y="206.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="321.0" y="219.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#245580">HTTPS</text>
+<path d="M 298 315 L 330 315 L 330 425 L 882 425 L 882 395" fill="none" stroke="#E45B42" stroke-width="1.8"  marker-end="url(#arrow-accent)" />
+<rect x="440.5" y="400.0" width="328.9" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="605.0" y="413.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#E45B42">Direct Cross-Origin /api/* (CORS + Credentials)</text>
+<line x1="1045" y1="275" x2="1105" y2="275" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="1044.5" y="246.0" width="60.9" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="1075.0" y="259.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">TLS SQL</text>
+<rect x="36" y="492" width="1328" height="250" rx="12" fill="#EEF4FA" stroke="#245580" stroke-width="1.5" stroke-dasharray="6,5" />
+<text x="52" y="516" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#245580" letter-spacing="0.8">LOCAL DEVELOPMENT &amp; AI STUDIO RUNTIME (PORT 3000 EXPRESS PROXY -&gt; PORT 5000 FLASK -&gt; SQLITE)</text>
+<g filter="url(#shadow)">
+<rect x="62" y="540" width="390" height="175" rx="8" fill="#FFFFFF" stroke="#245580" stroke-width="1.6" />
+<rect x="62" y="540" width="390" height="34" rx="8" fill="#245580" />
+<rect x="62" y="560" width="390" height="14" fill="#245580" />
+<text x="76" y="562" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Express 4 Entry (server.ts — Port 3000)</text>
+<text x="438" y="562" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">:3000</text>
+<text x="76" y="594" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Spawns Flask backend automatically on 127.0.0.1:5000</text>
+<text x="76" y="611" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Runs alembic upgrade head before opening listener</text>
+<text x="76" y="628" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Proxies /api/* raw stream (no body buffering)</text>
+<text x="76" y="645" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Mounts Vite HMR middleware in dev or dist/ in prod</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="505" y="540" width="410" height="175" rx="8" fill="#FFFFFF" stroke="#252622" stroke-width="1.6" />
+<rect x="505" y="540" width="410" height="34" rx="8" fill="#252622" />
+<rect x="505" y="560" width="410" height="14" fill="#252622" />
+<text x="519" y="562" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Flask 3 Service (run.py / Gunicorn)</text>
+<text x="901" y="562" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">:5000</text>
+<text x="519" y="594" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Hosts identical 24 API routes &amp; deterministic NLP core</text>
+<text x="519" y="611" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Ephemeral TemporaryDirectory upload processing</text>
+<text x="519" y="628" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• In-memory SlidingWindowRateLimiter per process</text>
+<text x="519" y="645" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Local /api/health verified 200 OK (nlp_ready: true)</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="968" y="540" width="372" height="175" rx="8" fill="#EEF7F2" stroke="#2E6F4E" stroke-width="1.6" />
+<rect x="968" y="540" width="372" height="34" rx="8" fill="#2E6F4E" />
+<rect x="968" y="560" width="372" height="14" fill="#2E6F4E" />
+<text x="982" y="562" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">SQLite Dev/Test DB (resumeiq_dev.db)</text>
+<text x="1326" y="562" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#F4F1E9">DEV DB</text>
+<text x="982" y="594" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Single-file SQLite with WAL journal + FK PRAGMA</text>
+<text x="982" y="611" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Auto-seeded with 4 mandatory roles &amp; 2 samples</text>
+<text x="982" y="628" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Isolated :memory: SQLite used by 62 pytest tests</text>
+<text x="982" y="645" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="12" fill="#252622">• Zero external cloud secrets stored in repository</text>
+</g>
+<line x1="452" y1="628" x2="505" y2="628" stroke="#245580" stroke-width="1.8"  marker-end="url(#arrow-blue)" />
+<rect x="450.0" y="598.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="478.0" y="611.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#245580">/api/*</text>
+<line x1="915" y1="628" x2="968" y2="628" stroke="#2E6F4E" stroke-width="1.8"  marker-end="url(#arrow-sage)" />
+<rect x="913.0" y="598.0" width="56.0" height="18" rx="4" fill="#FAF9F5" stroke="#CFCAC0" stroke-width="0.8" />
+<text x="941.0" y="611.0" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="600" fill="#2E6F4E">SQLite</text>
+  <line x1="36" y1="778" x2="1364" y2="778" stroke="#CFCAC0" stroke-width="1" />
+  <text x="36" y="801" font-family="'Plus Jakarta Sans', 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif" font-size="11.5" fill="#5A5C56">Verified against frontend/vercel.json, render.yaml, backend/build.sh, backend/app/config.py, and server.ts.</text>
+  <text x="1364" y="801" text-anchor="end" font-family="'JetBrains Mono', 'DejaVu Sans Mono', Consolas, monospace" font-size="11" fill="#5A5C56">ResumeIQ — Beyond the Resume | SkillOrbit AI Capstone (2026)</text>
+</svg>
